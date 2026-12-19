@@ -31,18 +31,9 @@ unbind -T copy-mode-vi Enter
 bind-key -T copy-mode-vi v     send-keys -X begin-selection
 bind-key -T copy-mode-vi C-v   send-keys -X rectangle-toggle
 
-{{ if eq .chezmoi.os "linux" }}
-{{   if (.chezmoi.kernel.osrelease | lower | contains "microsoft") }}
-bind-key -T copy-mode-vi Enter send-keys -X copy-pipe-and-cancel "cat | win32yank.exe -i"
-bind-key -T copy-mode-vi y send-keys -X copy-pipe-and-cancel "cat | win32yank.exe -i"
-bind-key C-p run-shell "win32yank -o | tmux load-buffer - && tmux paste-buffer"
-{{   end }}
-{{ end }}
-{{ if eq .chezmoi.os "darwin" }}
 bind-key -T copy-mode-vi Enter send-keys -X copy-pipe-and-cancel "pbcopy"
 bind-key -T copy-mode-vi y     send-keys -X copy-pipe-and-cancel "pbcopy"
 bind-key C-p run-shell "pbpaste | tmux load-buffer - && tmux paste-buffer"
-{{ end }}
 
 # Status Line
 set -g status-style fg=white,bg=black

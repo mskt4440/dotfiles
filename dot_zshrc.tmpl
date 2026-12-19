@@ -7,16 +7,20 @@ fi
 
 bindkey -e
 
-{{ if eq .chezmoi.os "linux" }}
-# linuxbrew
-export PATH="/home/linuxbrew/.linuxbrew/bin:$PATH"
-{{ end }}
+export PATH="$HOME/.local/bin:$PATH"
+
+# mise (activate before the `type` / `command -v` checks below; fzf, sheldon on Linux, and git-wt come from mise)
+if type mise &>/dev/null; then
+  eval "$(mise activate zsh)"
+fi
+
 # Enabling brew completions
-if [[ $(command -v brew) ]]; then
+if command -v brew >/dev/null 2>&1 ; then
   FPATH=$(brew --prefix)/share/zsh/site-functions:$FPATH
 fi
 
 # History
+setopt EXTENDED_HISTORY       # Write the history file in the ':start:elapsed;command' format.
 setopt hist_expire_dups_first # Expire A duplicate event first when trimming history.
 setopt hist_find_no_dups      # Do not display a previously found event.
 setopt hist_ignore_all_dups   # Remove older duplicate entries from history.
@@ -42,9 +46,9 @@ bindkey "^[OB" history-beginning-search-forward-end
 setopt auto_cd              # Use cd by typing directory name if it's not a command.
 setopt auto_list            # Automatically list choices on ambiguous completion.
 setopt auto_pushd           # Make cd push the old directory onto the directory stack.
-setopt correct              #
+setopt correct              # Try to correct the spelling of commands.
 setopt auto_param_slash     # When a directory is completed, add a trailing slash instead of a space.
-setopt mark_dirs            #
+setopt mark_dirs            # Append a trailing ‘/’ to all directory names resulting from filename generation (globbing).
 setopt auto_menu            # Display the completion menu after two use of the TAB key.
 setopt glob_complete        # Trigger the completion after a glob * instead of expanding it.
 
@@ -52,10 +56,11 @@ setopt glob_complete        # Trigger the completion after a glob * instead of e
 alias history='history -i'
 alias mv='mv -i'
 alias rm='rm -i'
+alias cp='cp -i'
 alias c='clear'
-
-if [[ $(command -v eza) ]]; then
-  alias eza='eza --icons'
+# Directory and file listing
+if command -v eza >/dev/null 2>&1; then
+  alias eza='eza --icons=auto'
   alias ls='eza'
   alias ll='eza -algh'
   alias tree='eza -T'
@@ -65,25 +70,36 @@ else
   alias ll='ls -aFhl'
 fi
 
-# Zi
-#source <(curl -sL https://git.io/zi-loader); zzinit
-typeset -A ZI
-ZI[BIN_DIR]="${HOME}/.zi/bin"
-source "${ZI[BIN_DIR]}/zi.zsh"
+# Additional useful aliases
+alias ..='cd ..'
+alias ...='cd ../..'
+alias ....='cd ../../..'
+alias grep='grep --color=auto'
+alias fgrep='fgrep --color=auto'
+alias egrep='egrep --color=auto'
+alias mkdir='mkdir -p'
+alias df='df -h'
+alias du='du -h'
+alias free='free -h'
+alias zshrc='${EDITOR} ~/.zshrc'
+alias reload='source ~/.zshrc'
+alias path='echo $PATH | tr ":" "\n"'
 
-# Enabling Zi completions
-autoload -Uz _zi
-(( ${+_comps} )) && _comps[zi]=_zi
+# fzf init (must run before fzf-tab loads via sheldon so that fzf-tab
+# can override the ^I keybinding set by `fzf --zsh`)
+if type fzf &>/dev/null; then
+  eval "$(fzf --zsh)"
+  export FZF_CTRL_T_OPTS="--preview 'bat --color=always {}'"
+  export FZF_ALT_C_OPTS="--preview 'eza --tree --level=2 {}'"
+fi
 
-# plugin
-zi ice depth=1
-zi light romkatv/powerlevel10k
-zi wait lucid for \
-  zsh-users/zsh-syntax-highlighting \
-  atload"_zsh_autosuggest_start" \
-    zsh-users/zsh-autosuggestions \
-  atload"ZI[COMPINIT_OPTS]=-u; zicompinit; zicdreplay" blockf \
-    zsh-users/zsh-completions
+# compinit must run before fzf-tab loads
+autoload -Uz compinit && compinit
+
+# Plugin manager: sheldon (loads fzf-tab, which rebinds ^I to fzf-tab-complete)
+if command -v sheldon >/dev/null 2>&1; then
+  eval "$(sheldon source)"
+fi
 
 # Color
 export LSCOLORS=exgxcxdxcxegedabagacad
@@ -107,17 +123,12 @@ zstyle ':completion:*' verbose true
 zstyle ':completion:*:*:kill:*:processes' list-colors '=(#b) #([0-9]#)*=0=01;31'
 zstyle ':completion:*:kill:*' command 'ps -u $USER -o pid,%cpu,tty,cputime,cmd'
 
-# ghq-fzf
-function ghq-fzf() {
-local src=$(ghq list | fzf --preview "bat --color=always --style=header,grid --line-range :80 $(ghq root)/{}/README.*")
-  if [[ -n "$src" ]]; then
-    BUFFER="cd $(ghq root)/$src"
-    zle accept-line
-  fi
-  zle -R -c
-}
-zle -N ghq-fzf
-bindkey '^g' ghq-fzf
+# EDITOR
+if command -v nvim >/dev/null 2>&1; then
+    export EDITOR=nvim
+else
+    export EDITOR=vim
+fi
 
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
@@ -125,11 +136,37 @@ bindkey '^g' ghq-fzf
 # fzf
 [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
 
-# fzf
-if type fzf &>/dev/null; then
-  eval "$(fzf --zsh)"
-  FZF_TMUX=1
-  FZF_TMUX_OPTS="-p 80%"
+# fzf-git
+[[ -f $HOME/.local/bin/fzf-git.sh ]] && source $HOME/.local/bin/fzf-git.sh
+
+# fzf widgets (Ctrl-G ghq selector; Rex floating panels for fzf's own widgets)
+[[ -f $HOME/.local/bin/fzf-widgets.sh ]] && source $HOME/.local/bin/fzf-widgets.sh
+
+# git-wt (shell hook: wraps git command for auto-cd on `git wt <branch>`)
+if type git-wt &>/dev/null; then
+  eval "$(git-wt --init zsh)"
 fi
 
-[[ -f /usr/local/bin/fzf-git.sh ]] && source fzf-git.sh
+# SSH_AUTH_SOCK固定（herdr対応）
+# Relink only to a real socket; herdr's herdr.sock.agent is a symlink and would create a loop.
+if [ -S "$SSH_AUTH_SOCK" ] && [ ! -L "$SSH_AUTH_SOCK" ]; then
+  ln -sf "$SSH_AUTH_SOCK" "$HOME/.ssh/ssh_auth_sock"
+fi
+export SSH_AUTH_SOCK="$HOME/.ssh/ssh_auth_sock"
+
+{{- if eq .chezmoi.os "darwin" }}
+
+# Added by Obsidian
+export PATH="$PATH:/Applications/Obsidian.app/Contents/MacOS"
+{{- end }}
+
+# zoxide — interactive shells only.
+# Non-interactive zsh subshells (Claude Code Bash tool, IDE shell tasks, scripts)
+# have no prompt loop, so the precmd/chpwd hooks never fire; __zoxide_doctor
+# then mis-reads the empty chpwd_functions and prints "detected a possible
+# configuration issue." See https://github.com/ajeetdsouza/zoxide/issues/1208
+# Gating on $- == *i* skips both the wasted init and the spurious warning.
+if [[ $- == *i* ]] && type zoxide &>/dev/null; then
+  eval "$(zoxide init zsh --cmd cd)"
+fi
+

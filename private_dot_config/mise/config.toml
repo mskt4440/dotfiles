@@ -1,0 +1,29 @@
+[settings]
+idiomatic_version_file_enable_tools = ["python"]
+
+[tools]
+node = "26.12.1"
+usage = "latest"
+
+# CLI tools for this Mac. Homebrew keeps only casks and macOS-only formulae.
+bat = "latest"
+chezmoi = "latest"
+delta = "latest"
+eza = "latest"
+fd = "latest"
+fzf = "latest"
+gh = "latest"
+ghq = "latest"
+"aqua:k1LoW/git-wt" = "latest"
+jq = "latest"
+neovim = "latest"
+ripgrep = "latest"
+uv = "latest"
+zoxide = "latest"
+
+[tasks.update]
+description = "Update Homebrew and mise tools"
+run = [
+  "if command -v brew >/dev/null 2>&1; then brew update && brew upgrade; fi",
+  "mise upgrade",
+]

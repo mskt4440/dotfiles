@@ -13,8 +13,12 @@
 	defaultBranch = main
 [push]
         autoSetupRemote = true
-[url "git@github.com:"]
-        insteadOf = https://github.com/
+[credential "https://github.com"]
+	helper =
+	helper = !/Users/mskt/.local/share/mise/shims/gh auth git-credential
+[credential "https://gist.github.com"]
+	helper =
+	helper = !/Users/mskt/.local/share/mise/shims/gh auth git-credential
 
 
 
