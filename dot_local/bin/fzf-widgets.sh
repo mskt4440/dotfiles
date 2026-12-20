@@ -111,4 +111,10 @@ function fzf-wt() {
   fi
 }
 zle -N fzf-wt
-bindkey '^w' fzf-wt
+# zsh-autopair loads deferred and rebinds ^W to autopair-delete-word,
+# so bind after deferred plugins have run.
+if (( ${+functions[zsh-defer]} )); then
+  zsh-defer bindkey '^w' fzf-wt
+else
+  bindkey '^w' fzf-wt
+fi

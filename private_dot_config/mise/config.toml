@@ -12,14 +12,20 @@ delta = "latest"
 eza = "latest"
 fd = "latest"
 fzf = "latest"
+gcloud = "latest"
 gh = "latest"
 ghq = "latest"
 "aqua:k1LoW/git-wt" = "latest"
 jq = "latest"
 neovim = "latest"
+python = "3.14"
 ripgrep = "latest"
 uv = "latest"
 zoxide = "latest"
+
+[env]
+# gcloud needs Python 3.11+; system Python is 3.9
+CLOUDSDK_PYTHON = "{{env.HOME}}/.local/share/mise/shims/python3.14"
 
 [tasks.update]
 description = "Update Homebrew and mise tools"

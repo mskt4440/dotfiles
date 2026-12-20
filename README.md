@@ -16,11 +16,12 @@
 | `dot_gitconfig` | `~/.gitconfig` | GitHub は HTTPS のみ。認証は `gh auth git-credential`（clone/fetch/push 共通） |
 | `dot_Brewfile` | `~/.Brewfile` | Homebrew の formula / cask。macOS 専用ツール（sheldon、macism 等）とフォント |
 | `dot_homebrew/private_trust.json` | `~/.homebrew/trust.json` | macism の tap（laishulu/homebrew）の trust |
-| `private_dot_config/mise/config.toml` | `~/.config/mise/config.toml` | CLI ツールの定義（fzf、eza、zoxide、gh、ghq、git-wt、jq、neovim 等） |
+| `private_dot_config/mise/config.toml` | `~/.config/mise/config.toml` | CLI ツールの定義（fzf、eza、zoxide、gh、ghq、git-wt、jq、neovim、gcloud 等） |
 | `private_dot_config/sheldon/plugins.toml` | `~/.config/sheldon/plugins.toml` | zsh プラグイン（powerlevel10k、fzf-tab、autosuggestions 等） |
 | `private_dot_config/nvim/init.lua` | `~/.config/nvim/init.lua` | macism による IME 自動切り替えを含む |
 | `private_dot_config/git/ignore` | `~/.config/git/ignore` | グローバル gitignore |
 | `dot_local/bin/fzf-widgets.sh` | `~/.local/bin/fzf-widgets.sh` | fzf の Rex フローティングパネル連携、Ctrl-G（ghq 選択）、Ctrl-W（worktree 選択） |
+| `.chezmoiexternal.toml.tmpl` | `~/.local/bin/fzf-git.sh` | fzf-git.sh を GitHub main から取得（168時間ごとに再取得）。Ctrl-G → B でブランチ選択 |
 | `.chezmoi.toml.tmpl` | `~/.config/chezmoi/chezmoi.toml` | chezmoi 自体の設定。apply 等で source が変わったら自動 commit / push する |
 | `docs/rex.md` | （配置しない） | Rex の手作業設定のメモ。今後の修正時に参照する |
 

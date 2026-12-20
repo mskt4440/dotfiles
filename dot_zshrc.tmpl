@@ -10,8 +10,9 @@ bindkey -e
 export PATH="$HOME/.local/bin:$PATH"
 
 # mise (activate before the `type` / `command -v` checks below; fzf, sheldon on Linux, and git-wt come from mise)
+# --shims keeps tool paths out of PATH so Claude Code's shell snapshot cannot freeze a per-directory version.
 if type mise &>/dev/null; then
-  eval "$(mise activate zsh)"
+  eval "$(mise activate zsh --shims)"
 fi
 
 # Enabling brew completions
