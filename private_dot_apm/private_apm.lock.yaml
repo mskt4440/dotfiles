@@ -1,0 +1,3195 @@
+lockfile_version: '4'
+apm_version: 1.0.0
+manifest_targets:
+- claude
+- codex
+dependencies:
+- repo_url: anthropics/skills
+  name: doc-coauthoring
+  host: github.com
+  resolved_commit: 2c5958ecac7cee2b583967a2c4981d0f4a75c579
+  resolved_ref: 2c5958ecac7cee2b583967a2c4981d0f4a75c579
+  version: unknown
+  virtual_path: skills/doc-coauthoring
+  is_virtual: true
+  package_type: claude_skill
+  deployed_files:
+  - .claude/skills/doc-coauthoring
+  - .claude/skills/doc-coauthoring/SKILL.md
+  deployed_file_hashes:
+    .claude/skills/doc-coauthoring/SKILL.md: sha256:2e47d78846faeea4a56e9809c52700087a15a2155a3f293a3efbaded81398ef4
+  content_hash: sha256:c5f02f64a32ef7b61092370fd85e142cda7e4dcf429289f422d3c6c1eb3a81e9
+  target_subset:
+  - claude
+- repo_url: anthropics/skills
+  name: docx
+  host: github.com
+  resolved_commit: 2c5958ecac7cee2b583967a2c4981d0f4a75c579
+  resolved_ref: 2c5958ecac7cee2b583967a2c4981d0f4a75c579
+  version: unknown
+  virtual_path: skills/docx
+  is_virtual: true
+  package_type: claude_skill
+  deployed_files:
+  - .claude/skills/docx
+  - .claude/skills/docx/LICENSE.txt
+  - .claude/skills/docx/SKILL.md
+  - .claude/skills/docx/scripts/__init__.py
+  - .claude/skills/docx/scripts/accept_changes.py
+  - .claude/skills/docx/scripts/comment.py
+  - .claude/skills/docx/scripts/merge_runs.py
+  - .claude/skills/docx/scripts/office/helpers/__init__.py
+  - .claude/skills/docx/scripts/office/helpers/pptx_chart.py
+  - .claude/skills/docx/scripts/office/helpers/pptx_slide.py
+  - .claude/skills/docx/scripts/office/helpers/pptx_theme.py
+  - .claude/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-chart.xsd
+  - .claude/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-chartDrawing.xsd
+  - .claude/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-diagram.xsd
+  - .claude/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-lockedCanvas.xsd
+  - .claude/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-main.xsd
+  - .claude/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-picture.xsd
+  - .claude/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-spreadsheetDrawing.xsd
+  - .claude/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-wordprocessingDrawing.xsd
+  - .claude/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/pml.xsd
+  - .claude/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-additionalCharacteristics.xsd
+  - .claude/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-bibliography.xsd
+  - .claude/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-commonSimpleTypes.xsd
+  - .claude/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-customXmlDataProperties.xsd
+  - .claude/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-customXmlSchemaProperties.xsd
+  - .claude/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesCustom.xsd
+  - .claude/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesExtended.xsd
+  - .claude/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesVariantTypes.xsd
+  - .claude/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-math.xsd
+  - .claude/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-relationshipReference.xsd
+  - .claude/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/sml.xsd
+  - .claude/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-main.xsd
+  - .claude/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-officeDrawing.xsd
+  - .claude/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-presentationDrawing.xsd
+  - .claude/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-spreadsheetDrawing.xsd
+  - .claude/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-wordprocessingDrawing.xsd
+  - .claude/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/wml.xsd
+  - .claude/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/xml.xsd
+  - .claude/skills/docx/scripts/office/schemas/ecma/fouth-edition/opc-contentTypes.xsd
+  - .claude/skills/docx/scripts/office/schemas/ecma/fouth-edition/opc-coreProperties.xsd
+  - .claude/skills/docx/scripts/office/schemas/ecma/fouth-edition/opc-digSig.xsd
+  - .claude/skills/docx/scripts/office/schemas/ecma/fouth-edition/opc-relationships.xsd
+  - .claude/skills/docx/scripts/office/schemas/mce/mc.xsd
+  - .claude/skills/docx/scripts/office/schemas/microsoft/wml-2010.xsd
+  - .claude/skills/docx/scripts/office/schemas/microsoft/wml-2012.xsd
+  - .claude/skills/docx/scripts/office/schemas/microsoft/wml-2018.xsd
+  - .claude/skills/docx/scripts/office/schemas/microsoft/wml-cex-2018.xsd
+  - .claude/skills/docx/scripts/office/schemas/microsoft/wml-cid-2016.xsd
+  - .claude/skills/docx/scripts/office/schemas/microsoft/wml-sdtdatahash-2020.xsd
+  - .claude/skills/docx/scripts/office/schemas/microsoft/wml-symex-2015.xsd
+  - .claude/skills/docx/scripts/office/soffice.py
+  - .claude/skills/docx/scripts/office/validate.py
+  - .claude/skills/docx/scripts/office/validators/__init__.py
+  - .claude/skills/docx/scripts/office/validators/base.py
+  - .claude/skills/docx/scripts/office/validators/docx.py
+  - .claude/skills/docx/scripts/office/validators/pptx.py
+  - .claude/skills/docx/scripts/office/validators/redlining.py
+  - .claude/skills/docx/scripts/templates/comments.xml
+  - .claude/skills/docx/scripts/templates/commentsExtended.xml
+  - .claude/skills/docx/scripts/templates/commentsExtensible.xml
+  - .claude/skills/docx/scripts/templates/commentsIds.xml
+  - .claude/skills/docx/scripts/templates/people.xml
+  deployed_file_hashes:
+    .claude/skills/docx/LICENSE.txt: sha256:58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd
+    .claude/skills/docx/SKILL.md: sha256:9e8202e2524a9ed87da67a5b3eaa76e8e6038f4171f8251ad6aaefd34e82a3df
+    .claude/skills/docx/scripts/__init__.py: sha256:01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b
+    .claude/skills/docx/scripts/accept_changes.py: sha256:0c991d2bc7304a1248e9f3bf9b1498f0b6e76641fc457e7cbd73c99b4eef3a74
+    .claude/skills/docx/scripts/comment.py: sha256:37d116e5f56bb142b208c6c6a4bbcf960495abf470ddb7c6675ccfac864ba3d7
+    .claude/skills/docx/scripts/merge_runs.py: sha256:3ab367fd7fba4647943d0aa5e65203b15458551410f5ffc821d902616a4b9f40
+    .claude/skills/docx/scripts/office/helpers/__init__.py: sha256:678e42456d9e10923c8b9a93691cdd993de3433448a184fa72a0c31f4ae086d5
+    .claude/skills/docx/scripts/office/helpers/pptx_chart.py: sha256:47ac266f7d39d11ede6bb0d1f3a19d801394fd2964636f1b48beb701f1832964
+    .claude/skills/docx/scripts/office/helpers/pptx_slide.py: sha256:7b9f69b4a5bd6a2d9eabf9e0e3e796d7a421373145f6a8cd11f60b7ba2d6a5d0
+    .claude/skills/docx/scripts/office/helpers/pptx_theme.py: sha256:ebb54c56e9c13807f5f98f0cae22d47cdd0162da8525eaa664e3f2c8c8d6bb03
+    .claude/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-chart.xsd: sha256:41b93bd8857cc68b1e43be2806a872d736a9bdd6566900062d8fdb57d7bbb354
+    .claude/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-chartDrawing.xsd: sha256:3fd0586f2637b98bb9886f0e0b67d89e1cc987c2d158cc7deb5f5b9890ced412
+    .claude/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-diagram.xsd: sha256:29b254ee0d10414a8504b5a08149c7baec35a60d5ff607d6b3f492aa36815f40
+    .claude/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-lockedCanvas.xsd: sha256:5cb76dabd8b97d1e9308a1700b90c20139be4d50792d21a7f09789f5cccd6026
+    .claude/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-main.xsd: sha256:5375417f0f5394b8dd1a7035b9679151f19a6b65df309dec10cfb4a420cb00e9
+    .claude/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-picture.xsd: sha256:5d389d42befbebd91945d620242347caecd3367f9a3a7cf8d97949507ae1f53c
+    .claude/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-spreadsheetDrawing.xsd: sha256:b4532b6d258832953fbb3ee4c711f4fe25d3faf46a10644b2505f17010d01e88
+    .claude/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-wordprocessingDrawing.xsd: sha256:bdad416b096b61d37b71603b2c949484f9070c830bdaeba93bf35e15c8900614
+    .claude/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/pml.xsd: sha256:d173c3e5d61e42e2e3a97226c632fd2ab7cc481fc4e492365b87024ab546daff
+    .claude/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-additionalCharacteristics.xsd: sha256:3c6709101c6aaa82888df5d8795c33f9e857196790eb320d9194e64be2b6bdd8
+    .claude/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-bibliography.xsd: sha256:0b364451dc36a48dd6dae0f3b6ada05fd9b71e5208211f8ee5537d7e51a587e2
+    .claude/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-commonSimpleTypes.xsd: sha256:e2abacbb9a55ce1365f8961bc1b1395bbc811e512b111000d8c333f98458dece
+    .claude/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-customXmlDataProperties.xsd: sha256:0ef4bb354ff44b923564c4ddbdda5987919d220225129ec94614a618ceafc281
+    .claude/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-customXmlSchemaProperties.xsd: sha256:0d103b99a4a8652f8871552a69d42d2a3760ac6a5e3ef02d979c4273257ff6a4
+    .claude/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesCustom.xsd: sha256:9c085407751b9061c1f996f6c39ce58451be22a8d334f09175f0e89e42736285
+    .claude/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesExtended.xsd: sha256:bc92e36ccd233722d4c5869bec71ddc7b12e2df56059942cce5a39065cc9c368
+    .claude/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesVariantTypes.xsd: sha256:7b5b7413e2c895b1e148e82e292a117d53c7ec65b0696c992edca57b61b4a74b
+    .claude/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-math.xsd: sha256:3213ef1631606250f5010b42cad7ef716f7c59426367798e33c374c0ec391d3a
+    .claude/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-relationshipReference.xsd: sha256:12264f3c03d738311cd9237d212f1c07479e70f0cbe1ae725d29b36539aef637
+    .claude/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/sml.xsd: sha256:beffeed56945c22a77440122c8bdc426f3fcbe7f3b12ea0976c770d1f8d54578
+    .claude/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-main.xsd: sha256:f5ee623b08b6a66935e5aced2f5d8ad0fc71bf9e8e833cd490150c0fa94b8763
+    .claude/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-officeDrawing.xsd: sha256:585bedc1313b40888dcc544cb74cd939a105ee674f3b1d3aa1cc6d34f70ff155
+    .claude/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-presentationDrawing.xsd: sha256:133c9f64a5c5d573b78d0a474122b22506d8eadb5e063f67cdbbb8fa2f161d0e
+    .claude/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-spreadsheetDrawing.xsd: sha256:6bdeb169c3717eb01108853bd9fc5a3750fb1fa5b82abbdd854d49855a40f519
+    .claude/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-wordprocessingDrawing.xsd: sha256:475dcae1e7d1ea46232db6f8481040c15e53a52a3c256831d3df204212b0e831
+    .claude/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/wml.xsd: sha256:c2dd9f61f892deae6acd8d20771ea79b12018af25f3bf8d06639c8542d218cfd
+    .claude/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/xml.xsd: sha256:a539aa2fb154fa50e0f5cc97e6ad7cbc66f8ec3e3746f61ec6a8b0d5d15ecdf2
+    .claude/skills/docx/scripts/office/schemas/ecma/fouth-edition/opc-contentTypes.xsd: sha256:9e0b7209fc69ab11987900404540969976000c5ebe4d4f58c43dc3842886bf3a
+    .claude/skills/docx/scripts/office/schemas/ecma/fouth-edition/opc-coreProperties.xsd: sha256:451958454e8588dfc7cd945981ada142ca06ff3307937f5700df059c2b307fa8
+    .claude/skills/docx/scripts/office/schemas/ecma/fouth-edition/opc-digSig.xsd: sha256:6de111e11403f7cd49027400755bae0ea1cabef2815f09bd40a24f0017613b24
+    .claude/skills/docx/scripts/office/schemas/ecma/fouth-edition/opc-relationships.xsd: sha256:f565adfef5a502044abc3a9153e157edc25af78304d335994afb958874b15e26
+    .claude/skills/docx/scripts/office/schemas/mce/mc.xsd: sha256:3a37e461ecf5a8670fdec34029703401f8728ab9c96ec1739a6ae58d55212413
+    .claude/skills/docx/scripts/office/schemas/microsoft/wml-2010.xsd: sha256:568b26ee156cb9549aa439ca2158965f77b7c1602b7e0316f40ac6cf586e35f2
+    .claude/skills/docx/scripts/office/schemas/microsoft/wml-2012.xsd: sha256:0fa75578a000439a7988ba0c59fdc69f774bbd416cbacc14d07125b3f686cb74
+    .claude/skills/docx/scripts/office/schemas/microsoft/wml-2018.xsd: sha256:be0ff793a22dd31384650c3a4da14c2fa8062751c2e97b0e5ee852bda13c60ad
+    .claude/skills/docx/scripts/office/schemas/microsoft/wml-cex-2018.xsd: sha256:fddc2b880cabb9005aebbc7e783e53c19fec1c03df7d0e2f2076a33a0fdfd081
+    .claude/skills/docx/scripts/office/schemas/microsoft/wml-cid-2016.xsd: sha256:127ca209fa73d7cb708449cb355c871867948a96e4a74f7bf5811ef62d17991d
+    .claude/skills/docx/scripts/office/schemas/microsoft/wml-sdtdatahash-2020.xsd: sha256:842e7163409c8d74f4d7088a8bc99500d80bc75332681a0980055b08f374a604
+    .claude/skills/docx/scripts/office/schemas/microsoft/wml-symex-2015.xsd: sha256:16f6f8072249f431370723c2cd8974672e0d9c897e00e97dd918079df934871b
+    .claude/skills/docx/scripts/office/soffice.py: sha256:df2c8d7249c132a4512d744482e4b5ed0ecbe885f0bcfb1295e7e6a7ced0432c
+    .claude/skills/docx/scripts/office/validate.py: sha256:346a4c89d92fff55e610f11efda48c30228815b29bdb10b987e48f7af70acf1e
+    .claude/skills/docx/scripts/office/validators/__init__.py: sha256:83e0f035c5abea238d3f2c3968afbd511ed022b527b7c9cb60a9434cc34ff987
+    .claude/skills/docx/scripts/office/validators/base.py: sha256:f818ea28c793ba42960fa4498265e2632a62c86f7b5d6aff6fa89dacc02d59ea
+    .claude/skills/docx/scripts/office/validators/docx.py: sha256:93d3444c0ef3f043d21a2285c46d2cda478426b930dc33dcf3b11265935517b5
+    .claude/skills/docx/scripts/office/validators/pptx.py: sha256:17eadad2b7a8374ccbe4cda45693bcd6a36f9d61a7d60f9c9ceef9464dec8299
+    .claude/skills/docx/scripts/office/validators/redlining.py: sha256:ed50d0885eee4b9c387f546b059bcaed64086815880a5167336244f93e305123
+    .claude/skills/docx/scripts/templates/comments.xml: sha256:a08ba83ee8790ac9e3dc61921f4988f19edd7e06ac09d6f1897a877c1581818d
+    .claude/skills/docx/scripts/templates/commentsExtended.xml: sha256:544eeecfeceed4b468fff163cd9c366d33641c8b8ab691ce002576197846afe8
+    .claude/skills/docx/scripts/templates/commentsExtensible.xml: sha256:bad10b3283e6ad6e7ef6d1ca5169683721ed690ee331282c65df04017e080631
+    .claude/skills/docx/scripts/templates/commentsIds.xml: sha256:db20f9616e004ec42ef736e80c2384e45db0f8d1194d31dc8b37c7d6ecdd6420
+    .claude/skills/docx/scripts/templates/people.xml: sha256:056f63aa1197fd8c9dda980c9f1b9ff016fd5fa4a462df8aec5f384f39d23e37
+  content_hash: sha256:693b6a3ca9812b7f3473dec242fcef0f773810a39b58d047f242c9041b768ba0
+  target_subset:
+  - claude
+- repo_url: anthropics/skills
+  name: mcp-builder
+  host: github.com
+  resolved_commit: 2c5958ecac7cee2b583967a2c4981d0f4a75c579
+  resolved_ref: 2c5958ecac7cee2b583967a2c4981d0f4a75c579
+  version: unknown
+  virtual_path: skills/mcp-builder
+  is_virtual: true
+  package_type: claude_skill
+  deployed_files:
+  - .claude/skills/mcp-builder
+  - .claude/skills/mcp-builder/LICENSE.txt
+  - .claude/skills/mcp-builder/SKILL.md
+  - .claude/skills/mcp-builder/reference/evaluation.md
+  - .claude/skills/mcp-builder/reference/mcp_best_practices.md
+  - .claude/skills/mcp-builder/reference/node_mcp_server.md
+  - .claude/skills/mcp-builder/reference/node_mcp_server_v2.md
+  - .claude/skills/mcp-builder/reference/python_mcp_server.md
+  - .claude/skills/mcp-builder/scripts/connections.py
+  - .claude/skills/mcp-builder/scripts/evaluation.py
+  - .claude/skills/mcp-builder/scripts/example_evaluation.xml
+  - .claude/skills/mcp-builder/scripts/requirements.txt
+  deployed_file_hashes:
+    .claude/skills/mcp-builder/LICENSE.txt: sha256:bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362
+    .claude/skills/mcp-builder/SKILL.md: sha256:b483b56d6673134497e45489c317f26ae0f1429c194db0297e43073e17e6748c
+    .claude/skills/mcp-builder/reference/evaluation.md: sha256:8c99479f8a2d22a636c38e274537aac3610879e26f34e0709825077c4576f427
+    .claude/skills/mcp-builder/reference/mcp_best_practices.md: sha256:80fb4369a349447cf18ecdd7494fe7938b6065377e9f08c077cec411093a3007
+    .claude/skills/mcp-builder/reference/node_mcp_server.md: sha256:ee3c95d812e450f6168b734390d0c9ef6f8ebeef041d73a122c972dfbd4d476a
+    .claude/skills/mcp-builder/reference/node_mcp_server_v2.md: sha256:49b2fe48f33910b743ae3a56353fffa5d5f252f531053f24f2da4e5914c0d3aa
+    .claude/skills/mcp-builder/reference/python_mcp_server.md: sha256:2da52f77e675191014ca2e146a4b95aa04d0ca7dd7e2b100322df15ade685e80
+    .claude/skills/mcp-builder/scripts/connections.py: sha256:9403668a2041568772082a8b334122c1f88daf0541fb393af4522d0094a47a6e
+    .claude/skills/mcp-builder/scripts/evaluation.py: sha256:49ed1d17cdce5da101b210197740713f49b935c29d4f339542a14b132658e6f7
+    .claude/skills/mcp-builder/scripts/example_evaluation.xml: sha256:9272b348ddcc4b06ba562367ccd0770e018158c0068ac5116d5e34aaeff8777a
+    .claude/skills/mcp-builder/scripts/requirements.txt: sha256:d5d7558b2368ecea9dfeed7d1fbc71ee9e0750bebd1282faa527d528a344c3c7
+  content_hash: sha256:f8e859b421059ba94694ae55e7132475f25ddc61bb14150340cad9d67b474c34
+  target_subset:
+  - claude
+- repo_url: anthropics/skills
+  name: pdf
+  host: github.com
+  resolved_commit: 2c5958ecac7cee2b583967a2c4981d0f4a75c579
+  resolved_ref: 2c5958ecac7cee2b583967a2c4981d0f4a75c579
+  version: unknown
+  virtual_path: skills/pdf
+  is_virtual: true
+  package_type: claude_skill
+  deployed_files:
+  - .claude/skills/pdf
+  - .claude/skills/pdf/LICENSE.txt
+  - .claude/skills/pdf/SKILL.md
+  - .claude/skills/pdf/forms.md
+  - .claude/skills/pdf/reference.md
+  - .claude/skills/pdf/scripts/check_bounding_boxes.py
+  - .claude/skills/pdf/scripts/check_fillable_fields.py
+  - .claude/skills/pdf/scripts/convert_pdf_to_images.py
+  - .claude/skills/pdf/scripts/create_validation_image.py
+  - .claude/skills/pdf/scripts/extract_form_field_info.py
+  - .claude/skills/pdf/scripts/extract_form_structure.py
+  - .claude/skills/pdf/scripts/fill_fillable_fields.py
+  - .claude/skills/pdf/scripts/fill_pdf_form_with_annotations.py
+  deployed_file_hashes:
+    .claude/skills/pdf/LICENSE.txt: sha256:58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd
+    .claude/skills/pdf/SKILL.md: sha256:d1c7caf5f35eb7d37877dd7fc33a095037be2b34fb5d2f7f4d43bde3165bb4ee
+    .claude/skills/pdf/forms.md: sha256:9530b3f57034792e0242a3abfe8b3c296466329551916f2ff6c5a70db78f7e44
+    .claude/skills/pdf/reference.md: sha256:03a5f964f8abecbbe156f363356e927e864d7ee964f1012c84ee1bfc8acbeb95
+    .claude/skills/pdf/scripts/check_bounding_boxes.py: sha256:0ced522402dd7b3c82a0be9518cf4e485fa9cc0467d7beab6ddb04cb36fcc3e1
+    .claude/skills/pdf/scripts/check_fillable_fields.py: sha256:1fe10b9980a5493c9bbec8c20630c603eaa475b45403751c08f26738736647b8
+    .claude/skills/pdf/scripts/convert_pdf_to_images.py: sha256:7f58e292a67e18a8ff000d30bad2469389546731f7e8a698cc1d0aed001ea15d
+    .claude/skills/pdf/scripts/create_validation_image.py: sha256:8fa9fd7962c9f940045b81cf6b991e7c1057c1838e3f9cc6d305007a222ffebf
+    .claude/skills/pdf/scripts/extract_form_field_info.py: sha256:bb235b36f497bbb1c7c6821cecf527bbba7213520de11219da99f7b13a38c109
+    .claude/skills/pdf/scripts/extract_form_structure.py: sha256:6814e3fe8f78c2b16d766c132b5a727ff7a31b71d76a7d46bd6e40fe50bc97c5
+    .claude/skills/pdf/scripts/fill_fillable_fields.py: sha256:d140872c2e92e41b1e05370ae8d270c5b7f5ebdf55d9905f03bc974a9c708ff5
+    .claude/skills/pdf/scripts/fill_pdf_form_with_annotations.py: sha256:8a56e063a49ed53c0b0e1d312ecf8023af76816ed139486ec3b539873de202fd
+  content_hash: sha256:589ad497e067e34ce7f58beac282d7199b95b6291f1cd2cc3fac4b14878e996f
+  target_subset:
+  - claude
+- repo_url: anthropics/skills
+  name: skill-creator
+  host: github.com
+  resolved_commit: 2c5958ecac7cee2b583967a2c4981d0f4a75c579
+  resolved_ref: 2c5958ecac7cee2b583967a2c4981d0f4a75c579
+  version: unknown
+  virtual_path: skills/skill-creator
+  is_virtual: true
+  package_type: claude_skill
+  deployed_files:
+  - .claude/skills/skill-creator
+  - .claude/skills/skill-creator/LICENSE.txt
+  - .claude/skills/skill-creator/SKILL.md
+  - .claude/skills/skill-creator/agents/analyzer.md
+  - .claude/skills/skill-creator/agents/comparator.md
+  - .claude/skills/skill-creator/agents/grader.md
+  - .claude/skills/skill-creator/assets/eval_review.html
+  - .claude/skills/skill-creator/eval-viewer/generate_review.py
+  - .claude/skills/skill-creator/eval-viewer/viewer.html
+  - .claude/skills/skill-creator/references/schemas.md
+  - .claude/skills/skill-creator/scripts/__init__.py
+  - .claude/skills/skill-creator/scripts/aggregate_benchmark.py
+  - .claude/skills/skill-creator/scripts/generate_report.py
+  - .claude/skills/skill-creator/scripts/improve_description.py
+  - .claude/skills/skill-creator/scripts/package_skill.py
+  - .claude/skills/skill-creator/scripts/quick_validate.py
+  - .claude/skills/skill-creator/scripts/run_eval.py
+  - .claude/skills/skill-creator/scripts/run_loop.py
+  - .claude/skills/skill-creator/scripts/utils.py
+  deployed_file_hashes:
+    .claude/skills/skill-creator/LICENSE.txt: sha256:bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362
+    .claude/skills/skill-creator/SKILL.md: sha256:dcd4803e61e913e6fc27294184cd3a71f09f5e924ff20c8a9a20173e7b3c2bcf
+    .claude/skills/skill-creator/agents/analyzer.md: sha256:bf68f4cac5a56c673a928c2e6d619586c5b93ea364026ab37547772cb45a663a
+    .claude/skills/skill-creator/agents/comparator.md: sha256:fe1fc9787c495d864c5d6eada47396478572325fde1b33a96d78bf4b849b7a3e
+    .claude/skills/skill-creator/agents/grader.md: sha256:57134da0c1a4eea33fbd74a1c9c44aa814f07d6bc64de303edb586f941e5d21a
+    .claude/skills/skill-creator/assets/eval_review.html: sha256:ce477dcc74dc1c0d1d3352646a79167b5a63634e936b1019160025065974e452
+    .claude/skills/skill-creator/eval-viewer/generate_review.py: sha256:fc9d1b9243fe5ab6012ebd579bd76d0035de1b79fd3b969de114defab26478fb
+    .claude/skills/skill-creator/eval-viewer/viewer.html: sha256:a53213426ee1100441d701a3a0d49cda7a842f992d2c36463f4d3cc0258575fa
+    .claude/skills/skill-creator/references/schemas.md: sha256:8e8876180a8989b406a4d3edddf875b04cdfd5805cc8616686d552b11ce4455f
+    .claude/skills/skill-creator/scripts/__init__.py: sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+    .claude/skills/skill-creator/scripts/aggregate_benchmark.py: sha256:123ef128ea5ccc01a4b1ac212ef5567f21e9c13d3d240609780beeb3200c49aa
+    .claude/skills/skill-creator/scripts/generate_report.py: sha256:13df7118a3c50c83c4c3250a606d5f2b20b25a3d44cbc392b3d669ec75281453
+    .claude/skills/skill-creator/scripts/improve_description.py: sha256:87d864570220b699fac52da309d2d6efdb060647bfebc74f768128e646accf80
+    .claude/skills/skill-creator/scripts/package_skill.py: sha256:1a33059b0db1ef73375d46d513e5ea81369d2e8838c970597b0d52ddef8d1c0f
+    .claude/skills/skill-creator/scripts/quick_validate.py: sha256:67cf5703402013936c8fb75ad6a1afecd8841d45cc5e606b634eb05825fde365
+    .claude/skills/skill-creator/scripts/run_eval.py: sha256:43e3b8f80dbf69c343967ba77e268fae991d9fa3ed68b32a0ff02532cd48657f
+    .claude/skills/skill-creator/scripts/run_loop.py: sha256:7bd6f674203168520517eec94c55f493c0d154339b061b4d7c0f0dad187d0f21
+    .claude/skills/skill-creator/scripts/utils.py: sha256:3af8ae62c40c73ab712207436a0d9a981e845f25c5a7040229eb189cc8e45bb1
+  content_hash: sha256:412558e2d4103a965f8bd319273797a4787f1d4635c2b16f1df0d77d7e0680f4
+  target_subset:
+  - claude
+- repo_url: anthropics/skills
+  name: xlsx
+  host: github.com
+  resolved_commit: 2c5958ecac7cee2b583967a2c4981d0f4a75c579
+  resolved_ref: 2c5958ecac7cee2b583967a2c4981d0f4a75c579
+  version: unknown
+  virtual_path: skills/xlsx
+  is_virtual: true
+  package_type: claude_skill
+  deployed_files:
+  - .claude/skills/xlsx
+  - .claude/skills/xlsx/LICENSE.txt
+  - .claude/skills/xlsx/SKILL.md
+  - .claude/skills/xlsx/scripts/office/helpers/__init__.py
+  - .claude/skills/xlsx/scripts/office/helpers/pptx_chart.py
+  - .claude/skills/xlsx/scripts/office/helpers/pptx_slide.py
+  - .claude/skills/xlsx/scripts/office/helpers/pptx_theme.py
+  - .claude/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-chart.xsd
+  - .claude/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-chartDrawing.xsd
+  - .claude/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-diagram.xsd
+  - .claude/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-lockedCanvas.xsd
+  - .claude/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-main.xsd
+  - .claude/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-picture.xsd
+  - .claude/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-spreadsheetDrawing.xsd
+  - .claude/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-wordprocessingDrawing.xsd
+  - .claude/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/pml.xsd
+  - .claude/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-additionalCharacteristics.xsd
+  - .claude/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-bibliography.xsd
+  - .claude/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-commonSimpleTypes.xsd
+  - .claude/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-customXmlDataProperties.xsd
+  - .claude/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-customXmlSchemaProperties.xsd
+  - .claude/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesCustom.xsd
+  - .claude/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesExtended.xsd
+  - .claude/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesVariantTypes.xsd
+  - .claude/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-math.xsd
+  - .claude/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-relationshipReference.xsd
+  - .claude/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/sml.xsd
+  - .claude/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-main.xsd
+  - .claude/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-officeDrawing.xsd
+  - .claude/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-presentationDrawing.xsd
+  - .claude/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-spreadsheetDrawing.xsd
+  - .claude/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-wordprocessingDrawing.xsd
+  - .claude/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/wml.xsd
+  - .claude/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/xml.xsd
+  - .claude/skills/xlsx/scripts/office/schemas/ecma/fouth-edition/opc-contentTypes.xsd
+  - .claude/skills/xlsx/scripts/office/schemas/ecma/fouth-edition/opc-coreProperties.xsd
+  - .claude/skills/xlsx/scripts/office/schemas/ecma/fouth-edition/opc-digSig.xsd
+  - .claude/skills/xlsx/scripts/office/schemas/ecma/fouth-edition/opc-relationships.xsd
+  - .claude/skills/xlsx/scripts/office/schemas/mce/mc.xsd
+  - .claude/skills/xlsx/scripts/office/schemas/microsoft/wml-2010.xsd
+  - .claude/skills/xlsx/scripts/office/schemas/microsoft/wml-2012.xsd
+  - .claude/skills/xlsx/scripts/office/schemas/microsoft/wml-2018.xsd
+  - .claude/skills/xlsx/scripts/office/schemas/microsoft/wml-cex-2018.xsd
+  - .claude/skills/xlsx/scripts/office/schemas/microsoft/wml-cid-2016.xsd
+  - .claude/skills/xlsx/scripts/office/schemas/microsoft/wml-sdtdatahash-2020.xsd
+  - .claude/skills/xlsx/scripts/office/schemas/microsoft/wml-symex-2015.xsd
+  - .claude/skills/xlsx/scripts/office/soffice.py
+  - .claude/skills/xlsx/scripts/office/validate.py
+  - .claude/skills/xlsx/scripts/office/validators/__init__.py
+  - .claude/skills/xlsx/scripts/office/validators/base.py
+  - .claude/skills/xlsx/scripts/office/validators/docx.py
+  - .claude/skills/xlsx/scripts/office/validators/pptx.py
+  - .claude/skills/xlsx/scripts/office/validators/redlining.py
+  - .claude/skills/xlsx/scripts/recalc.py
+  deployed_file_hashes:
+    .claude/skills/xlsx/LICENSE.txt: sha256:58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd
+    .claude/skills/xlsx/SKILL.md: sha256:caa1e1c29cf974c8d874bf3d0a70838445e7342b570f856ddb3e4a21ef7c7e8b
+    .claude/skills/xlsx/scripts/office/helpers/__init__.py: sha256:678e42456d9e10923c8b9a93691cdd993de3433448a184fa72a0c31f4ae086d5
+    .claude/skills/xlsx/scripts/office/helpers/pptx_chart.py: sha256:47ac266f7d39d11ede6bb0d1f3a19d801394fd2964636f1b48beb701f1832964
+    .claude/skills/xlsx/scripts/office/helpers/pptx_slide.py: sha256:7b9f69b4a5bd6a2d9eabf9e0e3e796d7a421373145f6a8cd11f60b7ba2d6a5d0
+    .claude/skills/xlsx/scripts/office/helpers/pptx_theme.py: sha256:ebb54c56e9c13807f5f98f0cae22d47cdd0162da8525eaa664e3f2c8c8d6bb03
+    .claude/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-chart.xsd: sha256:41b93bd8857cc68b1e43be2806a872d736a9bdd6566900062d8fdb57d7bbb354
+    .claude/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-chartDrawing.xsd: sha256:3fd0586f2637b98bb9886f0e0b67d89e1cc987c2d158cc7deb5f5b9890ced412
+    .claude/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-diagram.xsd: sha256:29b254ee0d10414a8504b5a08149c7baec35a60d5ff607d6b3f492aa36815f40
+    .claude/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-lockedCanvas.xsd: sha256:5cb76dabd8b97d1e9308a1700b90c20139be4d50792d21a7f09789f5cccd6026
+    .claude/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-main.xsd: sha256:5375417f0f5394b8dd1a7035b9679151f19a6b65df309dec10cfb4a420cb00e9
+    .claude/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-picture.xsd: sha256:5d389d42befbebd91945d620242347caecd3367f9a3a7cf8d97949507ae1f53c
+    .claude/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-spreadsheetDrawing.xsd: sha256:b4532b6d258832953fbb3ee4c711f4fe25d3faf46a10644b2505f17010d01e88
+    .claude/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-wordprocessingDrawing.xsd: sha256:bdad416b096b61d37b71603b2c949484f9070c830bdaeba93bf35e15c8900614
+    .claude/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/pml.xsd: sha256:d173c3e5d61e42e2e3a97226c632fd2ab7cc481fc4e492365b87024ab546daff
+    .claude/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-additionalCharacteristics.xsd: sha256:3c6709101c6aaa82888df5d8795c33f9e857196790eb320d9194e64be2b6bdd8
+    .claude/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-bibliography.xsd: sha256:0b364451dc36a48dd6dae0f3b6ada05fd9b71e5208211f8ee5537d7e51a587e2
+    .claude/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-commonSimpleTypes.xsd: sha256:e2abacbb9a55ce1365f8961bc1b1395bbc811e512b111000d8c333f98458dece
+    .claude/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-customXmlDataProperties.xsd: sha256:0ef4bb354ff44b923564c4ddbdda5987919d220225129ec94614a618ceafc281
+    .claude/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-customXmlSchemaProperties.xsd: sha256:0d103b99a4a8652f8871552a69d42d2a3760ac6a5e3ef02d979c4273257ff6a4
+    .claude/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesCustom.xsd: sha256:9c085407751b9061c1f996f6c39ce58451be22a8d334f09175f0e89e42736285
+    .claude/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesExtended.xsd: sha256:bc92e36ccd233722d4c5869bec71ddc7b12e2df56059942cce5a39065cc9c368
+    .claude/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesVariantTypes.xsd: sha256:7b5b7413e2c895b1e148e82e292a117d53c7ec65b0696c992edca57b61b4a74b
+    .claude/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-math.xsd: sha256:3213ef1631606250f5010b42cad7ef716f7c59426367798e33c374c0ec391d3a
+    .claude/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-relationshipReference.xsd: sha256:12264f3c03d738311cd9237d212f1c07479e70f0cbe1ae725d29b36539aef637
+    .claude/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/sml.xsd: sha256:beffeed56945c22a77440122c8bdc426f3fcbe7f3b12ea0976c770d1f8d54578
+    .claude/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-main.xsd: sha256:f5ee623b08b6a66935e5aced2f5d8ad0fc71bf9e8e833cd490150c0fa94b8763
+    .claude/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-officeDrawing.xsd: sha256:585bedc1313b40888dcc544cb74cd939a105ee674f3b1d3aa1cc6d34f70ff155
+    .claude/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-presentationDrawing.xsd: sha256:133c9f64a5c5d573b78d0a474122b22506d8eadb5e063f67cdbbb8fa2f161d0e
+    .claude/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-spreadsheetDrawing.xsd: sha256:6bdeb169c3717eb01108853bd9fc5a3750fb1fa5b82abbdd854d49855a40f519
+    .claude/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-wordprocessingDrawing.xsd: sha256:475dcae1e7d1ea46232db6f8481040c15e53a52a3c256831d3df204212b0e831
+    .claude/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/wml.xsd: sha256:c2dd9f61f892deae6acd8d20771ea79b12018af25f3bf8d06639c8542d218cfd
+    .claude/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/xml.xsd: sha256:a539aa2fb154fa50e0f5cc97e6ad7cbc66f8ec3e3746f61ec6a8b0d5d15ecdf2
+    .claude/skills/xlsx/scripts/office/schemas/ecma/fouth-edition/opc-contentTypes.xsd: sha256:9e0b7209fc69ab11987900404540969976000c5ebe4d4f58c43dc3842886bf3a
+    .claude/skills/xlsx/scripts/office/schemas/ecma/fouth-edition/opc-coreProperties.xsd: sha256:451958454e8588dfc7cd945981ada142ca06ff3307937f5700df059c2b307fa8
+    .claude/skills/xlsx/scripts/office/schemas/ecma/fouth-edition/opc-digSig.xsd: sha256:6de111e11403f7cd49027400755bae0ea1cabef2815f09bd40a24f0017613b24
+    .claude/skills/xlsx/scripts/office/schemas/ecma/fouth-edition/opc-relationships.xsd: sha256:f565adfef5a502044abc3a9153e157edc25af78304d335994afb958874b15e26
+    .claude/skills/xlsx/scripts/office/schemas/mce/mc.xsd: sha256:3a37e461ecf5a8670fdec34029703401f8728ab9c96ec1739a6ae58d55212413
+    .claude/skills/xlsx/scripts/office/schemas/microsoft/wml-2010.xsd: sha256:568b26ee156cb9549aa439ca2158965f77b7c1602b7e0316f40ac6cf586e35f2
+    .claude/skills/xlsx/scripts/office/schemas/microsoft/wml-2012.xsd: sha256:0fa75578a000439a7988ba0c59fdc69f774bbd416cbacc14d07125b3f686cb74
+    .claude/skills/xlsx/scripts/office/schemas/microsoft/wml-2018.xsd: sha256:be0ff793a22dd31384650c3a4da14c2fa8062751c2e97b0e5ee852bda13c60ad
+    .claude/skills/xlsx/scripts/office/schemas/microsoft/wml-cex-2018.xsd: sha256:fddc2b880cabb9005aebbc7e783e53c19fec1c03df7d0e2f2076a33a0fdfd081
+    .claude/skills/xlsx/scripts/office/schemas/microsoft/wml-cid-2016.xsd: sha256:127ca209fa73d7cb708449cb355c871867948a96e4a74f7bf5811ef62d17991d
+    .claude/skills/xlsx/scripts/office/schemas/microsoft/wml-sdtdatahash-2020.xsd: sha256:842e7163409c8d74f4d7088a8bc99500d80bc75332681a0980055b08f374a604
+    .claude/skills/xlsx/scripts/office/schemas/microsoft/wml-symex-2015.xsd: sha256:16f6f8072249f431370723c2cd8974672e0d9c897e00e97dd918079df934871b
+    .claude/skills/xlsx/scripts/office/soffice.py: sha256:df2c8d7249c132a4512d744482e4b5ed0ecbe885f0bcfb1295e7e6a7ced0432c
+    .claude/skills/xlsx/scripts/office/validate.py: sha256:346a4c89d92fff55e610f11efda48c30228815b29bdb10b987e48f7af70acf1e
+    .claude/skills/xlsx/scripts/office/validators/__init__.py: sha256:83e0f035c5abea238d3f2c3968afbd511ed022b527b7c9cb60a9434cc34ff987
+    .claude/skills/xlsx/scripts/office/validators/base.py: sha256:f818ea28c793ba42960fa4498265e2632a62c86f7b5d6aff6fa89dacc02d59ea
+    .claude/skills/xlsx/scripts/office/validators/docx.py: sha256:93d3444c0ef3f043d21a2285c46d2cda478426b930dc33dcf3b11265935517b5
+    .claude/skills/xlsx/scripts/office/validators/pptx.py: sha256:17eadad2b7a8374ccbe4cda45693bcd6a36f9d61a7d60f9c9ceef9464dec8299
+    .claude/skills/xlsx/scripts/office/validators/redlining.py: sha256:ed50d0885eee4b9c387f546b059bcaed64086815880a5167336244f93e305123
+    .claude/skills/xlsx/scripts/recalc.py: sha256:66f6e726d5a53cfabea0b6471d6669deb95e54e96cb7913b687e4388da1bb3d9
+  content_hash: sha256:7a2a4c40feb0ab60cb44675f8e97c4074710b1bcbf6798fb37b0af47fb9744c2
+  target_subset:
+  - claude
+- repo_url: hashicorp/agent-skills
+  name: terraform-style-guide
+  host: github.com
+  resolved_commit: 5e30fa5c867ba6777c37e4206babfd08049c396f
+  resolved_ref: 5e30fa5c867ba6777c37e4206babfd08049c396f
+  version: unknown
+  virtual_path: plugins/terraform/skills/terraform-style-guide
+  is_virtual: true
+  package_type: claude_skill
+  deployed_files:
+  - .claude/skills/terraform-style-guide
+  - .claude/skills/terraform-style-guide/LICENSE
+  - .claude/skills/terraform-style-guide/SECURITY.md
+  - .claude/skills/terraform-style-guide/SKILL.md
+  deployed_file_hashes:
+    .claude/skills/terraform-style-guide/LICENSE: sha256:3f3d9e0024b1921b067d6f7f88deb4a60cbe7a78e76c64e3f1d7fc3b779b9d04
+    .claude/skills/terraform-style-guide/SECURITY.md: sha256:3dc8ffa10139e9772c5c102fee6377f66f5167bd043a7c43e6e5df682dc75f92
+    .claude/skills/terraform-style-guide/SKILL.md: sha256:3a5c2e06a1daa07600d03f48328d1479284e7a9d59d66b2663693ca972080e22
+  content_hash: sha256:5859d3346d9a02fc04261eba64e0cab769df6a221d7eb2f7938a88da14f26f67
+  target_subset:
+  - claude
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:3f3d9e0024b1921b067d6f7f88deb4a60cbe7a78e76c64e3f1d7fc3b779b9d04
+- repo_url: hashicorp/agent-skills
+  name: terraform-test
+  host: github.com
+  resolved_commit: 5e30fa5c867ba6777c37e4206babfd08049c396f
+  resolved_ref: 5e30fa5c867ba6777c37e4206babfd08049c396f
+  version: unknown
+  virtual_path: plugins/terraform/skills/terraform-test
+  is_virtual: true
+  package_type: claude_skill
+  deployed_files:
+  - .claude/skills/terraform-test
+  - .claude/skills/terraform-test/LICENSE
+  - .claude/skills/terraform-test/SKILL.md
+  - .claude/skills/terraform-test/references/CI_CD.md
+  - .claude/skills/terraform-test/references/EXAMPLES.md
+  - .claude/skills/terraform-test/references/MOCK_PROVIDERS.md
+  deployed_file_hashes:
+    .claude/skills/terraform-test/LICENSE: sha256:3f3d9e0024b1921b067d6f7f88deb4a60cbe7a78e76c64e3f1d7fc3b779b9d04
+    .claude/skills/terraform-test/SKILL.md: sha256:bba613c50727af9a8e47e690b0e16a4093f0239afec495016e016b5152c9a598
+    .claude/skills/terraform-test/references/CI_CD.md: sha256:88fdffa4d3b8f361c570cb7c0df90a44380c70eb4471b3e27d552f32820179c8
+    .claude/skills/terraform-test/references/EXAMPLES.md: sha256:e57ef65b6c6545e00f7dc6106c71d44d29e819923ea8e0040efb38fbfbc60f50
+    .claude/skills/terraform-test/references/MOCK_PROVIDERS.md: sha256:788a9fcb988df8a207c1251fd971a11d1cd59b6b8e4023907b00a0fee976c001
+  content_hash: sha256:40ff17c2e76f924075da2eab9b42be631ad81f190afd780868dc6d1cf27d22a5
+  target_subset:
+  - claude
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:3f3d9e0024b1921b067d6f7f88deb4a60cbe7a78e76c64e3f1d7fc3b779b9d04
+- repo_url: microsoft/playwright-cli
+  name: playwright-cli
+  host: github.com
+  resolved_commit: 4bc00fb7fa5b4329f2fb53ac4743a066c2c664e8
+  resolved_ref: 4bc00fb7fa5b4329f2fb53ac4743a066c2c664e8
+  version: unknown
+  virtual_path: skills/playwright-cli
+  is_virtual: true
+  package_type: claude_skill
+  deployed_files:
+  - .claude/skills/playwright-cli
+  - .claude/skills/playwright-cli/LICENSE
+  - .claude/skills/playwright-cli/SKILL.md
+  - .claude/skills/playwright-cli/references/element-attributes.md
+  - .claude/skills/playwright-cli/references/playwright-tests.md
+  - .claude/skills/playwright-cli/references/pr-attachments.md
+  - .claude/skills/playwright-cli/references/request-mocking.md
+  - .claude/skills/playwright-cli/references/running-code.md
+  - .claude/skills/playwright-cli/references/session-management.md
+  - .claude/skills/playwright-cli/references/storage-state.md
+  - .claude/skills/playwright-cli/references/test-generation.md
+  - .claude/skills/playwright-cli/references/tracing.md
+  - .claude/skills/playwright-cli/references/video-recording.md
+  deployed_file_hashes:
+    .claude/skills/playwright-cli/LICENSE: sha256:c16f8dcf1a368b83be78d826ea23de4079fe1b4469a0ab9ee20563f37ff3d44b
+    .claude/skills/playwright-cli/SKILL.md: sha256:b07a6cbe4e5b638046fe0b9df0e84783cb9899f0aed3db1eef915601c3260a64
+    .claude/skills/playwright-cli/references/element-attributes.md: sha256:bf19aa4671e0a50a0fefa9c790f39124e803060eefe395042b723c29fcb7faa2
+    .claude/skills/playwright-cli/references/playwright-tests.md: sha256:c5b0719fef2cfdff50bd744051b2f9afc119775db4b48e9b2882c1cf3886797c
+    .claude/skills/playwright-cli/references/pr-attachments.md: sha256:24b118e74598be72e73e24fe223d295b9099c85b1860a7c8f6e5690c9038fa2a
+    .claude/skills/playwright-cli/references/request-mocking.md: sha256:54e801c9663fc2b6d68ceb058cb1c360724c2499f42acc7852a68e83e5b5f37c
+    .claude/skills/playwright-cli/references/running-code.md: sha256:eac97e0b77e723f8b1d7b64f276f92efa72f74453f45a805352d27ea1853a495
+    .claude/skills/playwright-cli/references/session-management.md: sha256:a4f16271f95d3eec7bc56e659d8adbb8f6ad7d603a6fa15efdcdd071a50c6ce3
+    .claude/skills/playwright-cli/references/storage-state.md: sha256:71e90f774b5a7d61367f2336940f30be7c5693d43197b63d1154634b99ae5045
+    .claude/skills/playwright-cli/references/test-generation.md: sha256:b9c5dda349a469b9abf9f10f3787135e6521f433f5743de399a164e14e76f7ce
+    .claude/skills/playwright-cli/references/tracing.md: sha256:4e397e16e6bd92d8696cb815c4ee6dc4ce0be1da9e760e261a9c30b44c7857c7
+    .claude/skills/playwright-cli/references/video-recording.md: sha256:1c800b897824cb54394c34265d8ebffdbb530adfc8d612c5d798b667a1799f48
+  content_hash: sha256:427642621a172993bfa3866b53f20c3c9863d8109e4065179743636c99625419
+  target_subset:
+  - claude
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:c16f8dcf1a368b83be78d826ea23de4079fe1b4469a0ab9ee20563f37ff3d44b
+- repo_url: mizchi/skills
+  name: empirical-prompt-tuning
+  host: github.com
+  resolved_commit: ab4eb2f7a92a13fb37c225ab427f2f492143ace1
+  resolved_ref: ab4eb2f7a92a13fb37c225ab427f2f492143ace1
+  version: unknown
+  virtual_path: empirical-prompt-tuning
+  is_virtual: true
+  package_type: claude_skill
+  deployed_files:
+  - .claude/skills/empirical-prompt-tuning
+  - .claude/skills/empirical-prompt-tuning/README.md
+  - .claude/skills/empirical-prompt-tuning/SKILL-ja.md
+  - .claude/skills/empirical-prompt-tuning/SKILL.md
+  deployed_file_hashes:
+    .claude/skills/empirical-prompt-tuning/README.md: sha256:5fc8e7774a7290497c941e46baeb2712731dd92a7ea2ddff75fecc9173ccc347
+    .claude/skills/empirical-prompt-tuning/SKILL-ja.md: sha256:0a38d830802c2e08a7faca13928fedf6911e00b896946b4b03910d662de6dea5
+    .claude/skills/empirical-prompt-tuning/SKILL.md: sha256:252418e7ef022981d2dda2e3ec57fa1c786d30af68c50b7e062edf1d7361b0cb
+  content_hash: sha256:4e61dbb22707b408a49e0382285e1071304c4be73d784e795a62f0b28719dae3
+  target_subset:
+  - claude
+- repo_url: mskt4440/agent-skills
+  name: designing-rest-apis
+  host: github.com
+  resolved_commit: 7c09f83e3c5d3970ac723885c3d74e71abfacf08
+  resolved_ref: main
+  version: unknown
+  virtual_path: skills/designing-rest-apis
+  is_virtual: true
+  package_type: claude_skill
+  deployed_files:
+  - .claude/skills/designing-rest-apis
+  - .claude/skills/designing-rest-apis/LICENSE
+  - .claude/skills/designing-rest-apis/SKILL.md
+  deployed_file_hashes:
+    .claude/skills/designing-rest-apis/LICENSE: sha256:47bf71af436fb7e2fd4e3f200d199e181103782c2d0a60f5cc2fd25b04bdf7e3
+    .claude/skills/designing-rest-apis/SKILL.md: sha256:5253e7b1200cdb4ac8e56333f3a7a6e399352bd4a876b629dae7bf6fd750c32f
+  content_hash: sha256:b837f15fb2aa1b2b527130ef8d5e436f10d3a61f629e1904a18cb6ec7365540c
+  target_subset:
+  - claude
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:47bf71af436fb7e2fd4e3f200d199e181103782c2d0a60f5cc2fd25b04bdf7e3
+- repo_url: mskt4440/agent-skills
+  name: managing-chezmoi-dotfiles
+  host: github.com
+  resolved_commit: 7c09f83e3c5d3970ac723885c3d74e71abfacf08
+  resolved_ref: main
+  version: unknown
+  virtual_path: skills/managing-chezmoi-dotfiles
+  is_virtual: true
+  package_type: claude_skill
+  deployed_files:
+  - .agents/skills/managing-chezmoi-dotfiles
+  - .agents/skills/managing-chezmoi-dotfiles/LICENSE
+  - .agents/skills/managing-chezmoi-dotfiles/SKILL.md
+  - .agents/skills/managing-chezmoi-dotfiles/references/special-targets.md
+  - .agents/skills/managing-chezmoi-dotfiles/references/troubleshooting.md
+  - .claude/skills/managing-chezmoi-dotfiles
+  - .claude/skills/managing-chezmoi-dotfiles/LICENSE
+  - .claude/skills/managing-chezmoi-dotfiles/SKILL.md
+  - .claude/skills/managing-chezmoi-dotfiles/references/special-targets.md
+  - .claude/skills/managing-chezmoi-dotfiles/references/troubleshooting.md
+  deployed_file_hashes:
+    .agents/skills/managing-chezmoi-dotfiles/LICENSE: sha256:47bf71af436fb7e2fd4e3f200d199e181103782c2d0a60f5cc2fd25b04bdf7e3
+    .agents/skills/managing-chezmoi-dotfiles/SKILL.md: sha256:f4a612d7e614dc2c62675d55a1f4ad1b031d0e313f7e536e804b13d4dd517fbe
+    .agents/skills/managing-chezmoi-dotfiles/references/special-targets.md: sha256:684d1ce43d86bcf72d7e52e189071de3dc93aa3845fd6f587085779524ca1637
+    .agents/skills/managing-chezmoi-dotfiles/references/troubleshooting.md: sha256:7a06169c3357bf7cb9e6c054a9c9186273f76f7cee7a7d2277d4b42266f612b5
+    .claude/skills/managing-chezmoi-dotfiles/LICENSE: sha256:47bf71af436fb7e2fd4e3f200d199e181103782c2d0a60f5cc2fd25b04bdf7e3
+    .claude/skills/managing-chezmoi-dotfiles/SKILL.md: sha256:f4a612d7e614dc2c62675d55a1f4ad1b031d0e313f7e536e804b13d4dd517fbe
+    .claude/skills/managing-chezmoi-dotfiles/references/special-targets.md: sha256:684d1ce43d86bcf72d7e52e189071de3dc93aa3845fd6f587085779524ca1637
+    .claude/skills/managing-chezmoi-dotfiles/references/troubleshooting.md: sha256:7a06169c3357bf7cb9e6c054a9c9186273f76f7cee7a7d2277d4b42266f612b5
+  content_hash: sha256:206e1711dbc3b6f67ad1cb10d5297a237517bc214b38a88542bd32be34facba6
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:47bf71af436fb7e2fd4e3f200d199e181103782c2d0a60f5cc2fd25b04bdf7e3
+- repo_url: mskt4440/agent-skills
+  name: writing-with-cognitive-rhythm
+  host: github.com
+  resolved_commit: 7c09f83e3c5d3970ac723885c3d74e71abfacf08
+  resolved_ref: main
+  version: unknown
+  virtual_path: skills/writing-with-cognitive-rhythm
+  is_virtual: true
+  package_type: claude_skill
+  deployed_files:
+  - .agents/skills/writing-with-cognitive-rhythm
+  - .agents/skills/writing-with-cognitive-rhythm/LICENSE
+  - .agents/skills/writing-with-cognitive-rhythm/SKILL.md
+  - .agents/skills/writing-with-cognitive-rhythm/references/upstream.md
+  - .claude/skills/writing-with-cognitive-rhythm
+  - .claude/skills/writing-with-cognitive-rhythm/LICENSE
+  - .claude/skills/writing-with-cognitive-rhythm/SKILL.md
+  - .claude/skills/writing-with-cognitive-rhythm/references/upstream.md
+  deployed_file_hashes:
+    .agents/skills/writing-with-cognitive-rhythm/LICENSE: sha256:47bf71af436fb7e2fd4e3f200d199e181103782c2d0a60f5cc2fd25b04bdf7e3
+    .agents/skills/writing-with-cognitive-rhythm/SKILL.md: sha256:653f5e80f6a6e777d985a66a82981c8b13801bff705f97bff24ccaa656274f95
+    .agents/skills/writing-with-cognitive-rhythm/references/upstream.md: sha256:65486e64f33ce2ab03c5db198b1f92e2838e71abfb1a80085d1b405340c11437
+    .claude/skills/writing-with-cognitive-rhythm/LICENSE: sha256:47bf71af436fb7e2fd4e3f200d199e181103782c2d0a60f5cc2fd25b04bdf7e3
+    .claude/skills/writing-with-cognitive-rhythm/SKILL.md: sha256:653f5e80f6a6e777d985a66a82981c8b13801bff705f97bff24ccaa656274f95
+    .claude/skills/writing-with-cognitive-rhythm/references/upstream.md: sha256:65486e64f33ce2ab03c5db198b1f92e2838e71abfb1a80085d1b405340c11437
+  content_hash: sha256:20efb77eceb9831514fe4502887163ad735dfeef5b5776e51a88e3351e69240c
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:47bf71af436fb7e2fd4e3f200d199e181103782c2d0a60f5cc2fd25b04bdf7e3
+- repo_url: mskt4440/agent-skills
+  name: using-ctx7
+  host: github.com
+  resolved_commit: 7c09f83e3c5d3970ac723885c3d74e71abfacf08
+  resolved_ref: main
+  version: unknown
+  virtual_path: skills/using-ctx7
+  is_virtual: true
+  package_type: claude_skill
+  deployed_files:
+  - .claude/skills/using-ctx7
+  - .claude/skills/using-ctx7/LICENSE
+  - .claude/skills/using-ctx7/SKILL.md
+  - .claude/skills/using-ctx7/references/context7-cli/LICENSE
+  - .claude/skills/using-ctx7/references/context7-cli/SKILL.md
+  - .claude/skills/using-ctx7/references/context7-cli/references/docs.md
+  - .claude/skills/using-ctx7/references/context7-cli/references/setup.md
+  deployed_file_hashes:
+    .claude/skills/using-ctx7/LICENSE: sha256:47bf71af436fb7e2fd4e3f200d199e181103782c2d0a60f5cc2fd25b04bdf7e3
+    .claude/skills/using-ctx7/SKILL.md: sha256:03787cafd9d4271cc73686e3e652bfdcf49979a3c94a14dfdfc9c94abacd4c2b
+    .claude/skills/using-ctx7/references/context7-cli/LICENSE: sha256:85cfb556dc2b22b55d2565674fcdaac82f3f2f6b7a928d27003132721bb6736c
+    .claude/skills/using-ctx7/references/context7-cli/SKILL.md: sha256:9b4320c8932ac6fc499bc7d5684024dc9c09c3a38e1cb22f5ad5dcc60d756fda
+    .claude/skills/using-ctx7/references/context7-cli/references/docs.md: sha256:73255272885f075921b523f2ada971a54c886c87e365f0a58a2a3c484afc8b4c
+    .claude/skills/using-ctx7/references/context7-cli/references/setup.md: sha256:59b8d8f200b8c285aced4a065c9834b3b77f25c0870b8b189cbf311ed32a50ab
+  content_hash: sha256:abaf543bf63e6d797841badd679fd02ca18ed7c889c1629c476225b7505277d4
+  target_subset:
+  - claude
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:47bf71af436fb7e2fd4e3f200d199e181103782c2d0a60f5cc2fd25b04bdf7e3
+- repo_url: mskt4440/agent-skills
+  name: writing-japanese-tech-docs
+  host: github.com
+  resolved_commit: 7c09f83e3c5d3970ac723885c3d74e71abfacf08
+  resolved_ref: main
+  version: unknown
+  virtual_path: skills/writing-japanese-tech-docs
+  is_virtual: true
+  package_type: claude_skill
+  deployed_files:
+  - .agents/skills/writing-japanese-tech-docs
+  - .agents/skills/writing-japanese-tech-docs/LICENSE
+  - .agents/skills/writing-japanese-tech-docs/SKILL.md
+  - .agents/skills/writing-japanese-tech-docs/references/upstream.md
+  - .claude/skills/writing-japanese-tech-docs
+  - .claude/skills/writing-japanese-tech-docs/LICENSE
+  - .claude/skills/writing-japanese-tech-docs/SKILL.md
+  - .claude/skills/writing-japanese-tech-docs/references/upstream.md
+  deployed_file_hashes:
+    .agents/skills/writing-japanese-tech-docs/LICENSE: sha256:47bf71af436fb7e2fd4e3f200d199e181103782c2d0a60f5cc2fd25b04bdf7e3
+    .agents/skills/writing-japanese-tech-docs/SKILL.md: sha256:ec67386a9a32bc0676921ce7e4961b3617bdafb3dee9d7b49376654beec0b6b2
+    .agents/skills/writing-japanese-tech-docs/references/upstream.md: sha256:ad350e0e6f5630fd94d8ab98a6aee194053b0096fdc944c23e271d6dfa09ee68
+    .claude/skills/writing-japanese-tech-docs/LICENSE: sha256:47bf71af436fb7e2fd4e3f200d199e181103782c2d0a60f5cc2fd25b04bdf7e3
+    .claude/skills/writing-japanese-tech-docs/SKILL.md: sha256:ec67386a9a32bc0676921ce7e4961b3617bdafb3dee9d7b49376654beec0b6b2
+    .claude/skills/writing-japanese-tech-docs/references/upstream.md: sha256:ad350e0e6f5630fd94d8ab98a6aee194053b0096fdc944c23e271d6dfa09ee68
+  content_hash: sha256:512ecc835c299b810f6c00c1ec8091ab069a296acd95b3d0c1b5358205b60693
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:47bf71af436fb7e2fd4e3f200d199e181103782c2d0a60f5cc2fd25b04bdf7e3
+- repo_url: mskt4440/agent-skills
+  name: writing-repository-docs
+  host: github.com
+  resolved_commit: 7c09f83e3c5d3970ac723885c3d74e71abfacf08
+  resolved_ref: main
+  version: unknown
+  virtual_path: skills/writing-repository-docs
+  is_virtual: true
+  package_type: claude_skill
+  deployed_files:
+  - .agents/skills/writing-repository-docs
+  - .agents/skills/writing-repository-docs/LICENSE
+  - .agents/skills/writing-repository-docs/SKILL.md
+  - .agents/skills/writing-repository-docs/references/readme-structure.md
+  - .agents/skills/writing-repository-docs/references/terraform-module-readme.md
+  - .claude/skills/writing-repository-docs
+  - .claude/skills/writing-repository-docs/LICENSE
+  - .claude/skills/writing-repository-docs/SKILL.md
+  - .claude/skills/writing-repository-docs/references/readme-structure.md
+  - .claude/skills/writing-repository-docs/references/terraform-module-readme.md
+  deployed_file_hashes:
+    .agents/skills/writing-repository-docs/LICENSE: sha256:47bf71af436fb7e2fd4e3f200d199e181103782c2d0a60f5cc2fd25b04bdf7e3
+    .agents/skills/writing-repository-docs/SKILL.md: sha256:61f9c770fd63a0663ce67f873afd555c7d63c64b66e997cb2a53a293f35eab59
+    .agents/skills/writing-repository-docs/references/readme-structure.md: sha256:b83af49689b8a0276f485f90da9295792e3bfc6e9466deeaf9c30a6209b8e1cc
+    .agents/skills/writing-repository-docs/references/terraform-module-readme.md: sha256:1ef6828b3d0b490f37c64928eeb4bb9fa1ddfc08806a19868d695afed35c53d3
+    .claude/skills/writing-repository-docs/LICENSE: sha256:47bf71af436fb7e2fd4e3f200d199e181103782c2d0a60f5cc2fd25b04bdf7e3
+    .claude/skills/writing-repository-docs/SKILL.md: sha256:61f9c770fd63a0663ce67f873afd555c7d63c64b66e997cb2a53a293f35eab59
+    .claude/skills/writing-repository-docs/references/readme-structure.md: sha256:b83af49689b8a0276f485f90da9295792e3bfc6e9466deeaf9c30a6209b8e1cc
+    .claude/skills/writing-repository-docs/references/terraform-module-readme.md: sha256:1ef6828b3d0b490f37c64928eeb4bb9fa1ddfc08806a19868d695afed35c53d3
+  content_hash: sha256:cb0611526b789dfe9e0c71a11ce9236c00b08d52e9e60655b66fcf37947e3042
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:47bf71af436fb7e2fd4e3f200d199e181103782c2d0a60f5cc2fd25b04bdf7e3
+- repo_url: mskt4440/agent-skills
+  name: developing-terraform
+  host: github.com
+  resolved_commit: 7c09f83e3c5d3970ac723885c3d74e71abfacf08
+  resolved_ref: main
+  version: unknown
+  virtual_path: skills/developing-terraform
+  is_virtual: true
+  package_type: claude_skill
+  deployed_files:
+  - .claude/skills/developing-terraform
+  - .claude/skills/developing-terraform/LICENSE
+  - .claude/skills/developing-terraform/SKILL.md
+  deployed_file_hashes:
+    .claude/skills/developing-terraform/LICENSE: sha256:47bf71af436fb7e2fd4e3f200d199e181103782c2d0a60f5cc2fd25b04bdf7e3
+    .claude/skills/developing-terraform/SKILL.md: sha256:a8468941e66b3542aa62a171438d7955078bab0dc6a8722cc7a8933e390c0441
+  content_hash: sha256:21be495304223a6e4e7a4d632df9d97490037d1c74232fd0e3473b8c0c7d7c8f
+  target_subset:
+  - claude
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:47bf71af436fb7e2fd4e3f200d199e181103782c2d0a60f5cc2fd25b04bdf7e3
+- repo_url: mskt4440/agent-skills
+  name: developing-python
+  host: github.com
+  resolved_commit: 7c09f83e3c5d3970ac723885c3d74e71abfacf08
+  resolved_ref: main
+  version: unknown
+  virtual_path: skills/developing-python
+  is_virtual: true
+  package_type: claude_skill
+  deployed_files:
+  - .claude/skills/developing-python
+  - .claude/skills/developing-python/LICENSE
+  - .claude/skills/developing-python/SKILL.md
+  deployed_file_hashes:
+    .claude/skills/developing-python/LICENSE: sha256:47bf71af436fb7e2fd4e3f200d199e181103782c2d0a60f5cc2fd25b04bdf7e3
+    .claude/skills/developing-python/SKILL.md: sha256:1ae322d7dd0ff22522e46c488fbedf72e1b01e28dc6f40ddca7e5c02795a6c66
+  content_hash: sha256:a2c9aed781045648fbb8a1d082270daf3d0106675841befb8facd7752aaed849
+  target_subset:
+  - claude
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:47bf71af436fb7e2fd4e3f200d199e181103782c2d0a60f5cc2fd25b04bdf7e3
+- repo_url: mskt4440/agent-skills
+  name: developing-typescript
+  host: github.com
+  resolved_commit: 7c09f83e3c5d3970ac723885c3d74e71abfacf08
+  resolved_ref: main
+  version: unknown
+  virtual_path: skills/developing-typescript
+  is_virtual: true
+  package_type: claude_skill
+  deployed_files:
+  - .claude/skills/developing-typescript
+  - .claude/skills/developing-typescript/LICENSE
+  - .claude/skills/developing-typescript/SKILL.md
+  deployed_file_hashes:
+    .claude/skills/developing-typescript/LICENSE: sha256:47bf71af436fb7e2fd4e3f200d199e181103782c2d0a60f5cc2fd25b04bdf7e3
+    .claude/skills/developing-typescript/SKILL.md: sha256:dd0a4460695cbf0302e1fcf8f4792b78d671de0dd6f498385b807c4579ac71d0
+  content_hash: sha256:da2a800469726582f5669e3794bc489901e62a4783b0ef5187048814ab875130
+  target_subset:
+  - claude
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:47bf71af436fb7e2fd4e3f200d199e181103782c2d0a60f5cc2fd25b04bdf7e3
+- repo_url: mskt4440/agent-skills
+  name: managing-git-delivery
+  host: github.com
+  resolved_commit: 7c09f83e3c5d3970ac723885c3d74e71abfacf08
+  resolved_ref: main
+  version: unknown
+  virtual_path: skills/managing-git-delivery
+  is_virtual: true
+  package_type: claude_skill
+  deployed_files:
+  - .agents/skills/managing-git-delivery
+  - .agents/skills/managing-git-delivery/LICENSE
+  - .agents/skills/managing-git-delivery/SKILL.md
+  - .claude/skills/managing-git-delivery
+  - .claude/skills/managing-git-delivery/LICENSE
+  - .claude/skills/managing-git-delivery/SKILL.md
+  deployed_file_hashes:
+    .agents/skills/managing-git-delivery/LICENSE: sha256:47bf71af436fb7e2fd4e3f200d199e181103782c2d0a60f5cc2fd25b04bdf7e3
+    .agents/skills/managing-git-delivery/SKILL.md: sha256:b6423af56dec769be53f1eb2c026845b2fe226bf6a11858388e6ddc3b3ac4934
+    .claude/skills/managing-git-delivery/LICENSE: sha256:47bf71af436fb7e2fd4e3f200d199e181103782c2d0a60f5cc2fd25b04bdf7e3
+    .claude/skills/managing-git-delivery/SKILL.md: sha256:b6423af56dec769be53f1eb2c026845b2fe226bf6a11858388e6ddc3b3ac4934
+  content_hash: sha256:6aa7a9a72c515f825820c173b416027fce6e25064554a4ba1aecc6ffbf3d1f48
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:47bf71af436fb7e2fd4e3f200d199e181103782c2d0a60f5cc2fd25b04bdf7e3
+- repo_url: mskt4440/agent-skills
+  name: managing-git-worktrees
+  host: github.com
+  resolved_commit: 7c09f83e3c5d3970ac723885c3d74e71abfacf08
+  resolved_ref: main
+  version: unknown
+  virtual_path: skills/managing-git-worktrees
+  is_virtual: true
+  package_type: claude_skill
+  deployed_files:
+  - .agents/skills/managing-git-worktrees
+  - .agents/skills/managing-git-worktrees/LICENSE
+  - .agents/skills/managing-git-worktrees/SKILL.md
+  - .claude/skills/managing-git-worktrees
+  - .claude/skills/managing-git-worktrees/LICENSE
+  - .claude/skills/managing-git-worktrees/SKILL.md
+  deployed_file_hashes:
+    .agents/skills/managing-git-worktrees/LICENSE: sha256:47bf71af436fb7e2fd4e3f200d199e181103782c2d0a60f5cc2fd25b04bdf7e3
+    .agents/skills/managing-git-worktrees/SKILL.md: sha256:c68e3f17ce92e28caffc598f821cb9e2e60b2ce6a1ce4383e0522c2d6d7ed4c0
+    .claude/skills/managing-git-worktrees/LICENSE: sha256:47bf71af436fb7e2fd4e3f200d199e181103782c2d0a60f5cc2fd25b04bdf7e3
+    .claude/skills/managing-git-worktrees/SKILL.md: sha256:c68e3f17ce92e28caffc598f821cb9e2e60b2ce6a1ce4383e0522c2d6d7ed4c0
+  content_hash: sha256:c478e79f917edd78464b21670d1bce3363408a6d755a54d0d02df55a2f032b6f
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:47bf71af436fb7e2fd4e3f200d199e181103782c2d0a60f5cc2fd25b04bdf7e3
+- repo_url: mskt4440/agent-skills
+  name: using-codex-for-implementation
+  host: github.com
+  resolved_commit: 7c09f83e3c5d3970ac723885c3d74e71abfacf08
+  resolved_ref: main
+  version: unknown
+  virtual_path: skills/using-codex-for-implementation
+  is_virtual: true
+  package_type: claude_skill
+  deployed_files:
+  - .claude/skills/using-codex-for-implementation
+  - .claude/skills/using-codex-for-implementation/LICENSE
+  - .claude/skills/using-codex-for-implementation/SKILL.md
+  - .claude/skills/using-codex-for-implementation/assets/brief-template.md
+  deployed_file_hashes:
+    .claude/skills/using-codex-for-implementation/LICENSE: sha256:47bf71af436fb7e2fd4e3f200d199e181103782c2d0a60f5cc2fd25b04bdf7e3
+    .claude/skills/using-codex-for-implementation/SKILL.md: sha256:e394a61c6554c527af8cefa25ff6104a55a5401f9286807811382f5f8e0a4c2e
+    .claude/skills/using-codex-for-implementation/assets/brief-template.md: sha256:9e7e81a3ffa9a7704505b125662c38f83374d10f26a652a47f5ff177939a3e6b
+  content_hash: sha256:e6f91f386dfd0b5a22a8e0f1d02a678b4dabe14f6ae996da4ab61d29863a8830
+  target_subset:
+  - claude
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:47bf71af436fb7e2fd4e3f200d199e181103782c2d0a60f5cc2fd25b04bdf7e3
+deployments:
+- kind: project-relative
+  target: claude
+  value: .claude/skills/designing-rest-apis
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/skills/designing-rest-apis
+  active_owner: mskt4440/agent-skills/skills/designing-rest-apis
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/designing-rest-apis/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/skills/designing-rest-apis
+  active_owner: mskt4440/agent-skills/skills/designing-rest-apis
+  content_hash: sha256:47bf71af436fb7e2fd4e3f200d199e181103782c2d0a60f5cc2fd25b04bdf7e3
+- kind: project-relative
+  target: claude
+  value: .claude/skills/designing-rest-apis/SKILL.md
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/skills/designing-rest-apis
+  active_owner: mskt4440/agent-skills/skills/designing-rest-apis
+  content_hash: sha256:5253e7b1200cdb4ac8e56333f3a7a6e399352bd4a876b629dae7bf6fd750c32f
+- kind: project-relative
+  target: claude
+  value: .claude/skills/developing-python
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/skills/developing-python
+  active_owner: mskt4440/agent-skills/skills/developing-python
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/developing-python/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/skills/developing-python
+  active_owner: mskt4440/agent-skills/skills/developing-python
+  content_hash: sha256:47bf71af436fb7e2fd4e3f200d199e181103782c2d0a60f5cc2fd25b04bdf7e3
+- kind: project-relative
+  target: claude
+  value: .claude/skills/developing-python/SKILL.md
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/skills/developing-python
+  active_owner: mskt4440/agent-skills/skills/developing-python
+  content_hash: sha256:1ae322d7dd0ff22522e46c488fbedf72e1b01e28dc6f40ddca7e5c02795a6c66
+- kind: project-relative
+  target: claude
+  value: .claude/skills/developing-terraform
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/skills/developing-terraform
+  active_owner: mskt4440/agent-skills/skills/developing-terraform
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/developing-terraform/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/skills/developing-terraform
+  active_owner: mskt4440/agent-skills/skills/developing-terraform
+  content_hash: sha256:47bf71af436fb7e2fd4e3f200d199e181103782c2d0a60f5cc2fd25b04bdf7e3
+- kind: project-relative
+  target: claude
+  value: .claude/skills/developing-terraform/SKILL.md
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/skills/developing-terraform
+  active_owner: mskt4440/agent-skills/skills/developing-terraform
+  content_hash: sha256:a8468941e66b3542aa62a171438d7955078bab0dc6a8722cc7a8933e390c0441
+- kind: project-relative
+  target: claude
+  value: .claude/skills/developing-typescript
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/skills/developing-typescript
+  active_owner: mskt4440/agent-skills/skills/developing-typescript
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/developing-typescript/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/skills/developing-typescript
+  active_owner: mskt4440/agent-skills/skills/developing-typescript
+  content_hash: sha256:47bf71af436fb7e2fd4e3f200d199e181103782c2d0a60f5cc2fd25b04bdf7e3
+- kind: project-relative
+  target: claude
+  value: .claude/skills/developing-typescript/SKILL.md
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/skills/developing-typescript
+  active_owner: mskt4440/agent-skills/skills/developing-typescript
+  content_hash: sha256:dd0a4460695cbf0302e1fcf8f4792b78d671de0dd6f498385b807c4579ac71d0
+- kind: project-relative
+  target: claude
+  value: .claude/skills/doc-coauthoring
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/doc-coauthoring
+  active_owner: anthropics/skills/skills/doc-coauthoring
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/doc-coauthoring/SKILL.md
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/doc-coauthoring
+  active_owner: anthropics/skills/skills/doc-coauthoring
+  content_hash: sha256:2e47d78846faeea4a56e9809c52700087a15a2155a3f293a3efbaded81398ef4
+- kind: project-relative
+  target: claude
+  value: .claude/skills/docx
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/docx
+  active_owner: anthropics/skills/skills/docx
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/docx/LICENSE.txt
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/docx
+  active_owner: anthropics/skills/skills/docx
+  content_hash: sha256:58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd
+- kind: project-relative
+  target: claude
+  value: .claude/skills/docx/SKILL.md
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/docx
+  active_owner: anthropics/skills/skills/docx
+  content_hash: sha256:9e8202e2524a9ed87da67a5b3eaa76e8e6038f4171f8251ad6aaefd34e82a3df
+- kind: project-relative
+  target: claude
+  value: .claude/skills/docx/scripts/__init__.py
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/docx
+  active_owner: anthropics/skills/skills/docx
+  content_hash: sha256:01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b
+- kind: project-relative
+  target: claude
+  value: .claude/skills/docx/scripts/accept_changes.py
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/docx
+  active_owner: anthropics/skills/skills/docx
+  content_hash: sha256:0c991d2bc7304a1248e9f3bf9b1498f0b6e76641fc457e7cbd73c99b4eef3a74
+- kind: project-relative
+  target: claude
+  value: .claude/skills/docx/scripts/comment.py
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/docx
+  active_owner: anthropics/skills/skills/docx
+  content_hash: sha256:37d116e5f56bb142b208c6c6a4bbcf960495abf470ddb7c6675ccfac864ba3d7
+- kind: project-relative
+  target: claude
+  value: .claude/skills/docx/scripts/merge_runs.py
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/docx
+  active_owner: anthropics/skills/skills/docx
+  content_hash: sha256:3ab367fd7fba4647943d0aa5e65203b15458551410f5ffc821d902616a4b9f40
+- kind: project-relative
+  target: claude
+  value: .claude/skills/docx/scripts/office/helpers/__init__.py
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/docx
+  active_owner: anthropics/skills/skills/docx
+  content_hash: sha256:678e42456d9e10923c8b9a93691cdd993de3433448a184fa72a0c31f4ae086d5
+- kind: project-relative
+  target: claude
+  value: .claude/skills/docx/scripts/office/helpers/pptx_chart.py
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/docx
+  active_owner: anthropics/skills/skills/docx
+  content_hash: sha256:47ac266f7d39d11ede6bb0d1f3a19d801394fd2964636f1b48beb701f1832964
+- kind: project-relative
+  target: claude
+  value: .claude/skills/docx/scripts/office/helpers/pptx_slide.py
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/docx
+  active_owner: anthropics/skills/skills/docx
+  content_hash: sha256:7b9f69b4a5bd6a2d9eabf9e0e3e796d7a421373145f6a8cd11f60b7ba2d6a5d0
+- kind: project-relative
+  target: claude
+  value: .claude/skills/docx/scripts/office/helpers/pptx_theme.py
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/docx
+  active_owner: anthropics/skills/skills/docx
+  content_hash: sha256:ebb54c56e9c13807f5f98f0cae22d47cdd0162da8525eaa664e3f2c8c8d6bb03
+- kind: project-relative
+  target: claude
+  value: .claude/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-chart.xsd
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/docx
+  active_owner: anthropics/skills/skills/docx
+  content_hash: sha256:41b93bd8857cc68b1e43be2806a872d736a9bdd6566900062d8fdb57d7bbb354
+- kind: project-relative
+  target: claude
+  value: .claude/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-chartDrawing.xsd
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/docx
+  active_owner: anthropics/skills/skills/docx
+  content_hash: sha256:3fd0586f2637b98bb9886f0e0b67d89e1cc987c2d158cc7deb5f5b9890ced412
+- kind: project-relative
+  target: claude
+  value: .claude/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-diagram.xsd
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/docx
+  active_owner: anthropics/skills/skills/docx
+  content_hash: sha256:29b254ee0d10414a8504b5a08149c7baec35a60d5ff607d6b3f492aa36815f40
+- kind: project-relative
+  target: claude
+  value: .claude/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-lockedCanvas.xsd
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/docx
+  active_owner: anthropics/skills/skills/docx
+  content_hash: sha256:5cb76dabd8b97d1e9308a1700b90c20139be4d50792d21a7f09789f5cccd6026
+- kind: project-relative
+  target: claude
+  value: .claude/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-main.xsd
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/docx
+  active_owner: anthropics/skills/skills/docx
+  content_hash: sha256:5375417f0f5394b8dd1a7035b9679151f19a6b65df309dec10cfb4a420cb00e9
+- kind: project-relative
+  target: claude
+  value: .claude/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-picture.xsd
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/docx
+  active_owner: anthropics/skills/skills/docx
+  content_hash: sha256:5d389d42befbebd91945d620242347caecd3367f9a3a7cf8d97949507ae1f53c
+- kind: project-relative
+  target: claude
+  value: .claude/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-spreadsheetDrawing.xsd
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/docx
+  active_owner: anthropics/skills/skills/docx
+  content_hash: sha256:b4532b6d258832953fbb3ee4c711f4fe25d3faf46a10644b2505f17010d01e88
+- kind: project-relative
+  target: claude
+  value: .claude/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-wordprocessingDrawing.xsd
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/docx
+  active_owner: anthropics/skills/skills/docx
+  content_hash: sha256:bdad416b096b61d37b71603b2c949484f9070c830bdaeba93bf35e15c8900614
+- kind: project-relative
+  target: claude
+  value: .claude/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/pml.xsd
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/docx
+  active_owner: anthropics/skills/skills/docx
+  content_hash: sha256:d173c3e5d61e42e2e3a97226c632fd2ab7cc481fc4e492365b87024ab546daff
+- kind: project-relative
+  target: claude
+  value: .claude/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-additionalCharacteristics.xsd
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/docx
+  active_owner: anthropics/skills/skills/docx
+  content_hash: sha256:3c6709101c6aaa82888df5d8795c33f9e857196790eb320d9194e64be2b6bdd8
+- kind: project-relative
+  target: claude
+  value: .claude/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-bibliography.xsd
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/docx
+  active_owner: anthropics/skills/skills/docx
+  content_hash: sha256:0b364451dc36a48dd6dae0f3b6ada05fd9b71e5208211f8ee5537d7e51a587e2
+- kind: project-relative
+  target: claude
+  value: .claude/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-commonSimpleTypes.xsd
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/docx
+  active_owner: anthropics/skills/skills/docx
+  content_hash: sha256:e2abacbb9a55ce1365f8961bc1b1395bbc811e512b111000d8c333f98458dece
+- kind: project-relative
+  target: claude
+  value: .claude/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-customXmlDataProperties.xsd
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/docx
+  active_owner: anthropics/skills/skills/docx
+  content_hash: sha256:0ef4bb354ff44b923564c4ddbdda5987919d220225129ec94614a618ceafc281
+- kind: project-relative
+  target: claude
+  value: .claude/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-customXmlSchemaProperties.xsd
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/docx
+  active_owner: anthropics/skills/skills/docx
+  content_hash: sha256:0d103b99a4a8652f8871552a69d42d2a3760ac6a5e3ef02d979c4273257ff6a4
+- kind: project-relative
+  target: claude
+  value: .claude/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesCustom.xsd
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/docx
+  active_owner: anthropics/skills/skills/docx
+  content_hash: sha256:9c085407751b9061c1f996f6c39ce58451be22a8d334f09175f0e89e42736285
+- kind: project-relative
+  target: claude
+  value: .claude/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesExtended.xsd
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/docx
+  active_owner: anthropics/skills/skills/docx
+  content_hash: sha256:bc92e36ccd233722d4c5869bec71ddc7b12e2df56059942cce5a39065cc9c368
+- kind: project-relative
+  target: claude
+  value: .claude/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesVariantTypes.xsd
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/docx
+  active_owner: anthropics/skills/skills/docx
+  content_hash: sha256:7b5b7413e2c895b1e148e82e292a117d53c7ec65b0696c992edca57b61b4a74b
+- kind: project-relative
+  target: claude
+  value: .claude/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-math.xsd
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/docx
+  active_owner: anthropics/skills/skills/docx
+  content_hash: sha256:3213ef1631606250f5010b42cad7ef716f7c59426367798e33c374c0ec391d3a
+- kind: project-relative
+  target: claude
+  value: .claude/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-relationshipReference.xsd
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/docx
+  active_owner: anthropics/skills/skills/docx
+  content_hash: sha256:12264f3c03d738311cd9237d212f1c07479e70f0cbe1ae725d29b36539aef637
+- kind: project-relative
+  target: claude
+  value: .claude/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/sml.xsd
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/docx
+  active_owner: anthropics/skills/skills/docx
+  content_hash: sha256:beffeed56945c22a77440122c8bdc426f3fcbe7f3b12ea0976c770d1f8d54578
+- kind: project-relative
+  target: claude
+  value: .claude/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-main.xsd
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/docx
+  active_owner: anthropics/skills/skills/docx
+  content_hash: sha256:f5ee623b08b6a66935e5aced2f5d8ad0fc71bf9e8e833cd490150c0fa94b8763
+- kind: project-relative
+  target: claude
+  value: .claude/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-officeDrawing.xsd
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/docx
+  active_owner: anthropics/skills/skills/docx
+  content_hash: sha256:585bedc1313b40888dcc544cb74cd939a105ee674f3b1d3aa1cc6d34f70ff155
+- kind: project-relative
+  target: claude
+  value: .claude/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-presentationDrawing.xsd
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/docx
+  active_owner: anthropics/skills/skills/docx
+  content_hash: sha256:133c9f64a5c5d573b78d0a474122b22506d8eadb5e063f67cdbbb8fa2f161d0e
+- kind: project-relative
+  target: claude
+  value: .claude/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-spreadsheetDrawing.xsd
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/docx
+  active_owner: anthropics/skills/skills/docx
+  content_hash: sha256:6bdeb169c3717eb01108853bd9fc5a3750fb1fa5b82abbdd854d49855a40f519
+- kind: project-relative
+  target: claude
+  value: .claude/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-wordprocessingDrawing.xsd
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/docx
+  active_owner: anthropics/skills/skills/docx
+  content_hash: sha256:475dcae1e7d1ea46232db6f8481040c15e53a52a3c256831d3df204212b0e831
+- kind: project-relative
+  target: claude
+  value: .claude/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/wml.xsd
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/docx
+  active_owner: anthropics/skills/skills/docx
+  content_hash: sha256:c2dd9f61f892deae6acd8d20771ea79b12018af25f3bf8d06639c8542d218cfd
+- kind: project-relative
+  target: claude
+  value: .claude/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/xml.xsd
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/docx
+  active_owner: anthropics/skills/skills/docx
+  content_hash: sha256:a539aa2fb154fa50e0f5cc97e6ad7cbc66f8ec3e3746f61ec6a8b0d5d15ecdf2
+- kind: project-relative
+  target: claude
+  value: .claude/skills/docx/scripts/office/schemas/ecma/fouth-edition/opc-contentTypes.xsd
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/docx
+  active_owner: anthropics/skills/skills/docx
+  content_hash: sha256:9e0b7209fc69ab11987900404540969976000c5ebe4d4f58c43dc3842886bf3a
+- kind: project-relative
+  target: claude
+  value: .claude/skills/docx/scripts/office/schemas/ecma/fouth-edition/opc-coreProperties.xsd
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/docx
+  active_owner: anthropics/skills/skills/docx
+  content_hash: sha256:451958454e8588dfc7cd945981ada142ca06ff3307937f5700df059c2b307fa8
+- kind: project-relative
+  target: claude
+  value: .claude/skills/docx/scripts/office/schemas/ecma/fouth-edition/opc-digSig.xsd
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/docx
+  active_owner: anthropics/skills/skills/docx
+  content_hash: sha256:6de111e11403f7cd49027400755bae0ea1cabef2815f09bd40a24f0017613b24
+- kind: project-relative
+  target: claude
+  value: .claude/skills/docx/scripts/office/schemas/ecma/fouth-edition/opc-relationships.xsd
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/docx
+  active_owner: anthropics/skills/skills/docx
+  content_hash: sha256:f565adfef5a502044abc3a9153e157edc25af78304d335994afb958874b15e26
+- kind: project-relative
+  target: claude
+  value: .claude/skills/docx/scripts/office/schemas/mce/mc.xsd
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/docx
+  active_owner: anthropics/skills/skills/docx
+  content_hash: sha256:3a37e461ecf5a8670fdec34029703401f8728ab9c96ec1739a6ae58d55212413
+- kind: project-relative
+  target: claude
+  value: .claude/skills/docx/scripts/office/schemas/microsoft/wml-2010.xsd
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/docx
+  active_owner: anthropics/skills/skills/docx
+  content_hash: sha256:568b26ee156cb9549aa439ca2158965f77b7c1602b7e0316f40ac6cf586e35f2
+- kind: project-relative
+  target: claude
+  value: .claude/skills/docx/scripts/office/schemas/microsoft/wml-2012.xsd
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/docx
+  active_owner: anthropics/skills/skills/docx
+  content_hash: sha256:0fa75578a000439a7988ba0c59fdc69f774bbd416cbacc14d07125b3f686cb74
+- kind: project-relative
+  target: claude
+  value: .claude/skills/docx/scripts/office/schemas/microsoft/wml-2018.xsd
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/docx
+  active_owner: anthropics/skills/skills/docx
+  content_hash: sha256:be0ff793a22dd31384650c3a4da14c2fa8062751c2e97b0e5ee852bda13c60ad
+- kind: project-relative
+  target: claude
+  value: .claude/skills/docx/scripts/office/schemas/microsoft/wml-cex-2018.xsd
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/docx
+  active_owner: anthropics/skills/skills/docx
+  content_hash: sha256:fddc2b880cabb9005aebbc7e783e53c19fec1c03df7d0e2f2076a33a0fdfd081
+- kind: project-relative
+  target: claude
+  value: .claude/skills/docx/scripts/office/schemas/microsoft/wml-cid-2016.xsd
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/docx
+  active_owner: anthropics/skills/skills/docx
+  content_hash: sha256:127ca209fa73d7cb708449cb355c871867948a96e4a74f7bf5811ef62d17991d
+- kind: project-relative
+  target: claude
+  value: .claude/skills/docx/scripts/office/schemas/microsoft/wml-sdtdatahash-2020.xsd
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/docx
+  active_owner: anthropics/skills/skills/docx
+  content_hash: sha256:842e7163409c8d74f4d7088a8bc99500d80bc75332681a0980055b08f374a604
+- kind: project-relative
+  target: claude
+  value: .claude/skills/docx/scripts/office/schemas/microsoft/wml-symex-2015.xsd
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/docx
+  active_owner: anthropics/skills/skills/docx
+  content_hash: sha256:16f6f8072249f431370723c2cd8974672e0d9c897e00e97dd918079df934871b
+- kind: project-relative
+  target: claude
+  value: .claude/skills/docx/scripts/office/soffice.py
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/docx
+  active_owner: anthropics/skills/skills/docx
+  content_hash: sha256:df2c8d7249c132a4512d744482e4b5ed0ecbe885f0bcfb1295e7e6a7ced0432c
+- kind: project-relative
+  target: claude
+  value: .claude/skills/docx/scripts/office/validate.py
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/docx
+  active_owner: anthropics/skills/skills/docx
+  content_hash: sha256:346a4c89d92fff55e610f11efda48c30228815b29bdb10b987e48f7af70acf1e
+- kind: project-relative
+  target: claude
+  value: .claude/skills/docx/scripts/office/validators/__init__.py
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/docx
+  active_owner: anthropics/skills/skills/docx
+  content_hash: sha256:83e0f035c5abea238d3f2c3968afbd511ed022b527b7c9cb60a9434cc34ff987
+- kind: project-relative
+  target: claude
+  value: .claude/skills/docx/scripts/office/validators/base.py
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/docx
+  active_owner: anthropics/skills/skills/docx
+  content_hash: sha256:f818ea28c793ba42960fa4498265e2632a62c86f7b5d6aff6fa89dacc02d59ea
+- kind: project-relative
+  target: claude
+  value: .claude/skills/docx/scripts/office/validators/docx.py
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/docx
+  active_owner: anthropics/skills/skills/docx
+  content_hash: sha256:93d3444c0ef3f043d21a2285c46d2cda478426b930dc33dcf3b11265935517b5
+- kind: project-relative
+  target: claude
+  value: .claude/skills/docx/scripts/office/validators/pptx.py
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/docx
+  active_owner: anthropics/skills/skills/docx
+  content_hash: sha256:17eadad2b7a8374ccbe4cda45693bcd6a36f9d61a7d60f9c9ceef9464dec8299
+- kind: project-relative
+  target: claude
+  value: .claude/skills/docx/scripts/office/validators/redlining.py
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/docx
+  active_owner: anthropics/skills/skills/docx
+  content_hash: sha256:ed50d0885eee4b9c387f546b059bcaed64086815880a5167336244f93e305123
+- kind: project-relative
+  target: claude
+  value: .claude/skills/docx/scripts/templates/comments.xml
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/docx
+  active_owner: anthropics/skills/skills/docx
+  content_hash: sha256:a08ba83ee8790ac9e3dc61921f4988f19edd7e06ac09d6f1897a877c1581818d
+- kind: project-relative
+  target: claude
+  value: .claude/skills/docx/scripts/templates/commentsExtended.xml
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/docx
+  active_owner: anthropics/skills/skills/docx
+  content_hash: sha256:544eeecfeceed4b468fff163cd9c366d33641c8b8ab691ce002576197846afe8
+- kind: project-relative
+  target: claude
+  value: .claude/skills/docx/scripts/templates/commentsExtensible.xml
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/docx
+  active_owner: anthropics/skills/skills/docx
+  content_hash: sha256:bad10b3283e6ad6e7ef6d1ca5169683721ed690ee331282c65df04017e080631
+- kind: project-relative
+  target: claude
+  value: .claude/skills/docx/scripts/templates/commentsIds.xml
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/docx
+  active_owner: anthropics/skills/skills/docx
+  content_hash: sha256:db20f9616e004ec42ef736e80c2384e45db0f8d1194d31dc8b37c7d6ecdd6420
+- kind: project-relative
+  target: claude
+  value: .claude/skills/docx/scripts/templates/people.xml
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/docx
+  active_owner: anthropics/skills/skills/docx
+  content_hash: sha256:056f63aa1197fd8c9dda980c9f1b9ff016fd5fa4a462df8aec5f384f39d23e37
+- kind: project-relative
+  target: claude
+  value: .claude/skills/empirical-prompt-tuning
+  runtime: null
+  scope: user
+  owners:
+  - mizchi/skills/empirical-prompt-tuning
+  active_owner: mizchi/skills/empirical-prompt-tuning
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/empirical-prompt-tuning/README.md
+  runtime: null
+  scope: user
+  owners:
+  - mizchi/skills/empirical-prompt-tuning
+  active_owner: mizchi/skills/empirical-prompt-tuning
+  content_hash: sha256:5fc8e7774a7290497c941e46baeb2712731dd92a7ea2ddff75fecc9173ccc347
+- kind: project-relative
+  target: claude
+  value: .claude/skills/empirical-prompt-tuning/SKILL-ja.md
+  runtime: null
+  scope: user
+  owners:
+  - mizchi/skills/empirical-prompt-tuning
+  active_owner: mizchi/skills/empirical-prompt-tuning
+  content_hash: sha256:0a38d830802c2e08a7faca13928fedf6911e00b896946b4b03910d662de6dea5
+- kind: project-relative
+  target: claude
+  value: .claude/skills/empirical-prompt-tuning/SKILL.md
+  runtime: null
+  scope: user
+  owners:
+  - mizchi/skills/empirical-prompt-tuning
+  active_owner: mizchi/skills/empirical-prompt-tuning
+  content_hash: sha256:252418e7ef022981d2dda2e3ec57fa1c786d30af68c50b7e062edf1d7361b0cb
+- kind: project-relative
+  target: claude
+  value: .claude/skills/managing-chezmoi-dotfiles
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/skills/managing-chezmoi-dotfiles
+  active_owner: mskt4440/agent-skills/skills/managing-chezmoi-dotfiles
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/managing-chezmoi-dotfiles/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/skills/managing-chezmoi-dotfiles
+  active_owner: mskt4440/agent-skills/skills/managing-chezmoi-dotfiles
+  content_hash: sha256:47bf71af436fb7e2fd4e3f200d199e181103782c2d0a60f5cc2fd25b04bdf7e3
+- kind: project-relative
+  target: claude
+  value: .claude/skills/managing-chezmoi-dotfiles/SKILL.md
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/skills/managing-chezmoi-dotfiles
+  active_owner: mskt4440/agent-skills/skills/managing-chezmoi-dotfiles
+  content_hash: sha256:f4a612d7e614dc2c62675d55a1f4ad1b031d0e313f7e536e804b13d4dd517fbe
+- kind: project-relative
+  target: claude
+  value: .claude/skills/managing-chezmoi-dotfiles/references/special-targets.md
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/skills/managing-chezmoi-dotfiles
+  active_owner: mskt4440/agent-skills/skills/managing-chezmoi-dotfiles
+  content_hash: sha256:684d1ce43d86bcf72d7e52e189071de3dc93aa3845fd6f587085779524ca1637
+- kind: project-relative
+  target: claude
+  value: .claude/skills/managing-chezmoi-dotfiles/references/troubleshooting.md
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/skills/managing-chezmoi-dotfiles
+  active_owner: mskt4440/agent-skills/skills/managing-chezmoi-dotfiles
+  content_hash: sha256:7a06169c3357bf7cb9e6c054a9c9186273f76f7cee7a7d2277d4b42266f612b5
+- kind: project-relative
+  target: claude
+  value: .claude/skills/managing-git-delivery
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/skills/managing-git-delivery
+  active_owner: mskt4440/agent-skills/skills/managing-git-delivery
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/managing-git-delivery/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/skills/managing-git-delivery
+  active_owner: mskt4440/agent-skills/skills/managing-git-delivery
+  content_hash: sha256:47bf71af436fb7e2fd4e3f200d199e181103782c2d0a60f5cc2fd25b04bdf7e3
+- kind: project-relative
+  target: claude
+  value: .claude/skills/managing-git-delivery/SKILL.md
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/skills/managing-git-delivery
+  active_owner: mskt4440/agent-skills/skills/managing-git-delivery
+  content_hash: sha256:b6423af56dec769be53f1eb2c026845b2fe226bf6a11858388e6ddc3b3ac4934
+- kind: project-relative
+  target: claude
+  value: .claude/skills/managing-git-worktrees
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/skills/managing-git-worktrees
+  active_owner: mskt4440/agent-skills/skills/managing-git-worktrees
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/managing-git-worktrees/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/skills/managing-git-worktrees
+  active_owner: mskt4440/agent-skills/skills/managing-git-worktrees
+  content_hash: sha256:47bf71af436fb7e2fd4e3f200d199e181103782c2d0a60f5cc2fd25b04bdf7e3
+- kind: project-relative
+  target: claude
+  value: .claude/skills/managing-git-worktrees/SKILL.md
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/skills/managing-git-worktrees
+  active_owner: mskt4440/agent-skills/skills/managing-git-worktrees
+  content_hash: sha256:c68e3f17ce92e28caffc598f821cb9e2e60b2ce6a1ce4383e0522c2d6d7ed4c0
+- kind: project-relative
+  target: claude
+  value: .claude/skills/mcp-builder
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/mcp-builder
+  active_owner: anthropics/skills/skills/mcp-builder
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/mcp-builder/LICENSE.txt
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/mcp-builder
+  active_owner: anthropics/skills/skills/mcp-builder
+  content_hash: sha256:bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362
+- kind: project-relative
+  target: claude
+  value: .claude/skills/mcp-builder/SKILL.md
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/mcp-builder
+  active_owner: anthropics/skills/skills/mcp-builder
+  content_hash: sha256:b483b56d6673134497e45489c317f26ae0f1429c194db0297e43073e17e6748c
+- kind: project-relative
+  target: claude
+  value: .claude/skills/mcp-builder/reference/evaluation.md
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/mcp-builder
+  active_owner: anthropics/skills/skills/mcp-builder
+  content_hash: sha256:8c99479f8a2d22a636c38e274537aac3610879e26f34e0709825077c4576f427
+- kind: project-relative
+  target: claude
+  value: .claude/skills/mcp-builder/reference/mcp_best_practices.md
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/mcp-builder
+  active_owner: anthropics/skills/skills/mcp-builder
+  content_hash: sha256:80fb4369a349447cf18ecdd7494fe7938b6065377e9f08c077cec411093a3007
+- kind: project-relative
+  target: claude
+  value: .claude/skills/mcp-builder/reference/node_mcp_server.md
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/mcp-builder
+  active_owner: anthropics/skills/skills/mcp-builder
+  content_hash: sha256:ee3c95d812e450f6168b734390d0c9ef6f8ebeef041d73a122c972dfbd4d476a
+- kind: project-relative
+  target: claude
+  value: .claude/skills/mcp-builder/reference/node_mcp_server_v2.md
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/mcp-builder
+  active_owner: anthropics/skills/skills/mcp-builder
+  content_hash: sha256:49b2fe48f33910b743ae3a56353fffa5d5f252f531053f24f2da4e5914c0d3aa
+- kind: project-relative
+  target: claude
+  value: .claude/skills/mcp-builder/reference/python_mcp_server.md
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/mcp-builder
+  active_owner: anthropics/skills/skills/mcp-builder
+  content_hash: sha256:2da52f77e675191014ca2e146a4b95aa04d0ca7dd7e2b100322df15ade685e80
+- kind: project-relative
+  target: claude
+  value: .claude/skills/mcp-builder/scripts/connections.py
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/mcp-builder
+  active_owner: anthropics/skills/skills/mcp-builder
+  content_hash: sha256:9403668a2041568772082a8b334122c1f88daf0541fb393af4522d0094a47a6e
+- kind: project-relative
+  target: claude
+  value: .claude/skills/mcp-builder/scripts/evaluation.py
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/mcp-builder
+  active_owner: anthropics/skills/skills/mcp-builder
+  content_hash: sha256:49ed1d17cdce5da101b210197740713f49b935c29d4f339542a14b132658e6f7
+- kind: project-relative
+  target: claude
+  value: .claude/skills/mcp-builder/scripts/example_evaluation.xml
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/mcp-builder
+  active_owner: anthropics/skills/skills/mcp-builder
+  content_hash: sha256:9272b348ddcc4b06ba562367ccd0770e018158c0068ac5116d5e34aaeff8777a
+- kind: project-relative
+  target: claude
+  value: .claude/skills/mcp-builder/scripts/requirements.txt
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/mcp-builder
+  active_owner: anthropics/skills/skills/mcp-builder
+  content_hash: sha256:d5d7558b2368ecea9dfeed7d1fbc71ee9e0750bebd1282faa527d528a344c3c7
+- kind: project-relative
+  target: claude
+  value: .claude/skills/pdf
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/pdf
+  active_owner: anthropics/skills/skills/pdf
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/pdf/LICENSE.txt
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/pdf
+  active_owner: anthropics/skills/skills/pdf
+  content_hash: sha256:58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd
+- kind: project-relative
+  target: claude
+  value: .claude/skills/pdf/SKILL.md
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/pdf
+  active_owner: anthropics/skills/skills/pdf
+  content_hash: sha256:d1c7caf5f35eb7d37877dd7fc33a095037be2b34fb5d2f7f4d43bde3165bb4ee
+- kind: project-relative
+  target: claude
+  value: .claude/skills/pdf/forms.md
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/pdf
+  active_owner: anthropics/skills/skills/pdf
+  content_hash: sha256:9530b3f57034792e0242a3abfe8b3c296466329551916f2ff6c5a70db78f7e44
+- kind: project-relative
+  target: claude
+  value: .claude/skills/pdf/reference.md
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/pdf
+  active_owner: anthropics/skills/skills/pdf
+  content_hash: sha256:03a5f964f8abecbbe156f363356e927e864d7ee964f1012c84ee1bfc8acbeb95
+- kind: project-relative
+  target: claude
+  value: .claude/skills/pdf/scripts/check_bounding_boxes.py
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/pdf
+  active_owner: anthropics/skills/skills/pdf
+  content_hash: sha256:0ced522402dd7b3c82a0be9518cf4e485fa9cc0467d7beab6ddb04cb36fcc3e1
+- kind: project-relative
+  target: claude
+  value: .claude/skills/pdf/scripts/check_fillable_fields.py
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/pdf
+  active_owner: anthropics/skills/skills/pdf
+  content_hash: sha256:1fe10b9980a5493c9bbec8c20630c603eaa475b45403751c08f26738736647b8
+- kind: project-relative
+  target: claude
+  value: .claude/skills/pdf/scripts/convert_pdf_to_images.py
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/pdf
+  active_owner: anthropics/skills/skills/pdf
+  content_hash: sha256:7f58e292a67e18a8ff000d30bad2469389546731f7e8a698cc1d0aed001ea15d
+- kind: project-relative
+  target: claude
+  value: .claude/skills/pdf/scripts/create_validation_image.py
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/pdf
+  active_owner: anthropics/skills/skills/pdf
+  content_hash: sha256:8fa9fd7962c9f940045b81cf6b991e7c1057c1838e3f9cc6d305007a222ffebf
+- kind: project-relative
+  target: claude
+  value: .claude/skills/pdf/scripts/extract_form_field_info.py
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/pdf
+  active_owner: anthropics/skills/skills/pdf
+  content_hash: sha256:bb235b36f497bbb1c7c6821cecf527bbba7213520de11219da99f7b13a38c109
+- kind: project-relative
+  target: claude
+  value: .claude/skills/pdf/scripts/extract_form_structure.py
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/pdf
+  active_owner: anthropics/skills/skills/pdf
+  content_hash: sha256:6814e3fe8f78c2b16d766c132b5a727ff7a31b71d76a7d46bd6e40fe50bc97c5
+- kind: project-relative
+  target: claude
+  value: .claude/skills/pdf/scripts/fill_fillable_fields.py
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/pdf
+  active_owner: anthropics/skills/skills/pdf
+  content_hash: sha256:d140872c2e92e41b1e05370ae8d270c5b7f5ebdf55d9905f03bc974a9c708ff5
+- kind: project-relative
+  target: claude
+  value: .claude/skills/pdf/scripts/fill_pdf_form_with_annotations.py
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/pdf
+  active_owner: anthropics/skills/skills/pdf
+  content_hash: sha256:8a56e063a49ed53c0b0e1d312ecf8023af76816ed139486ec3b539873de202fd
+- kind: project-relative
+  target: claude
+  value: .claude/skills/playwright-cli
+  runtime: null
+  scope: user
+  owners:
+  - microsoft/playwright-cli/skills/playwright-cli
+  active_owner: microsoft/playwright-cli/skills/playwright-cli
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/playwright-cli/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - microsoft/playwright-cli/skills/playwright-cli
+  active_owner: microsoft/playwright-cli/skills/playwright-cli
+  content_hash: sha256:c16f8dcf1a368b83be78d826ea23de4079fe1b4469a0ab9ee20563f37ff3d44b
+- kind: project-relative
+  target: claude
+  value: .claude/skills/playwright-cli/SKILL.md
+  runtime: null
+  scope: user
+  owners:
+  - microsoft/playwright-cli/skills/playwright-cli
+  active_owner: microsoft/playwright-cli/skills/playwright-cli
+  content_hash: sha256:b07a6cbe4e5b638046fe0b9df0e84783cb9899f0aed3db1eef915601c3260a64
+- kind: project-relative
+  target: claude
+  value: .claude/skills/playwright-cli/references/element-attributes.md
+  runtime: null
+  scope: user
+  owners:
+  - microsoft/playwright-cli/skills/playwright-cli
+  active_owner: microsoft/playwright-cli/skills/playwright-cli
+  content_hash: sha256:bf19aa4671e0a50a0fefa9c790f39124e803060eefe395042b723c29fcb7faa2
+- kind: project-relative
+  target: claude
+  value: .claude/skills/playwright-cli/references/playwright-tests.md
+  runtime: null
+  scope: user
+  owners:
+  - microsoft/playwright-cli/skills/playwright-cli
+  active_owner: microsoft/playwright-cli/skills/playwright-cli
+  content_hash: sha256:c5b0719fef2cfdff50bd744051b2f9afc119775db4b48e9b2882c1cf3886797c
+- kind: project-relative
+  target: claude
+  value: .claude/skills/playwright-cli/references/pr-attachments.md
+  runtime: null
+  scope: user
+  owners:
+  - microsoft/playwright-cli/skills/playwright-cli
+  active_owner: microsoft/playwright-cli/skills/playwright-cli
+  content_hash: sha256:24b118e74598be72e73e24fe223d295b9099c85b1860a7c8f6e5690c9038fa2a
+- kind: project-relative
+  target: claude
+  value: .claude/skills/playwright-cli/references/request-mocking.md
+  runtime: null
+  scope: user
+  owners:
+  - microsoft/playwright-cli/skills/playwright-cli
+  active_owner: microsoft/playwright-cli/skills/playwright-cli
+  content_hash: sha256:54e801c9663fc2b6d68ceb058cb1c360724c2499f42acc7852a68e83e5b5f37c
+- kind: project-relative
+  target: claude
+  value: .claude/skills/playwright-cli/references/running-code.md
+  runtime: null
+  scope: user
+  owners:
+  - microsoft/playwright-cli/skills/playwright-cli
+  active_owner: microsoft/playwright-cli/skills/playwright-cli
+  content_hash: sha256:eac97e0b77e723f8b1d7b64f276f92efa72f74453f45a805352d27ea1853a495
+- kind: project-relative
+  target: claude
+  value: .claude/skills/playwright-cli/references/session-management.md
+  runtime: null
+  scope: user
+  owners:
+  - microsoft/playwright-cli/skills/playwright-cli
+  active_owner: microsoft/playwright-cli/skills/playwright-cli
+  content_hash: sha256:a4f16271f95d3eec7bc56e659d8adbb8f6ad7d603a6fa15efdcdd071a50c6ce3
+- kind: project-relative
+  target: claude
+  value: .claude/skills/playwright-cli/references/storage-state.md
+  runtime: null
+  scope: user
+  owners:
+  - microsoft/playwright-cli/skills/playwright-cli
+  active_owner: microsoft/playwright-cli/skills/playwright-cli
+  content_hash: sha256:71e90f774b5a7d61367f2336940f30be7c5693d43197b63d1154634b99ae5045
+- kind: project-relative
+  target: claude
+  value: .claude/skills/playwright-cli/references/test-generation.md
+  runtime: null
+  scope: user
+  owners:
+  - microsoft/playwright-cli/skills/playwright-cli
+  active_owner: microsoft/playwright-cli/skills/playwright-cli
+  content_hash: sha256:b9c5dda349a469b9abf9f10f3787135e6521f433f5743de399a164e14e76f7ce
+- kind: project-relative
+  target: claude
+  value: .claude/skills/playwright-cli/references/tracing.md
+  runtime: null
+  scope: user
+  owners:
+  - microsoft/playwright-cli/skills/playwright-cli
+  active_owner: microsoft/playwright-cli/skills/playwright-cli
+  content_hash: sha256:4e397e16e6bd92d8696cb815c4ee6dc4ce0be1da9e760e261a9c30b44c7857c7
+- kind: project-relative
+  target: claude
+  value: .claude/skills/playwright-cli/references/video-recording.md
+  runtime: null
+  scope: user
+  owners:
+  - microsoft/playwright-cli/skills/playwright-cli
+  active_owner: microsoft/playwright-cli/skills/playwright-cli
+  content_hash: sha256:1c800b897824cb54394c34265d8ebffdbb530adfc8d612c5d798b667a1799f48
+- kind: project-relative
+  target: claude
+  value: .claude/skills/skill-creator
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/skill-creator
+  active_owner: anthropics/skills/skills/skill-creator
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/skill-creator/LICENSE.txt
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/skill-creator
+  active_owner: anthropics/skills/skills/skill-creator
+  content_hash: sha256:bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362
+- kind: project-relative
+  target: claude
+  value: .claude/skills/skill-creator/SKILL.md
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/skill-creator
+  active_owner: anthropics/skills/skills/skill-creator
+  content_hash: sha256:dcd4803e61e913e6fc27294184cd3a71f09f5e924ff20c8a9a20173e7b3c2bcf
+- kind: project-relative
+  target: claude
+  value: .claude/skills/skill-creator/agents/analyzer.md
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/skill-creator
+  active_owner: anthropics/skills/skills/skill-creator
+  content_hash: sha256:bf68f4cac5a56c673a928c2e6d619586c5b93ea364026ab37547772cb45a663a
+- kind: project-relative
+  target: claude
+  value: .claude/skills/skill-creator/agents/comparator.md
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/skill-creator
+  active_owner: anthropics/skills/skills/skill-creator
+  content_hash: sha256:fe1fc9787c495d864c5d6eada47396478572325fde1b33a96d78bf4b849b7a3e
+- kind: project-relative
+  target: claude
+  value: .claude/skills/skill-creator/agents/grader.md
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/skill-creator
+  active_owner: anthropics/skills/skills/skill-creator
+  content_hash: sha256:57134da0c1a4eea33fbd74a1c9c44aa814f07d6bc64de303edb586f941e5d21a
+- kind: project-relative
+  target: claude
+  value: .claude/skills/skill-creator/assets/eval_review.html
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/skill-creator
+  active_owner: anthropics/skills/skills/skill-creator
+  content_hash: sha256:ce477dcc74dc1c0d1d3352646a79167b5a63634e936b1019160025065974e452
+- kind: project-relative
+  target: claude
+  value: .claude/skills/skill-creator/eval-viewer/generate_review.py
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/skill-creator
+  active_owner: anthropics/skills/skills/skill-creator
+  content_hash: sha256:fc9d1b9243fe5ab6012ebd579bd76d0035de1b79fd3b969de114defab26478fb
+- kind: project-relative
+  target: claude
+  value: .claude/skills/skill-creator/eval-viewer/viewer.html
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/skill-creator
+  active_owner: anthropics/skills/skills/skill-creator
+  content_hash: sha256:a53213426ee1100441d701a3a0d49cda7a842f992d2c36463f4d3cc0258575fa
+- kind: project-relative
+  target: claude
+  value: .claude/skills/skill-creator/references/schemas.md
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/skill-creator
+  active_owner: anthropics/skills/skills/skill-creator
+  content_hash: sha256:8e8876180a8989b406a4d3edddf875b04cdfd5805cc8616686d552b11ce4455f
+- kind: project-relative
+  target: claude
+  value: .claude/skills/skill-creator/scripts/__init__.py
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/skill-creator
+  active_owner: anthropics/skills/skills/skill-creator
+  content_hash: sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+- kind: project-relative
+  target: claude
+  value: .claude/skills/skill-creator/scripts/aggregate_benchmark.py
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/skill-creator
+  active_owner: anthropics/skills/skills/skill-creator
+  content_hash: sha256:123ef128ea5ccc01a4b1ac212ef5567f21e9c13d3d240609780beeb3200c49aa
+- kind: project-relative
+  target: claude
+  value: .claude/skills/skill-creator/scripts/generate_report.py
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/skill-creator
+  active_owner: anthropics/skills/skills/skill-creator
+  content_hash: sha256:13df7118a3c50c83c4c3250a606d5f2b20b25a3d44cbc392b3d669ec75281453
+- kind: project-relative
+  target: claude
+  value: .claude/skills/skill-creator/scripts/improve_description.py
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/skill-creator
+  active_owner: anthropics/skills/skills/skill-creator
+  content_hash: sha256:87d864570220b699fac52da309d2d6efdb060647bfebc74f768128e646accf80
+- kind: project-relative
+  target: claude
+  value: .claude/skills/skill-creator/scripts/package_skill.py
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/skill-creator
+  active_owner: anthropics/skills/skills/skill-creator
+  content_hash: sha256:1a33059b0db1ef73375d46d513e5ea81369d2e8838c970597b0d52ddef8d1c0f
+- kind: project-relative
+  target: claude
+  value: .claude/skills/skill-creator/scripts/quick_validate.py
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/skill-creator
+  active_owner: anthropics/skills/skills/skill-creator
+  content_hash: sha256:67cf5703402013936c8fb75ad6a1afecd8841d45cc5e606b634eb05825fde365
+- kind: project-relative
+  target: claude
+  value: .claude/skills/skill-creator/scripts/run_eval.py
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/skill-creator
+  active_owner: anthropics/skills/skills/skill-creator
+  content_hash: sha256:43e3b8f80dbf69c343967ba77e268fae991d9fa3ed68b32a0ff02532cd48657f
+- kind: project-relative
+  target: claude
+  value: .claude/skills/skill-creator/scripts/run_loop.py
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/skill-creator
+  active_owner: anthropics/skills/skills/skill-creator
+  content_hash: sha256:7bd6f674203168520517eec94c55f493c0d154339b061b4d7c0f0dad187d0f21
+- kind: project-relative
+  target: claude
+  value: .claude/skills/skill-creator/scripts/utils.py
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/skill-creator
+  active_owner: anthropics/skills/skills/skill-creator
+  content_hash: sha256:3af8ae62c40c73ab712207436a0d9a981e845f25c5a7040229eb189cc8e45bb1
+- kind: project-relative
+  target: claude
+  value: .claude/skills/terraform-style-guide
+  runtime: null
+  scope: user
+  owners:
+  - hashicorp/agent-skills/plugins/terraform/skills/terraform-style-guide
+  active_owner: hashicorp/agent-skills/plugins/terraform/skills/terraform-style-guide
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/terraform-style-guide/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - hashicorp/agent-skills/plugins/terraform/skills/terraform-style-guide
+  active_owner: hashicorp/agent-skills/plugins/terraform/skills/terraform-style-guide
+  content_hash: sha256:3f3d9e0024b1921b067d6f7f88deb4a60cbe7a78e76c64e3f1d7fc3b779b9d04
+- kind: project-relative
+  target: claude
+  value: .claude/skills/terraform-style-guide/SECURITY.md
+  runtime: null
+  scope: user
+  owners:
+  - hashicorp/agent-skills/plugins/terraform/skills/terraform-style-guide
+  active_owner: hashicorp/agent-skills/plugins/terraform/skills/terraform-style-guide
+  content_hash: sha256:3dc8ffa10139e9772c5c102fee6377f66f5167bd043a7c43e6e5df682dc75f92
+- kind: project-relative
+  target: claude
+  value: .claude/skills/terraform-style-guide/SKILL.md
+  runtime: null
+  scope: user
+  owners:
+  - hashicorp/agent-skills/plugins/terraform/skills/terraform-style-guide
+  active_owner: hashicorp/agent-skills/plugins/terraform/skills/terraform-style-guide
+  content_hash: sha256:3a5c2e06a1daa07600d03f48328d1479284e7a9d59d66b2663693ca972080e22
+- kind: project-relative
+  target: claude
+  value: .claude/skills/terraform-test
+  runtime: null
+  scope: user
+  owners:
+  - hashicorp/agent-skills/plugins/terraform/skills/terraform-test
+  active_owner: hashicorp/agent-skills/plugins/terraform/skills/terraform-test
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/terraform-test/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - hashicorp/agent-skills/plugins/terraform/skills/terraform-test
+  active_owner: hashicorp/agent-skills/plugins/terraform/skills/terraform-test
+  content_hash: sha256:3f3d9e0024b1921b067d6f7f88deb4a60cbe7a78e76c64e3f1d7fc3b779b9d04
+- kind: project-relative
+  target: claude
+  value: .claude/skills/terraform-test/SKILL.md
+  runtime: null
+  scope: user
+  owners:
+  - hashicorp/agent-skills/plugins/terraform/skills/terraform-test
+  active_owner: hashicorp/agent-skills/plugins/terraform/skills/terraform-test
+  content_hash: sha256:bba613c50727af9a8e47e690b0e16a4093f0239afec495016e016b5152c9a598
+- kind: project-relative
+  target: claude
+  value: .claude/skills/terraform-test/references/CI_CD.md
+  runtime: null
+  scope: user
+  owners:
+  - hashicorp/agent-skills/plugins/terraform/skills/terraform-test
+  active_owner: hashicorp/agent-skills/plugins/terraform/skills/terraform-test
+  content_hash: sha256:88fdffa4d3b8f361c570cb7c0df90a44380c70eb4471b3e27d552f32820179c8
+- kind: project-relative
+  target: claude
+  value: .claude/skills/terraform-test/references/EXAMPLES.md
+  runtime: null
+  scope: user
+  owners:
+  - hashicorp/agent-skills/plugins/terraform/skills/terraform-test
+  active_owner: hashicorp/agent-skills/plugins/terraform/skills/terraform-test
+  content_hash: sha256:e57ef65b6c6545e00f7dc6106c71d44d29e819923ea8e0040efb38fbfbc60f50
+- kind: project-relative
+  target: claude
+  value: .claude/skills/terraform-test/references/MOCK_PROVIDERS.md
+  runtime: null
+  scope: user
+  owners:
+  - hashicorp/agent-skills/plugins/terraform/skills/terraform-test
+  active_owner: hashicorp/agent-skills/plugins/terraform/skills/terraform-test
+  content_hash: sha256:788a9fcb988df8a207c1251fd971a11d1cd59b6b8e4023907b00a0fee976c001
+- kind: project-relative
+  target: claude
+  value: .claude/skills/using-codex-for-implementation
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/skills/using-codex-for-implementation
+  active_owner: mskt4440/agent-skills/skills/using-codex-for-implementation
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/using-codex-for-implementation/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/skills/using-codex-for-implementation
+  active_owner: mskt4440/agent-skills/skills/using-codex-for-implementation
+  content_hash: sha256:47bf71af436fb7e2fd4e3f200d199e181103782c2d0a60f5cc2fd25b04bdf7e3
+- kind: project-relative
+  target: claude
+  value: .claude/skills/using-codex-for-implementation/SKILL.md
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/skills/using-codex-for-implementation
+  active_owner: mskt4440/agent-skills/skills/using-codex-for-implementation
+  content_hash: sha256:e394a61c6554c527af8cefa25ff6104a55a5401f9286807811382f5f8e0a4c2e
+- kind: project-relative
+  target: claude
+  value: .claude/skills/using-codex-for-implementation/assets/brief-template.md
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/skills/using-codex-for-implementation
+  active_owner: mskt4440/agent-skills/skills/using-codex-for-implementation
+  content_hash: sha256:9e7e81a3ffa9a7704505b125662c38f83374d10f26a652a47f5ff177939a3e6b
+- kind: project-relative
+  target: claude
+  value: .claude/skills/using-ctx7
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/skills/using-ctx7
+  active_owner: mskt4440/agent-skills/skills/using-ctx7
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/using-ctx7/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/skills/using-ctx7
+  active_owner: mskt4440/agent-skills/skills/using-ctx7
+  content_hash: sha256:47bf71af436fb7e2fd4e3f200d199e181103782c2d0a60f5cc2fd25b04bdf7e3
+- kind: project-relative
+  target: claude
+  value: .claude/skills/using-ctx7/SKILL.md
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/skills/using-ctx7
+  active_owner: mskt4440/agent-skills/skills/using-ctx7
+  content_hash: sha256:03787cafd9d4271cc73686e3e652bfdcf49979a3c94a14dfdfc9c94abacd4c2b
+- kind: project-relative
+  target: claude
+  value: .claude/skills/using-ctx7/references/context7-cli/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/skills/using-ctx7
+  active_owner: mskt4440/agent-skills/skills/using-ctx7
+  content_hash: sha256:85cfb556dc2b22b55d2565674fcdaac82f3f2f6b7a928d27003132721bb6736c
+- kind: project-relative
+  target: claude
+  value: .claude/skills/using-ctx7/references/context7-cli/SKILL.md
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/skills/using-ctx7
+  active_owner: mskt4440/agent-skills/skills/using-ctx7
+  content_hash: sha256:9b4320c8932ac6fc499bc7d5684024dc9c09c3a38e1cb22f5ad5dcc60d756fda
+- kind: project-relative
+  target: claude
+  value: .claude/skills/using-ctx7/references/context7-cli/references/docs.md
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/skills/using-ctx7
+  active_owner: mskt4440/agent-skills/skills/using-ctx7
+  content_hash: sha256:73255272885f075921b523f2ada971a54c886c87e365f0a58a2a3c484afc8b4c
+- kind: project-relative
+  target: claude
+  value: .claude/skills/using-ctx7/references/context7-cli/references/setup.md
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/skills/using-ctx7
+  active_owner: mskt4440/agent-skills/skills/using-ctx7
+  content_hash: sha256:59b8d8f200b8c285aced4a065c9834b3b77f25c0870b8b189cbf311ed32a50ab
+- kind: project-relative
+  target: claude
+  value: .claude/skills/writing-japanese-tech-docs
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/skills/writing-japanese-tech-docs
+  active_owner: mskt4440/agent-skills/skills/writing-japanese-tech-docs
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/writing-japanese-tech-docs/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/skills/writing-japanese-tech-docs
+  active_owner: mskt4440/agent-skills/skills/writing-japanese-tech-docs
+  content_hash: sha256:47bf71af436fb7e2fd4e3f200d199e181103782c2d0a60f5cc2fd25b04bdf7e3
+- kind: project-relative
+  target: claude
+  value: .claude/skills/writing-japanese-tech-docs/SKILL.md
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/skills/writing-japanese-tech-docs
+  active_owner: mskt4440/agent-skills/skills/writing-japanese-tech-docs
+  content_hash: sha256:ec67386a9a32bc0676921ce7e4961b3617bdafb3dee9d7b49376654beec0b6b2
+- kind: project-relative
+  target: claude
+  value: .claude/skills/writing-japanese-tech-docs/references/upstream.md
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/skills/writing-japanese-tech-docs
+  active_owner: mskt4440/agent-skills/skills/writing-japanese-tech-docs
+  content_hash: sha256:ad350e0e6f5630fd94d8ab98a6aee194053b0096fdc944c23e271d6dfa09ee68
+- kind: project-relative
+  target: claude
+  value: .claude/skills/writing-repository-docs
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/skills/writing-repository-docs
+  active_owner: mskt4440/agent-skills/skills/writing-repository-docs
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/writing-repository-docs/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/skills/writing-repository-docs
+  active_owner: mskt4440/agent-skills/skills/writing-repository-docs
+  content_hash: sha256:47bf71af436fb7e2fd4e3f200d199e181103782c2d0a60f5cc2fd25b04bdf7e3
+- kind: project-relative
+  target: claude
+  value: .claude/skills/writing-repository-docs/SKILL.md
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/skills/writing-repository-docs
+  active_owner: mskt4440/agent-skills/skills/writing-repository-docs
+  content_hash: sha256:61f9c770fd63a0663ce67f873afd555c7d63c64b66e997cb2a53a293f35eab59
+- kind: project-relative
+  target: claude
+  value: .claude/skills/writing-repository-docs/references/readme-structure.md
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/skills/writing-repository-docs
+  active_owner: mskt4440/agent-skills/skills/writing-repository-docs
+  content_hash: sha256:b83af49689b8a0276f485f90da9295792e3bfc6e9466deeaf9c30a6209b8e1cc
+- kind: project-relative
+  target: claude
+  value: .claude/skills/writing-repository-docs/references/terraform-module-readme.md
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/skills/writing-repository-docs
+  active_owner: mskt4440/agent-skills/skills/writing-repository-docs
+  content_hash: sha256:1ef6828b3d0b490f37c64928eeb4bb9fa1ddfc08806a19868d695afed35c53d3
+- kind: project-relative
+  target: claude
+  value: .claude/skills/writing-with-cognitive-rhythm
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/skills/writing-with-cognitive-rhythm
+  active_owner: mskt4440/agent-skills/skills/writing-with-cognitive-rhythm
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/writing-with-cognitive-rhythm/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/skills/writing-with-cognitive-rhythm
+  active_owner: mskt4440/agent-skills/skills/writing-with-cognitive-rhythm
+  content_hash: sha256:47bf71af436fb7e2fd4e3f200d199e181103782c2d0a60f5cc2fd25b04bdf7e3
+- kind: project-relative
+  target: claude
+  value: .claude/skills/writing-with-cognitive-rhythm/SKILL.md
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/skills/writing-with-cognitive-rhythm
+  active_owner: mskt4440/agent-skills/skills/writing-with-cognitive-rhythm
+  content_hash: sha256:653f5e80f6a6e777d985a66a82981c8b13801bff705f97bff24ccaa656274f95
+- kind: project-relative
+  target: claude
+  value: .claude/skills/writing-with-cognitive-rhythm/references/upstream.md
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/skills/writing-with-cognitive-rhythm
+  active_owner: mskt4440/agent-skills/skills/writing-with-cognitive-rhythm
+  content_hash: sha256:65486e64f33ce2ab03c5db198b1f92e2838e71abfb1a80085d1b405340c11437
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xlsx
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/xlsx
+  active_owner: anthropics/skills/skills/xlsx
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xlsx/LICENSE.txt
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/xlsx
+  active_owner: anthropics/skills/skills/xlsx
+  content_hash: sha256:58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xlsx/SKILL.md
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/xlsx
+  active_owner: anthropics/skills/skills/xlsx
+  content_hash: sha256:caa1e1c29cf974c8d874bf3d0a70838445e7342b570f856ddb3e4a21ef7c7e8b
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xlsx/scripts/office/helpers/__init__.py
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/xlsx
+  active_owner: anthropics/skills/skills/xlsx
+  content_hash: sha256:678e42456d9e10923c8b9a93691cdd993de3433448a184fa72a0c31f4ae086d5
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xlsx/scripts/office/helpers/pptx_chart.py
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/xlsx
+  active_owner: anthropics/skills/skills/xlsx
+  content_hash: sha256:47ac266f7d39d11ede6bb0d1f3a19d801394fd2964636f1b48beb701f1832964
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xlsx/scripts/office/helpers/pptx_slide.py
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/xlsx
+  active_owner: anthropics/skills/skills/xlsx
+  content_hash: sha256:7b9f69b4a5bd6a2d9eabf9e0e3e796d7a421373145f6a8cd11f60b7ba2d6a5d0
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xlsx/scripts/office/helpers/pptx_theme.py
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/xlsx
+  active_owner: anthropics/skills/skills/xlsx
+  content_hash: sha256:ebb54c56e9c13807f5f98f0cae22d47cdd0162da8525eaa664e3f2c8c8d6bb03
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-chart.xsd
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/xlsx
+  active_owner: anthropics/skills/skills/xlsx
+  content_hash: sha256:41b93bd8857cc68b1e43be2806a872d736a9bdd6566900062d8fdb57d7bbb354
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-chartDrawing.xsd
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/xlsx
+  active_owner: anthropics/skills/skills/xlsx
+  content_hash: sha256:3fd0586f2637b98bb9886f0e0b67d89e1cc987c2d158cc7deb5f5b9890ced412
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-diagram.xsd
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/xlsx
+  active_owner: anthropics/skills/skills/xlsx
+  content_hash: sha256:29b254ee0d10414a8504b5a08149c7baec35a60d5ff607d6b3f492aa36815f40
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-lockedCanvas.xsd
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/xlsx
+  active_owner: anthropics/skills/skills/xlsx
+  content_hash: sha256:5cb76dabd8b97d1e9308a1700b90c20139be4d50792d21a7f09789f5cccd6026
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-main.xsd
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/xlsx
+  active_owner: anthropics/skills/skills/xlsx
+  content_hash: sha256:5375417f0f5394b8dd1a7035b9679151f19a6b65df309dec10cfb4a420cb00e9
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-picture.xsd
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/xlsx
+  active_owner: anthropics/skills/skills/xlsx
+  content_hash: sha256:5d389d42befbebd91945d620242347caecd3367f9a3a7cf8d97949507ae1f53c
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-spreadsheetDrawing.xsd
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/xlsx
+  active_owner: anthropics/skills/skills/xlsx
+  content_hash: sha256:b4532b6d258832953fbb3ee4c711f4fe25d3faf46a10644b2505f17010d01e88
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-wordprocessingDrawing.xsd
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/xlsx
+  active_owner: anthropics/skills/skills/xlsx
+  content_hash: sha256:bdad416b096b61d37b71603b2c949484f9070c830bdaeba93bf35e15c8900614
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/pml.xsd
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/xlsx
+  active_owner: anthropics/skills/skills/xlsx
+  content_hash: sha256:d173c3e5d61e42e2e3a97226c632fd2ab7cc481fc4e492365b87024ab546daff
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-additionalCharacteristics.xsd
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/xlsx
+  active_owner: anthropics/skills/skills/xlsx
+  content_hash: sha256:3c6709101c6aaa82888df5d8795c33f9e857196790eb320d9194e64be2b6bdd8
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-bibliography.xsd
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/xlsx
+  active_owner: anthropics/skills/skills/xlsx
+  content_hash: sha256:0b364451dc36a48dd6dae0f3b6ada05fd9b71e5208211f8ee5537d7e51a587e2
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-commonSimpleTypes.xsd
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/xlsx
+  active_owner: anthropics/skills/skills/xlsx
+  content_hash: sha256:e2abacbb9a55ce1365f8961bc1b1395bbc811e512b111000d8c333f98458dece
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-customXmlDataProperties.xsd
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/xlsx
+  active_owner: anthropics/skills/skills/xlsx
+  content_hash: sha256:0ef4bb354ff44b923564c4ddbdda5987919d220225129ec94614a618ceafc281
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-customXmlSchemaProperties.xsd
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/xlsx
+  active_owner: anthropics/skills/skills/xlsx
+  content_hash: sha256:0d103b99a4a8652f8871552a69d42d2a3760ac6a5e3ef02d979c4273257ff6a4
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesCustom.xsd
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/xlsx
+  active_owner: anthropics/skills/skills/xlsx
+  content_hash: sha256:9c085407751b9061c1f996f6c39ce58451be22a8d334f09175f0e89e42736285
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesExtended.xsd
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/xlsx
+  active_owner: anthropics/skills/skills/xlsx
+  content_hash: sha256:bc92e36ccd233722d4c5869bec71ddc7b12e2df56059942cce5a39065cc9c368
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesVariantTypes.xsd
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/xlsx
+  active_owner: anthropics/skills/skills/xlsx
+  content_hash: sha256:7b5b7413e2c895b1e148e82e292a117d53c7ec65b0696c992edca57b61b4a74b
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-math.xsd
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/xlsx
+  active_owner: anthropics/skills/skills/xlsx
+  content_hash: sha256:3213ef1631606250f5010b42cad7ef716f7c59426367798e33c374c0ec391d3a
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-relationshipReference.xsd
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/xlsx
+  active_owner: anthropics/skills/skills/xlsx
+  content_hash: sha256:12264f3c03d738311cd9237d212f1c07479e70f0cbe1ae725d29b36539aef637
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/sml.xsd
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/xlsx
+  active_owner: anthropics/skills/skills/xlsx
+  content_hash: sha256:beffeed56945c22a77440122c8bdc426f3fcbe7f3b12ea0976c770d1f8d54578
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-main.xsd
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/xlsx
+  active_owner: anthropics/skills/skills/xlsx
+  content_hash: sha256:f5ee623b08b6a66935e5aced2f5d8ad0fc71bf9e8e833cd490150c0fa94b8763
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-officeDrawing.xsd
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/xlsx
+  active_owner: anthropics/skills/skills/xlsx
+  content_hash: sha256:585bedc1313b40888dcc544cb74cd939a105ee674f3b1d3aa1cc6d34f70ff155
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-presentationDrawing.xsd
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/xlsx
+  active_owner: anthropics/skills/skills/xlsx
+  content_hash: sha256:133c9f64a5c5d573b78d0a474122b22506d8eadb5e063f67cdbbb8fa2f161d0e
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-spreadsheetDrawing.xsd
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/xlsx
+  active_owner: anthropics/skills/skills/xlsx
+  content_hash: sha256:6bdeb169c3717eb01108853bd9fc5a3750fb1fa5b82abbdd854d49855a40f519
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-wordprocessingDrawing.xsd
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/xlsx
+  active_owner: anthropics/skills/skills/xlsx
+  content_hash: sha256:475dcae1e7d1ea46232db6f8481040c15e53a52a3c256831d3df204212b0e831
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/wml.xsd
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/xlsx
+  active_owner: anthropics/skills/skills/xlsx
+  content_hash: sha256:c2dd9f61f892deae6acd8d20771ea79b12018af25f3bf8d06639c8542d218cfd
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/xml.xsd
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/xlsx
+  active_owner: anthropics/skills/skills/xlsx
+  content_hash: sha256:a539aa2fb154fa50e0f5cc97e6ad7cbc66f8ec3e3746f61ec6a8b0d5d15ecdf2
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xlsx/scripts/office/schemas/ecma/fouth-edition/opc-contentTypes.xsd
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/xlsx
+  active_owner: anthropics/skills/skills/xlsx
+  content_hash: sha256:9e0b7209fc69ab11987900404540969976000c5ebe4d4f58c43dc3842886bf3a
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xlsx/scripts/office/schemas/ecma/fouth-edition/opc-coreProperties.xsd
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/xlsx
+  active_owner: anthropics/skills/skills/xlsx
+  content_hash: sha256:451958454e8588dfc7cd945981ada142ca06ff3307937f5700df059c2b307fa8
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xlsx/scripts/office/schemas/ecma/fouth-edition/opc-digSig.xsd
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/xlsx
+  active_owner: anthropics/skills/skills/xlsx
+  content_hash: sha256:6de111e11403f7cd49027400755bae0ea1cabef2815f09bd40a24f0017613b24
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xlsx/scripts/office/schemas/ecma/fouth-edition/opc-relationships.xsd
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/xlsx
+  active_owner: anthropics/skills/skills/xlsx
+  content_hash: sha256:f565adfef5a502044abc3a9153e157edc25af78304d335994afb958874b15e26
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xlsx/scripts/office/schemas/mce/mc.xsd
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/xlsx
+  active_owner: anthropics/skills/skills/xlsx
+  content_hash: sha256:3a37e461ecf5a8670fdec34029703401f8728ab9c96ec1739a6ae58d55212413
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xlsx/scripts/office/schemas/microsoft/wml-2010.xsd
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/xlsx
+  active_owner: anthropics/skills/skills/xlsx
+  content_hash: sha256:568b26ee156cb9549aa439ca2158965f77b7c1602b7e0316f40ac6cf586e35f2
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xlsx/scripts/office/schemas/microsoft/wml-2012.xsd
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/xlsx
+  active_owner: anthropics/skills/skills/xlsx
+  content_hash: sha256:0fa75578a000439a7988ba0c59fdc69f774bbd416cbacc14d07125b3f686cb74
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xlsx/scripts/office/schemas/microsoft/wml-2018.xsd
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/xlsx
+  active_owner: anthropics/skills/skills/xlsx
+  content_hash: sha256:be0ff793a22dd31384650c3a4da14c2fa8062751c2e97b0e5ee852bda13c60ad
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xlsx/scripts/office/schemas/microsoft/wml-cex-2018.xsd
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/xlsx
+  active_owner: anthropics/skills/skills/xlsx
+  content_hash: sha256:fddc2b880cabb9005aebbc7e783e53c19fec1c03df7d0e2f2076a33a0fdfd081
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xlsx/scripts/office/schemas/microsoft/wml-cid-2016.xsd
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/xlsx
+  active_owner: anthropics/skills/skills/xlsx
+  content_hash: sha256:127ca209fa73d7cb708449cb355c871867948a96e4a74f7bf5811ef62d17991d
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xlsx/scripts/office/schemas/microsoft/wml-sdtdatahash-2020.xsd
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/xlsx
+  active_owner: anthropics/skills/skills/xlsx
+  content_hash: sha256:842e7163409c8d74f4d7088a8bc99500d80bc75332681a0980055b08f374a604
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xlsx/scripts/office/schemas/microsoft/wml-symex-2015.xsd
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/xlsx
+  active_owner: anthropics/skills/skills/xlsx
+  content_hash: sha256:16f6f8072249f431370723c2cd8974672e0d9c897e00e97dd918079df934871b
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xlsx/scripts/office/soffice.py
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/xlsx
+  active_owner: anthropics/skills/skills/xlsx
+  content_hash: sha256:df2c8d7249c132a4512d744482e4b5ed0ecbe885f0bcfb1295e7e6a7ced0432c
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xlsx/scripts/office/validate.py
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/xlsx
+  active_owner: anthropics/skills/skills/xlsx
+  content_hash: sha256:346a4c89d92fff55e610f11efda48c30228815b29bdb10b987e48f7af70acf1e
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xlsx/scripts/office/validators/__init__.py
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/xlsx
+  active_owner: anthropics/skills/skills/xlsx
+  content_hash: sha256:83e0f035c5abea238d3f2c3968afbd511ed022b527b7c9cb60a9434cc34ff987
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xlsx/scripts/office/validators/base.py
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/xlsx
+  active_owner: anthropics/skills/skills/xlsx
+  content_hash: sha256:f818ea28c793ba42960fa4498265e2632a62c86f7b5d6aff6fa89dacc02d59ea
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xlsx/scripts/office/validators/docx.py
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/xlsx
+  active_owner: anthropics/skills/skills/xlsx
+  content_hash: sha256:93d3444c0ef3f043d21a2285c46d2cda478426b930dc33dcf3b11265935517b5
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xlsx/scripts/office/validators/pptx.py
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/xlsx
+  active_owner: anthropics/skills/skills/xlsx
+  content_hash: sha256:17eadad2b7a8374ccbe4cda45693bcd6a36f9d61a7d60f9c9ceef9464dec8299
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xlsx/scripts/office/validators/redlining.py
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/xlsx
+  active_owner: anthropics/skills/skills/xlsx
+  content_hash: sha256:ed50d0885eee4b9c387f546b059bcaed64086815880a5167336244f93e305123
+- kind: project-relative
+  target: claude
+  value: .claude/skills/xlsx/scripts/recalc.py
+  runtime: null
+  scope: user
+  owners:
+  - anthropics/skills/skills/xlsx
+  active_owner: anthropics/skills/skills/xlsx
+  content_hash: sha256:66f6e726d5a53cfabea0b6471d6669deb95e54e96cb7913b687e4388da1bb3d9
+- kind: project-relative
+  target: codex
+  value: .agents/skills/managing-chezmoi-dotfiles
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/skills/managing-chezmoi-dotfiles
+  active_owner: mskt4440/agent-skills/skills/managing-chezmoi-dotfiles
+  content_hash: null
+- kind: project-relative
+  target: codex
+  value: .agents/skills/managing-chezmoi-dotfiles/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/skills/managing-chezmoi-dotfiles
+  active_owner: mskt4440/agent-skills/skills/managing-chezmoi-dotfiles
+  content_hash: sha256:47bf71af436fb7e2fd4e3f200d199e181103782c2d0a60f5cc2fd25b04bdf7e3
+- kind: project-relative
+  target: codex
+  value: .agents/skills/managing-chezmoi-dotfiles/SKILL.md
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/skills/managing-chezmoi-dotfiles
+  active_owner: mskt4440/agent-skills/skills/managing-chezmoi-dotfiles
+  content_hash: sha256:f4a612d7e614dc2c62675d55a1f4ad1b031d0e313f7e536e804b13d4dd517fbe
+- kind: project-relative
+  target: codex
+  value: .agents/skills/managing-chezmoi-dotfiles/references/special-targets.md
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/skills/managing-chezmoi-dotfiles
+  active_owner: mskt4440/agent-skills/skills/managing-chezmoi-dotfiles
+  content_hash: sha256:684d1ce43d86bcf72d7e52e189071de3dc93aa3845fd6f587085779524ca1637
+- kind: project-relative
+  target: codex
+  value: .agents/skills/managing-chezmoi-dotfiles/references/troubleshooting.md
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/skills/managing-chezmoi-dotfiles
+  active_owner: mskt4440/agent-skills/skills/managing-chezmoi-dotfiles
+  content_hash: sha256:7a06169c3357bf7cb9e6c054a9c9186273f76f7cee7a7d2277d4b42266f612b5
+- kind: project-relative
+  target: codex
+  value: .agents/skills/managing-git-delivery
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/skills/managing-git-delivery
+  active_owner: mskt4440/agent-skills/skills/managing-git-delivery
+  content_hash: null
+- kind: project-relative
+  target: codex
+  value: .agents/skills/managing-git-delivery/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/skills/managing-git-delivery
+  active_owner: mskt4440/agent-skills/skills/managing-git-delivery
+  content_hash: sha256:47bf71af436fb7e2fd4e3f200d199e181103782c2d0a60f5cc2fd25b04bdf7e3
+- kind: project-relative
+  target: codex
+  value: .agents/skills/managing-git-delivery/SKILL.md
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/skills/managing-git-delivery
+  active_owner: mskt4440/agent-skills/skills/managing-git-delivery
+  content_hash: sha256:b6423af56dec769be53f1eb2c026845b2fe226bf6a11858388e6ddc3b3ac4934
+- kind: project-relative
+  target: codex
+  value: .agents/skills/managing-git-worktrees
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/skills/managing-git-worktrees
+  active_owner: mskt4440/agent-skills/skills/managing-git-worktrees
+  content_hash: null
+- kind: project-relative
+  target: codex
+  value: .agents/skills/managing-git-worktrees/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/skills/managing-git-worktrees
+  active_owner: mskt4440/agent-skills/skills/managing-git-worktrees
+  content_hash: sha256:47bf71af436fb7e2fd4e3f200d199e181103782c2d0a60f5cc2fd25b04bdf7e3
+- kind: project-relative
+  target: codex
+  value: .agents/skills/managing-git-worktrees/SKILL.md
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/skills/managing-git-worktrees
+  active_owner: mskt4440/agent-skills/skills/managing-git-worktrees
+  content_hash: sha256:c68e3f17ce92e28caffc598f821cb9e2e60b2ce6a1ce4383e0522c2d6d7ed4c0
+- kind: project-relative
+  target: codex
+  value: .agents/skills/writing-japanese-tech-docs
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/skills/writing-japanese-tech-docs
+  active_owner: mskt4440/agent-skills/skills/writing-japanese-tech-docs
+  content_hash: null
+- kind: project-relative
+  target: codex
+  value: .agents/skills/writing-japanese-tech-docs/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/skills/writing-japanese-tech-docs
+  active_owner: mskt4440/agent-skills/skills/writing-japanese-tech-docs
+  content_hash: sha256:47bf71af436fb7e2fd4e3f200d199e181103782c2d0a60f5cc2fd25b04bdf7e3
+- kind: project-relative
+  target: codex
+  value: .agents/skills/writing-japanese-tech-docs/SKILL.md
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/skills/writing-japanese-tech-docs
+  active_owner: mskt4440/agent-skills/skills/writing-japanese-tech-docs
+  content_hash: sha256:ec67386a9a32bc0676921ce7e4961b3617bdafb3dee9d7b49376654beec0b6b2
+- kind: project-relative
+  target: codex
+  value: .agents/skills/writing-japanese-tech-docs/references/upstream.md
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/skills/writing-japanese-tech-docs
+  active_owner: mskt4440/agent-skills/skills/writing-japanese-tech-docs
+  content_hash: sha256:ad350e0e6f5630fd94d8ab98a6aee194053b0096fdc944c23e271d6dfa09ee68
+- kind: project-relative
+  target: codex
+  value: .agents/skills/writing-repository-docs
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/skills/writing-repository-docs
+  active_owner: mskt4440/agent-skills/skills/writing-repository-docs
+  content_hash: null
+- kind: project-relative
+  target: codex
+  value: .agents/skills/writing-repository-docs/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/skills/writing-repository-docs
+  active_owner: mskt4440/agent-skills/skills/writing-repository-docs
+  content_hash: sha256:47bf71af436fb7e2fd4e3f200d199e181103782c2d0a60f5cc2fd25b04bdf7e3
+- kind: project-relative
+  target: codex
+  value: .agents/skills/writing-repository-docs/SKILL.md
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/skills/writing-repository-docs
+  active_owner: mskt4440/agent-skills/skills/writing-repository-docs
+  content_hash: sha256:61f9c770fd63a0663ce67f873afd555c7d63c64b66e997cb2a53a293f35eab59
+- kind: project-relative
+  target: codex
+  value: .agents/skills/writing-repository-docs/references/readme-structure.md
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/skills/writing-repository-docs
+  active_owner: mskt4440/agent-skills/skills/writing-repository-docs
+  content_hash: sha256:b83af49689b8a0276f485f90da9295792e3bfc6e9466deeaf9c30a6209b8e1cc
+- kind: project-relative
+  target: codex
+  value: .agents/skills/writing-repository-docs/references/terraform-module-readme.md
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/skills/writing-repository-docs
+  active_owner: mskt4440/agent-skills/skills/writing-repository-docs
+  content_hash: sha256:1ef6828b3d0b490f37c64928eeb4bb9fa1ddfc08806a19868d695afed35c53d3
+- kind: project-relative
+  target: codex
+  value: .agents/skills/writing-with-cognitive-rhythm
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/skills/writing-with-cognitive-rhythm
+  active_owner: mskt4440/agent-skills/skills/writing-with-cognitive-rhythm
+  content_hash: null
+- kind: project-relative
+  target: codex
+  value: .agents/skills/writing-with-cognitive-rhythm/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/skills/writing-with-cognitive-rhythm
+  active_owner: mskt4440/agent-skills/skills/writing-with-cognitive-rhythm
+  content_hash: sha256:47bf71af436fb7e2fd4e3f200d199e181103782c2d0a60f5cc2fd25b04bdf7e3
+- kind: project-relative
+  target: codex
+  value: .agents/skills/writing-with-cognitive-rhythm/SKILL.md
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/skills/writing-with-cognitive-rhythm
+  active_owner: mskt4440/agent-skills/skills/writing-with-cognitive-rhythm
+  content_hash: sha256:653f5e80f6a6e777d985a66a82981c8b13801bff705f97bff24ccaa656274f95
+- kind: project-relative
+  target: codex
+  value: .agents/skills/writing-with-cognitive-rhythm/references/upstream.md
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/skills/writing-with-cognitive-rhythm
+  active_owner: mskt4440/agent-skills/skills/writing-with-cognitive-rhythm
+  content_hash: sha256:65486e64f33ce2ab03c5db198b1f92e2838e71abfb1a80085d1b405340c11437

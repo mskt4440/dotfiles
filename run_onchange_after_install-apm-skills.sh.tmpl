@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Install third-party agent skills declared in ~/.apm/apm.yml (source: private_dot_apm/).
+# Runs after apply so the manifest is in place and the agent-skills link script
+# has already removed any symlink that would block apm's copy deployment.
+# apm.yml hash: {{ include "private_dot_apm/apm.yml" | sha256sum }}
+# apm.lock.yaml hash: {{ if stat (joinPath .chezmoi.sourceDir "private_dot_apm/private_apm.lock.yaml") }}{{ include "private_dot_apm/private_apm.lock.yaml" | sha256sum }}{{ else }}absent{{ end }}
+set -euo pipefail
+
+if ! command -v apm >/dev/null 2>&1; then
+  echo "warn: apm not found; skipping third-party skill install (install it with mise)" >&2
+  exit 0
+fi
+
+if [[ ! -f "$HOME/.apm/apm.lock.yaml" ]]; then
+  echo "warn: ~/.apm/apm.lock.yaml is missing; run 'apm install -g' once and add the lockfile to chezmoi" >&2
+  exit 0
+fi
+
+apm install -g --frozen </dev/null
