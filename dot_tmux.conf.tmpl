@@ -31,9 +31,18 @@ unbind -T copy-mode-vi Enter
 bind-key -T copy-mode-vi v     send-keys -X begin-selection
 bind-key -T copy-mode-vi C-v   send-keys -X rectangle-toggle
 
+{{ if eq .chezmoi.os "darwin" -}}
 bind-key -T copy-mode-vi Enter send-keys -X copy-pipe-and-cancel "pbcopy"
 bind-key -T copy-mode-vi y     send-keys -X copy-pipe-and-cancel "pbcopy"
 bind-key C-p run-shell "pbpaste | tmux load-buffer - && tmux paste-buffer"
+{{- else -}}
+# No pbcopy/pbpaste on Linux: copy into the tmux buffer and forward it to the
+# terminal's clipboard via OSC 52; C-p pastes the tmux buffer.
+set -s set-clipboard external
+bind-key -T copy-mode-vi Enter send-keys -X copy-selection-and-cancel
+bind-key -T copy-mode-vi y     send-keys -X copy-selection-and-cancel
+bind-key C-p paste-buffer
+{{- end }}
 
 # Status Line
 set -g status-style fg=white,bg=black

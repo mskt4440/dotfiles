@@ -15,10 +15,10 @@
         autoSetupRemote = true
 [credential "https://github.com"]
 	helper =
-	helper = !/Users/mskt/.local/share/mise/shims/gh auth git-credential
+	helper = !{{ .chezmoi.homeDir }}/.local/share/mise/shims/gh auth git-credential
 [credential "https://gist.github.com"]
 	helper =
-	helper = !/Users/mskt/.local/share/mise/shims/gh auth git-credential
+	helper = !{{ .chezmoi.homeDir }}/.local/share/mise/shims/gh auth git-credential
 
 
 

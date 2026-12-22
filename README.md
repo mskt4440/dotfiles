@@ -1,6 +1,6 @@
 # dotfiles
 
-自宅 Mac（Mac mini）向けの dotfiles。[chezmoi](https://www.chezmoi.io/) で管理する。
+自宅 Mac（Mac mini）と Linux（Amazon Linux）向けの dotfiles。[chezmoi](https://www.chezmoi.io/) で管理する。
 職場 Mac の dotfiles から必要なものだけを選んで取り込んだもので、AI エージェント関連と職場専用の設定は含まない。
 
 ## 内容
@@ -8,15 +8,15 @@
 | source | 配置先 | 備考 |
 |---|---|---|
 | `dot_zshrc.tmpl` | `~/.zshrc` | p10k instant prompt、mise 有効化、fzf、sheldon 読み込み |
-| `dot_zprofile.tmpl` | `~/.zprofile` | Homebrew shellenv |
+| `dot_zprofile.tmpl` | `~/.zprofile` | Homebrew shellenv（macOS のみ。Linux では空） |
 | `dot_zshenv` | `~/.zshenv` | `LANG` のみ |
 | `dot_bashrc.tmpl` | `~/.bashrc` | |
 | `dot_p10k.zsh` | `~/.p10k.zsh` | Powerlevel10k の設定。テーマ本体は sheldon 経由で読み込む |
-| `dot_tmux.conf.tmpl` | `~/.tmux.conf` | |
-| `dot_gitconfig` | `~/.gitconfig` | GitHub は HTTPS のみ。認証は `gh auth git-credential`（clone/fetch/push 共通） |
+| `dot_tmux.conf.tmpl` | `~/.tmux.conf` | コピーと貼り付けは、macOS では pbcopy / pbpaste を使い、Linux では tmux のバッファを使う（コピーは OSC 52 で端末のクリップボードにも送る） |
+| `dot_gitconfig.tmpl` | `~/.gitconfig` | GitHub は HTTPS のみ。認証は `gh auth git-credential`（clone/fetch/push 共通）。gh のパスはホームディレクトリから生成する |
 | `dot_Brewfile` | `~/.Brewfile` | Homebrew の formula / cask。macOS 専用ツール（sheldon、macism 等）とフォント |
 | `dot_homebrew/private_trust.json` | `~/.homebrew/trust.json` | macism の tap（laishulu/homebrew）の trust |
-| `private_dot_config/mise/config.toml` | `~/.config/mise/config.toml` | CLI ツールの定義（fzf、eza、zoxide、gh、ghq、git-wt、jq、neovim、gcloud 等） |
+| `private_dot_config/mise/config.toml` | `~/.config/mise/config.toml` | CLI ツールの定義（fzf、eza、zoxide、gh、ghq、git-wt、jq、neovim、gcloud 等）。sheldon は Linux のみ |
 | `private_dot_config/sheldon/plugins.toml` | `~/.config/sheldon/plugins.toml` | zsh プラグイン（powerlevel10k、fzf-tab、autosuggestions 等） |
 | `private_dot_config/nvim/init.lua` | `~/.config/nvim/init.lua` | macism による IME 自動切り替えを含む |
 | `private_dot_config/git/ignore` | `~/.config/git/ignore` | グローバル gitignore |
@@ -44,6 +44,18 @@ exec zsh
 
 - Homebrew が入っていること。sheldon と macism は macOS では Homebrew で入れる（mise 側の sheldon は Linux 専用）
 - remote は HTTPS（`https://github.com/mskt4440/dotfiles.git`）で、chezmoi の autoPush も gh の credential helper 経由で認証する。SSH 鍵は使わない
+
+Linux では Homebrew を使わず、sheldon も mise で入れる。
+zsh と mise が入っていれば、次の手順で配置できる。
+
+```sh
+mise use -g chezmoi@latest gh@latest
+gh auth login
+chezmoi init --apply https://github.com/mskt4440/dotfiles.git
+mise install
+sheldon lock
+exec zsh
+```
 
 ## 運用メモ
 
