@@ -28,7 +28,14 @@
 
 ## セットアップ
 
-`install.sh` が macOS / Linux 両対応で、mise の導入から配置までを行う。手でやる場合は次の通り。
+`install.sh` が macOS / Linux 両対応で、mise の導入から配置までを行う。事前の clone は不要で、chezmoi が標準の source 場所（`~/.local/share/chezmoi`）へ取得する。
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/mskt4440/dotfiles/main/install.sh | sh
+exec zsh
+```
+
+手でやる場合は次の通り。
 
 macOS では、chezmoi 自体も mise で入れる前提のため、まず Homebrew で mise だけを入れる。
 

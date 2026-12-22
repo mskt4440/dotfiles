@@ -1,7 +1,10 @@
 #!/bin/sh
 # Bootstrap this dotfiles repo on a new machine (macOS or Linux).
 # chezmoi and gh come from mise; mise itself comes from Homebrew on
-# macOS and from the official installer on Linux.
+# macOS and from the official installer on Linux. The dotfiles are
+# fetched by chezmoi init into the default source directory
+# (~/.local/share/chezmoi), so this script needs no prior clone and
+# can be piped from curl. Unpushed local changes are not applied.
 set -eu
 
 case "$(uname -s)" in
@@ -30,8 +33,7 @@ export PATH="$HOME/.local/share/mise/shims:$PATH"
 
 gh auth status >/dev/null 2>&1 || gh auth login
 
-source_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
-chezmoi init --apply --force -S "$source_dir"
+chezmoi init --apply https://github.com/mskt4440/dotfiles.git
 
 mise install
 if [ "$(uname -s)" = Darwin ]; then
