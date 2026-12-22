@@ -6,6 +6,8 @@ node = "26.12.1"
 usage = "latest"
 
 # CLI tools. On macOS, Homebrew keeps only casks and macOS-only formulae.
+awscli = "latest"
+"aqua:aws/session-manager-plugin" = "latest"
 bat = "latest"
 chezmoi = "latest"
 delta = "latest"

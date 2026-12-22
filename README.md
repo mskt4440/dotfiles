@@ -28,7 +28,9 @@
 
 ## セットアップ
 
-chezmoi 自体も mise で入れる前提のため、まず Homebrew で mise だけを入れる。
+`install.sh` が macOS / Linux 両対応で、mise の導入から配置までを行う。手でやる場合は次の通り。
+
+macOS では、chezmoi 自体も mise で入れる前提のため、まず Homebrew で mise だけを入れる。
 
 ```sh
 brew install mise
@@ -46,10 +48,11 @@ exec zsh
 - Homebrew が入っていること。sheldon と macism は macOS では Homebrew で入れる（mise 側の sheldon は Linux 専用）
 - remote は HTTPS（`https://github.com/mskt4440/dotfiles.git`）で、chezmoi の autoPush も gh の credential helper 経由で認証する。SSH 鍵は使わない
 
-Linux では Homebrew を使わず、sheldon も mise で入れる。
-zsh と mise が入っていれば、次の手順で配置できる。
+Linux では Homebrew を使わず、mise は公式インストーラ、sheldon も mise で入れる。
 
 ```sh
+curl -fsSL https://mise.run | sh
+export PATH="$HOME/.local/bin:$PATH"
 mise use -g chezmoi@latest gh@latest
 gh auth login
 chezmoi init --apply https://github.com/mskt4440/dotfiles.git
