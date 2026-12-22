@@ -24,6 +24,7 @@
 | `.chezmoiexternal.toml.tmpl` | `~/.local/bin/fzf-git.sh` | fzf-git.sh を GitHub main から取得（168時間ごとに再取得）。Ctrl-G → B でブランチ選択 |
 | `.chezmoi.toml.tmpl` | `~/.config/chezmoi/chezmoi.toml` | chezmoi 自体の設定。apply 等で source が変わったら自動 commit / push する |
 | `docs/rex.md` | （配置しない） | Rex の手作業設定のメモ。今後の修正時に参照する |
+| `AGENTS.md` / `CLAUDE.md` | （配置しない） | AI エージェント向けの作業規約。このリポジトリが chezmoi の source でない clone での扱いも定める |
 
 ## セットアップ
 
