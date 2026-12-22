@@ -7,7 +7,8 @@ usage = "latest"
 
 # CLI tools. On macOS, Homebrew keeps only casks and macOS-only formulae.
 awscli = "latest"
-"aqua:aws/session-manager-plugin" = "latest"
+# The aqua package supports darwin only; on Linux install the AWS rpm/deb.
+"aqua:aws/session-manager-plugin" = { version = "latest", os = ["macos"] }
 bat = "latest"
 chezmoi = "latest"
 delta = "latest"

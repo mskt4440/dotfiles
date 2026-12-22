@@ -16,7 +16,7 @@
 | `dot_gitconfig.tmpl` | `~/.gitconfig` | GitHub は HTTPS のみ。認証は `gh auth git-credential`（clone/fetch/push 共通）。gh のパスはホームディレクトリから生成する |
 | `dot_Brewfile` | `~/.Brewfile` | Homebrew の formula / cask。macOS 専用ツール（sheldon、macism 等）とフォント |
 | `dot_homebrew/private_trust.json` | `~/.homebrew/trust.json` | macism の tap（laishulu/homebrew）の trust |
-| `private_dot_config/mise/config.toml` | `~/.config/mise/config.toml` | CLI ツールの定義（fzf、eza、zoxide、gh、ghq、git-wt、jq、neovim、gcloud 等）。sheldon は Linux のみ |
+| `private_dot_config/mise/config.toml` | `~/.config/mise/config.toml` | CLI ツールの定義（fzf、eza、zoxide、gh、ghq、git-wt、jq、neovim、gcloud 等）。sheldon は Linux のみ、session-manager-plugin は macOS のみ |
 | `private_dot_config/sheldon/plugins.toml` | `~/.config/sheldon/plugins.toml` | zsh プラグイン（powerlevel10k、fzf-tab、autosuggestions 等） |
 | `private_dot_config/nvim/init.lua` | `~/.config/nvim/init.lua` | macism による IME 自動切り替えを含む |
 | `private_dot_config/git/ignore` | `~/.config/git/ignore` | グローバル gitignore |
@@ -44,6 +44,7 @@ brew install mise
 mise use -g chezmoi@latest gh@latest
 gh auth login
 chezmoi init --apply https://github.com/mskt4440/dotfiles.git
+mise install python
 mise install
 brew bundle --global
 sheldon lock
@@ -55,14 +56,16 @@ exec zsh
 - Homebrew が入っていること。sheldon と macism は macOS では Homebrew で入れる（mise 側の sheldon は Linux 専用）
 - remote は HTTPS（`https://github.com/mskt4440/dotfiles.git`）で、chezmoi の autoPush も gh の credential helper 経由で認証する。SSH 鍵は使わない
 
-Linux では Homebrew を使わず、mise は公式インストーラ、sheldon も mise で入れる。
+Linux では Homebrew を使わず、mise は公式インストーラ、sheldon も mise で入れる。node が要求する libatomic が無い最小イメージでは先に入れる。gcloud のインストールが python を使うため、python を先に入れる。
 
 ```sh
+sudo dnf install -y libatomic
 curl -fsSL https://mise.run | sh
 export PATH="$HOME/.local/bin:$PATH"
 mise use -g chezmoi@latest gh@latest
 gh auth login
 chezmoi init --apply https://github.com/mskt4440/dotfiles.git
+mise install python
 mise install
 sheldon lock
 exec zsh
