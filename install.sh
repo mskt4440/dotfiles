@@ -5,6 +5,8 @@
 # fetched by chezmoi init into the default source directory
 # (~/.local/share/chezmoi), so this script needs no prior clone and
 # can be piped from curl. Unpushed local changes are not applied.
+# On Linux, node needs libatomic; without sudo, ask an admin to
+# install it first (see README).
 set -eu
 
 case "$(uname -s)" in
@@ -17,10 +19,6 @@ Darwin)
   brew install mise
   ;;
 Linux)
-  # node needs libatomic, which minimal Amazon Linux images lack.
-  if command -v dnf >/dev/null 2>&1 && ! ldconfig -p 2>/dev/null | grep -q 'libatomic\.so\.1'; then
-    sudo dnf install -y libatomic
-  fi
   if ! command -v mise >/dev/null 2>&1; then
     curl -fsSL https://mise.run | sh
   fi
