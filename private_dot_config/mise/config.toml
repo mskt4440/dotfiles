@@ -5,7 +5,7 @@ idiomatic_version_file_enable_tools = ["python"]
 node = "26.12.1"
 usage = "latest"
 
-# CLI tools for this Mac. Homebrew keeps only casks and macOS-only formulae.
+# CLI tools. On macOS, Homebrew keeps only casks and macOS-only formulae.
 bat = "latest"
 chezmoi = "latest"
 delta = "latest"
@@ -20,6 +20,8 @@ jq = "latest"
 neovim = "latest"
 python = "3.14"
 ripgrep = "latest"
+# macOS installs sheldon from Homebrew (see .Brewfile).
+sheldon = { version = "latest", os = ["linux"] }
 uv = "latest"
 zoxide = "latest"
 
