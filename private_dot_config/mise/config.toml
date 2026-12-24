@@ -29,6 +29,7 @@ ghq = "latest"
 "aqua:k1LoW/git-wt" = "latest"
 jq = "latest"
 neovim = "latest"
+prek = "latest"
 python = "3.14"
 ripgrep = "latest"
 # macOS installs sheldon from Homebrew (see .Brewfile).
