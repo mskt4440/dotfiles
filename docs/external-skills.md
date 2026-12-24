@@ -31,7 +31,7 @@ apm 自体は mise で導入する。
 dependencies:
   apm:
     - git: anthropics/skills
-      path: skills/docx
+      path: skills/pdf
       ref: 2c5958ecac7cee2b583967a2c4981d0f4a75c579
       targets: [claude]
 ```

@@ -16,10 +16,6 @@ dependencies:
       ref: 2c5958ecac7cee2b583967a2c4981d0f4a75c579
       targets: [claude]
     - git: anthropics/skills
-      path: skills/docx
-      ref: 2c5958ecac7cee2b583967a2c4981d0f4a75c579
-      targets: [claude]
-    - git: anthropics/skills
       path: skills/mcp-builder
       ref: 2c5958ecac7cee2b583967a2c4981d0f4a75c579
       targets: [claude]
@@ -29,10 +25,6 @@ dependencies:
       targets: [claude]
     - git: anthropics/skills
       path: skills/skill-creator
-      ref: 2c5958ecac7cee2b583967a2c4981d0f4a75c579
-      targets: [claude]
-    - git: anthropics/skills
-      path: skills/xlsx
       ref: 2c5958ecac7cee2b583967a2c4981d0f4a75c579
       targets: [claude]
 
