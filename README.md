@@ -15,7 +15,7 @@ Claude Code の設定と skill は、GitHub で公開されているものと汎
 | `dot_p10k.zsh` | `~/.p10k.zsh` | Powerlevel10k の設定。テーマ本体は sheldon 経由で読み込む |
 | `dot_tmux.conf.tmpl` | `~/.tmux.conf` | コピーと貼り付けは、macOS では pbcopy / pbpaste を使い、Linux では tmux のバッファを使う（コピーは OSC 52 で端末のクリップボードにも送る） |
 | `dot_gitconfig.tmpl` | `~/.gitconfig` | GitHub は HTTPS のみ。認証は `gh auth git-credential`（clone/fetch/push 共通）。gh のパスはホームディレクトリから生成する |
-| `dot_Brewfile` | `~/.Brewfile` | Homebrew の formula / cask。macOS 専用ツール（sheldon 等）とフォント |
+| `dot_Brewfile` | `~/.Brewfile` | Homebrew の formula / cask。macOS 専用ツール（sheldon 等）とフォント。Linux では配置しない |
 | `private_dot_config/mise/config.toml` | `~/.config/mise/config.toml` | CLI ツールの定義（fzf、eza、zoxide、gh、ghq、git-wt、jq、neovim、gcloud 等）。sheldon は Linux のみ、session-manager-plugin は macOS のみ |
 | `private_dot_config/sheldon/plugins.toml` | `~/.config/sheldon/plugins.toml` | zsh プラグイン（powerlevel10k、fzf-tab、autosuggestions 等） |
 | `private_dot_config/nvim/` | `~/.config/nvim/` | LazyVim starter の構成をそのまま使う。プラグインは初回起動時に lazy.nvim が取得する |

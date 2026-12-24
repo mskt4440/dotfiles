@@ -108,6 +108,51 @@ yomiyasu は plugin で入れるため、skill 名は `yomiyasu:yomiyasu` にな
 skill は apm で `~/.claude/skills/` と `~/.agents/skills/` に配備する。
 取得元と更新手順は [external-skills.md](external-skills.md) を参照。
 
+## ルール変更後の回帰確認
+
+`dot_claude/rules/`、`CLAUDE.md`、repository root の `AGENTS.md` を変更した場合は、新規 session で Claude Code と Codex の両方を確認する。
+`~/.codex/AGENTS.md` は `dot_claude/rules/` から生成するため、ルールの変更は両方の client に同時に反映される。
+
+### Claude Code
+
+| 確認対象 | 期待結果 |
+|---|---|
+| `/context all` | 「Memory files」に user rules と project instructions が意図した順序で表示される |
+| home 直下の `CLAUDE.md` | `~/CLAUDE.md` が存在せず、「Memory files」にも表示されない |
+| `AGENTS.md` の import | 同じ絶対 path の本文が重複して計上されない |
+| `paths:` 付きのルール | 通常の起動時は表示されず、対応するファイルを Claude Code が読むと追加される |
+| `jq . ~/.claude/settings.json` | JSON が有効で、設定全体の silent fail がない |
+| hook の pipe test | 許可側は出力がなく、拒否側は `permissionDecision: "deny"` を返す |
+| `chezmoi diff` | 意図しない home と source の差分がない |
+
+`/context all` の「Memory files」は `CLAUDE.md`、rules、project instructions をまとめた表示区分であり、auto-memory とは別である。
+
+### Codex
+
+| 確認対象 | 確認方法と期待結果 |
+|---|---|
+| instruction chain | `codex debug prompt-input` の出力に、`# Codex Global Instructions` と repository root の `AGENTS.md` の見出しがこの順に1件ずつ現れる |
+| skill discovery | 次の command の出力に、system の `skill-creator` と、apm が `~/.agents/skills/` に配備した user skill が現れる |
+| config | `codex doctor` で sandbox、MCP、環境の異常がない |
+| chezmoi | `chezmoi diff ~/.codex/AGENTS.md` が空である |
+
+```sh
+codex debug prompt-input | rg -o 'r[0-9]+/[^ "\\)]*SKILL\.md' | sort -u
+```
+
+`codex debug prompt-input` はモデルに渡る prompt を JSON で出力する read-only の command である。
+skill の path は skill root からの相対表記（`r0/<name>/SKILL.md`）で表示され、`r0` が `~/.agents/skills` に対応する。
+
+### 挙動の確認
+
+行動規範の本文を変更した場合は、代表的な prompt で次の挙動を Claude Code と Codex の両方で確認する。
+
+- 調査の依頼ではファイルを書き換えない
+- 修正の依頼では局所的な変更と検証まで行う
+- feature branch では完了後に commit、push、MR 作成まで確認なしで進め、それ以外の commit と push は承認まで実行しない
+
+一度に複数の規範を移動せず、退行した規範を特定できるようにする。
+
 ## トラブルシュート
 
 ### hook が動かない

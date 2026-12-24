@@ -10,3 +10,7 @@ tests/**
 {{- if eq (env "REMOTE_CONTAINERS") "true" }}
 /.gitconfig
 {{- end }}
+
+{{- if ne .chezmoi.os "darwin" }}
+.Brewfile
+{{- end }}
