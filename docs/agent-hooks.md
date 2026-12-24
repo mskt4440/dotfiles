@@ -1,7 +1,8 @@
 <!-- Update when:
      - Claude CodeまたはCodexのhook登録を追加、削除、変更したとき
      - 共有guardの拒否、許可、対象外、失敗時挙動を変更したとき
-     - hookのfixtureを変更したとき -->
+     - hookのfixtureを変更したとき
+     - 外部ツールがsettings.jsonへ登録するhookが変わったとき -->
 
 # Agent Hook Contracts
 
@@ -20,6 +21,13 @@ guardの実装はCodexのpayload（`apply_patch`）にも対応しているが�
 | `auto-fmt.sh` | `PostToolUse` | 編集後の対応ファイルを整形 | `tests/auto-fmt/selftest.sh` |
 
 Claude Codeの登録元は`dot_claude/settings.json`である。
+
+## 外部ツールが登録するhook
+
+`SessionStart`のRexのhook（`rex __internal session-start --agent claude`）は、`rex skill setup`が`~/.claude/settings.json`へ書き込んだものである。
+処理はrex CLIが行うため、このrepositoryは実装とfixtureを持たず、登録だけを`dot_claude/settings.json`に保持する。
+`rex skill setup`の再実行で登録が変わったときは、`chezmoi re-add ~/.claude/settings.json`でsourceへ取り込む。
+取り込む前に`chezmoi apply`を実行すると、ホーム側の登録がsourceの内容で上書きされる。
 
 ## 判定結果の読み方
 
