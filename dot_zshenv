@@ -1,1 +1,6 @@
 export LANG=en_US.UTF-8
+
+# Put mise shims first in every zsh, including non-interactive agent shells (Codex, Claude Code)
+# that never run the precmd/chpwd hooks of `mise activate`. Shims resolve the tool version from
+# the current directory at exec time, so an inherited or snapshotted PATH cannot pin a stale version.
+export PATH="${MISE_DATA_DIR:-${XDG_DATA_HOME:-$HOME/.local/share}/mise}/shims:$PATH"

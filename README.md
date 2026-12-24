@@ -10,7 +10,7 @@ Claude Code の設定と skill は、GitHub で公開されているものと汎
 |---|---|---|
 | `dot_zshrc.tmpl` | `~/.zshrc` | p10k instant prompt、mise 有効化、fzf、sheldon 読み込み |
 | `dot_zprofile.tmpl` | `~/.zprofile` | Homebrew shellenv（macOS のみ。Linux では空） |
-| `dot_zshenv` | `~/.zshenv` | `LANG` のみ |
+| `dot_zshenv` | `~/.zshenv` | `LANG` と、mise の shims を PATH の先頭に置く設定（非対話の zsh にも効かせるため） |
 | `dot_bashrc.tmpl` | `~/.bashrc` | |
 | `dot_p10k.zsh` | `~/.p10k.zsh` | Powerlevel10k の設定。テーマ本体は sheldon 経由で読み込む |
 | `dot_tmux.conf.tmpl` | `~/.tmux.conf` | コピーと貼り付けは、macOS では pbcopy / pbpaste を使い、Linux では tmux のバッファを使う（コピーは OSC 52 で端末のクリップボードにも送る） |
