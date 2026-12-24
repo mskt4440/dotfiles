@@ -15,11 +15,10 @@ Claude Code の設定と skill は、GitHub で公開されているものと汎
 | `dot_p10k.zsh` | `~/.p10k.zsh` | Powerlevel10k の設定。テーマ本体は sheldon 経由で読み込む |
 | `dot_tmux.conf.tmpl` | `~/.tmux.conf` | コピーと貼り付けは、macOS では pbcopy / pbpaste を使い、Linux では tmux のバッファを使う（コピーは OSC 52 で端末のクリップボードにも送る） |
 | `dot_gitconfig.tmpl` | `~/.gitconfig` | GitHub は HTTPS のみ。認証は `gh auth git-credential`（clone/fetch/push 共通）。gh のパスはホームディレクトリから生成する |
-| `dot_Brewfile` | `~/.Brewfile` | Homebrew の formula / cask。macOS 専用ツール（sheldon、macism 等）とフォント |
-| `dot_homebrew/private_trust.json` | `~/.homebrew/trust.json` | macism の tap（laishulu/homebrew）の trust |
+| `dot_Brewfile` | `~/.Brewfile` | Homebrew の formula / cask。macOS 専用ツール（sheldon 等）とフォント |
 | `private_dot_config/mise/config.toml` | `~/.config/mise/config.toml` | CLI ツールの定義（fzf、eza、zoxide、gh、ghq、git-wt、jq、neovim、gcloud 等）。sheldon は Linux のみ、session-manager-plugin は macOS のみ |
 | `private_dot_config/sheldon/plugins.toml` | `~/.config/sheldon/plugins.toml` | zsh プラグイン（powerlevel10k、fzf-tab、autosuggestions 等） |
-| `private_dot_config/nvim/init.lua` | `~/.config/nvim/init.lua` | macism による IME 自動切り替えを含む |
+| `private_dot_config/nvim/` | `~/.config/nvim/` | LazyVim starter の構成をそのまま使う。プラグインは初回起動時に lazy.nvim が取得する |
 | `private_dot_config/git/ignore` | `~/.config/git/ignore` | グローバル gitignore |
 | `dot_local/bin/fzf-widgets.sh` | `~/.local/bin/fzf-widgets.sh` | fzf の Rex フローティングパネル連携、Ctrl-G（ghq 選択）、Ctrl-W（worktree 選択） |
 | `.chezmoiexternal.toml.tmpl` | `~/.local/bin/fzf-git.sh` | fzf-git.sh を GitHub main から取得（168時間ごとに再取得）。Ctrl-G → B でブランチ選択 |
@@ -60,7 +59,7 @@ exec zsh
 
 前提:
 
-- Homebrew が入っていること。sheldon と macism は macOS では Homebrew で入れる（mise 側の sheldon は Linux 専用）
+- Homebrew が入っていること。sheldon は macOS では Homebrew で入れる（mise 側の sheldon は Linux 専用）
 - remote は HTTPS（`https://github.com/mskt4440/dotfiles.git`）で、chezmoi の autoPush も gh の credential helper 経由で認証する。SSH 鍵は使わない
 
 Linux では Homebrew を使わず、mise は公式インストーラ、sheldon も mise で入れる。node が要求する libatomic が無い最小イメージでは先に入れる。gcloud のインストールが python を使うため、python を先に入れる。
