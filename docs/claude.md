@@ -8,8 +8,6 @@
 `~/.claude/` 配下の設定と拡張ポイントの人間向けリファレンス。
 agent の振る舞いを規定するルールは [dot_claude/rules/]( ../dot_claude/rules/ ) を参照。
 
-職場 Mac の chezmoi source から、社内向けの設定（AIM、社内 MCP、社内 skill、role ファイルなど）を除いて取り込んだ。
-
 ## ルールの責務境界
 
 | 場所 | 責務 |
@@ -78,23 +76,14 @@ source 側も末尾の改行なしで保存し、`chezmoi status` の差分を�
 ## Hooks
 
 hook は常時禁止する安全境界と、permission 判定を伴わない連携の 2 種に限定する。
-各 hook の拒否範囲と失敗時の挙動は [agent-hooks.md](agent-hooks.md) を契約とする。
-
-| hook | event | matcher | 作用 |
-|---|---|---|---|
-| `git-guard` | `PreToolUse` | `Edit\|Write\|MultiEdit\|NotebookEdit\|Bash` | default branch への直接変更、Git の状態を失う command、guard 自体の変更を拒否 |
-| `package-management-guard` | `PreToolUse` | `Bash` | system runtime と global CLI への導入、`brew` と `mise` による host tool の導入と削除を拒否 |
-| `terraform-guard` | `PreToolUse` | `Bash` | AWS Emulator 向けを除く `terraform apply` と `terraform destroy` を拒否 |
-| `auto-fmt.sh` | `PostToolUse` | `Edit\|Write` | 編集済みファイルを対応する formatter で整形 |
-
-`package-management-guard` が `mise install` を拒否するため、`private_dot_config/mise/config.toml` に追加したツールの導入は operator が行う。
+登録済みの hook、各 hook の拒否範囲と失敗時の挙動は [agent-hooks.md](agent-hooks.md) を契約とする。
 
 ### Hook 追加時の手順
 
 1. 通常の auto mode の審査では代替できない常時禁止操作か、permission 判定を伴わない連携かを確認する
 2. Claude Code 固有なら `dot_claude/hooks/executable_<name>`、Codex と共有するなら `dot_local/bin/executable_<name>` を作成する
 3. `dot_claude/settings.json` の `hooks.<EVENT>[]` に登録する（operator が編集する）
-4. 拒否側と通過側を `tests/<name>/` の fixture で検証し、`jq -e . dot_claude/settings.json` で JSON を検証する
+4. 拒否側と通過側の fixture を `tests/<name>/` に追加し、[agent-hooks.md](agent-hooks.md) の「契約と実装を照合する」の command で検証する
 5. `chezmoi diff` を確認してから `chezmoi apply` で反映する
 6. 既存 session では `/hooks` を開いて reload するか、新規 session を起動する
 

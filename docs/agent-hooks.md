@@ -1,13 +1,14 @@
 <!-- Update when:
-     - Claude Codeのhook登録を追加、削除、変更したとき
+     - Claude CodeまたはCodexのhook登録を追加、削除、変更したとき
      - 共有guardの拒否、許可、対象外、失敗時挙動を変更したとき
      - hookのfixtureを変更したとき -->
 
 # Agent Hook Contracts
 
-この文書は、このrepositoryが実装を管理するClaude Codeのhookについて期待挙動を定義する。
+この文書は、このrepositoryが実装を管理するagent client（Claude Code、Codex）向けhookの期待挙動を定義する。
 設定ファイルはhookを起動するeventとmatcherを定義し、この文書は起動後の判定と副作用を定義する。
-guardの実装はCodexのpayload（`apply_patch`）にも対応しているが、このrepositoryはCodexへのhook登録を管理しない。
+現在hookを登録しているclientはClaude Codeだけである。
+guardの実装はCodexのpayload（`apply_patch`）にも対応しているが、Codexへのhook登録はまだ設定していない。
 
 ## 登録と実装の対応
 
@@ -18,7 +19,7 @@ guardの実装はCodexのpayload（`apply_patch`）にも対応しているが�
 | `terraform-guard` | `PreToolUse` | AWS Emulator向けの呼び出しを除き、`terraform apply`と`terraform destroy`を拒否 | `tests/terraform-guard/selftest.py` |
 | `auto-fmt.sh` | `PostToolUse` | 編集後の対応ファイルを整形 | `tests/auto-fmt/selftest.sh` |
 
-登録元は`dot_claude/settings.json`である。
+Claude Codeの登録元は`dot_claude/settings.json`である。
 
 ## 判定結果の読み方
 
@@ -34,14 +35,7 @@ guardの実装はCodexのpayload（`apply_patch`）にも対応しているが�
 
 ## Git操作の保護
 
-`git-guard`はdefault branchへの直接編集、default branchのrefを進めるcommand、default branchへのpushを拒否する。
-Gitがignoredと判定するpathの編集は、default branch上でも許可する。
-chezmoi source treeと`hooks.gitguard.allow-default-branch-edit=true`を設定したrepositoryではdefault branch制限だけを除外し、破壊的commandの拒否は維持する。
-この除外keyはagent向けruleへ複製せず、`hooks.gitguard.*`を対象にした`git config`の読み取り形式を許可してagentに判定させる。
-同じkeyへの書き込み形式は自己無効化として常時denyする。
-
-破壊的commandの分類、明示的に許可する対照操作、shell parserの範囲は[git-hooks.md](git-hooks.md)を契約とする。
-`git-guard`が防ぐのはagentの誤操作であり、Git aliasや`sh -c`などを経由した意図的な回避は検査対象にしない。
+`git-guard`の拒否範囲、許可範囲、shell parserの範囲は[git-hooks.md](git-hooks.md)を契約とする。
 
 ## Package導入経路の保護
 
@@ -140,11 +134,9 @@ formatterの設定とversionによって出力が変わるため、formatter自�
 
 ```sh
 jq -e . dot_claude/settings.json >/dev/null
-python3 tests/git-guard/selftest.py dot_local/bin/executable_git-guard
-python3 tests/git-guard/command-selftest.py dot_local/bin/executable_git-guard
-python3 tests/git-guard/remote-delete-selftest.py dot_local/bin/executable_git-guard
-python3 tests/git-guard/claim-check.py dot_local/bin/executable_git-guard
 python3 tests/package-management-guard/selftest.py dot_local/bin/executable_package-management-guard
 python3 tests/terraform-guard/selftest.py dot_local/bin/executable_terraform-guard
 bash tests/auto-fmt/selftest.sh dot_claude/hooks/executable_auto-fmt.sh
 ```
+
+`git-guard`の検証は[git-hooks.md](git-hooks.md)のVerificationを使う。
