@@ -1,8 +1,6 @@
 # dotfiles
 
 自宅 Mac（Mac mini）と Linux（Amazon Linux）向けの dotfiles。[chezmoi](https://www.chezmoi.io/) で管理する。
-職場 Mac の dotfiles から必要なものだけを選んで取り込んだもので、職場専用の設定は含まない。
-Claude Code の設定と skill は、GitHub で公開されているものと汎用的なものだけを取り込んでいる。
 
 ## 内容
 
