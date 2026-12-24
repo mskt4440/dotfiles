@@ -20,7 +20,8 @@ Resolve both with `realpath`, because a symlinked home directory makes the raw p
   A `chezmoi` command without `--source` acts on the other source tree and the real home directory, so:
   - Do not run `chezmoi apply`, `diff`, `doctor`, `edit`, `add`, `re-add`, `init`, or `update`, and do not invoke the `managing-chezmoi-dotfiles` skill.
   - Edit files in this checkout directly and commit with plain `git`.
-  - Check template rendering only with an isolated config, source, and destination:
+  - If `chezmoi` is not installed, skip the rendering check and report it as not run.
+  - Otherwise check each changed template's rendering only with an isolated config, source, and destination, replacing `.zprofile` with its target:
 
     ```sh
     cfg="$(mktemp -d)/chezmoi.toml"; : > "$cfg"; dst=$(mktemp -d)
@@ -31,7 +32,7 @@ Resolve both with `realpath`, because a symlinked home directory makes the raw p
 
 ## Purpose
 
-Manage personal dotfiles: shell, terminal, editor, and CLI tool configurations.
+Manage personal dotfiles: shell, terminal, editor, and CLI tool configurations, plus agent rules, hooks, and skills for Claude Code and Codex.
 
 ## Layout
 
@@ -40,13 +41,14 @@ Manage personal dotfiles: shell, terminal, editor, and CLI tool configurations.
 - `dot_claude/` — Claude Code settings, rules, statusline, and hooks (`docs/claude.md`)
 - `dot_codex/AGENTS.md.tmpl` — Codex global instructions rendered from `dot_claude/rules/`; edit the rules, not the rendered file (`docs/claude.md`)
 - `dot_local/bin/executable_*-guard` — Claude Code `PreToolUse` guard hooks (`docs/agent-hooks.md`, fixtures in `tests/`)
-- `private_dot_apm/` — apm manifest and lockfile for agent skills (`docs/external-skills.md`)
+- `private_dot_apm/` — apm manifest and lockfile for agent skills, deployed as `~/.apm/` (`docs/external-skills.md`)
+- `run_onchange_after_install-apm-skills.sh.tmpl` — runs `apm install -g --frozen` on apply when the manifest or lockfile changes (not deployed)
 - `.chezmoi.toml.tmpl` — chezmoi's own config (autoCommit / autoPush)
 - `.chezmoiexternal.toml.tmpl` — externally-fetched files
 - `.chezmoiignore` — source-only files excluded from deployment
-- `install.sh` — bootstrap script for a new Mac (source-only, not deployed)
+- `install.sh` — bootstrap script for a new macOS or Linux machine (source-only, not deployed)
 - `docs/` — internal documentation (source-only, not deployed)
-- `tests/` — hook fixtures (source-only, not deployed)
+- `tests/` — hook fixtures (source-only, not deployed); run them with the commands in `docs/agent-hooks.md` § 契約と実装を照合する
 - `AGENTS.md` / `CLAUDE.md` — agent instructions (source-only, not deployed)
 
 ## Editing Guidance
