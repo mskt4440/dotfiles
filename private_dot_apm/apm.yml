@@ -1,0 +1,103 @@
+# User-scope APM manifest for third-party and self-authored agent skills.
+# Only skills hosted on GitHub are listed here; self-authored skills come from the public
+# repository mskt4440/agent-skills.
+# Installed by run_onchange_after_install-apm-skills.sh.tmpl with `apm install -g --frozen`.
+# Per-dependency `targets` mirrors the publication policy described in docs/external-skills.md.
+name: user-skills
+version: 1.0.0
+targets:
+  - claude
+  - codex
+dependencies:
+  apm:
+    # anthropics/skills (disabled: "pptx")
+    - git: anthropics/skills
+      path: skills/doc-coauthoring
+      ref: 2c5958ecac7cee2b583967a2c4981d0f4a75c579
+      targets: [claude]
+    - git: anthropics/skills
+      path: skills/docx
+      ref: 2c5958ecac7cee2b583967a2c4981d0f4a75c579
+      targets: [claude]
+    - git: anthropics/skills
+      path: skills/mcp-builder
+      ref: 2c5958ecac7cee2b583967a2c4981d0f4a75c579
+      targets: [claude]
+    - git: anthropics/skills
+      path: skills/pdf
+      ref: 2c5958ecac7cee2b583967a2c4981d0f4a75c579
+      targets: [claude]
+    - git: anthropics/skills
+      path: skills/skill-creator
+      ref: 2c5958ecac7cee2b583967a2c4981d0f4a75c579
+      targets: [claude]
+    - git: anthropics/skills
+      path: skills/xlsx
+      ref: 2c5958ecac7cee2b583967a2c4981d0f4a75c579
+      targets: [claude]
+
+    # hashicorp/agent-skills
+    - git: hashicorp/agent-skills
+      path: plugins/terraform/skills/terraform-style-guide
+      ref: 5e30fa5c867ba6777c37e4206babfd08049c396f
+      targets: [claude]
+    - git: hashicorp/agent-skills
+      path: plugins/terraform/skills/terraform-test
+      ref: 5e30fa5c867ba6777c37e4206babfd08049c396f
+      targets: [claude]
+
+    # Single-skill sources
+    - git: microsoft/playwright-cli
+      path: skills/playwright-cli
+      ref: 4bc00fb7fa5b4329f2fb53ac4743a066c2c664e8
+      targets: [claude]
+    - git: mizchi/skills
+      path: empirical-prompt-tuning
+      ref: ab4eb2f7a92a13fb37c225ab427f2f492143ace1
+      targets: [claude]
+    # nanaism/yomiyasu is installed as a Claude Code plugin (see docs/claude.md).
+
+    # mskt4440/agent-skills (self-authored tool and development skills, public;
+    # ref follows main, the lockfile pins the commit)
+    - git: mskt4440/agent-skills
+      path: skills/designing-rest-apis
+      ref: main
+      targets: [claude]
+    - git: mskt4440/agent-skills
+      path: skills/managing-chezmoi-dotfiles
+      ref: main
+    - git: mskt4440/agent-skills
+      path: skills/writing-with-cognitive-rhythm
+      ref: main
+    - git: mskt4440/agent-skills
+      path: skills/using-ctx7
+      ref: main
+      targets: [claude]
+    - git: mskt4440/agent-skills
+      path: skills/writing-japanese-tech-docs
+      ref: main
+    - git: mskt4440/agent-skills
+      path: skills/writing-repository-docs
+      ref: main
+    - git: mskt4440/agent-skills
+      path: skills/developing-terraform
+      ref: main
+      targets: [claude]
+    - git: mskt4440/agent-skills
+      path: skills/developing-python
+      ref: main
+      targets: [claude]
+    - git: mskt4440/agent-skills
+      path: skills/developing-typescript
+      ref: main
+      targets: [claude]
+    - git: mskt4440/agent-skills
+      path: skills/managing-git-delivery
+      ref: main
+    - git: mskt4440/agent-skills
+      path: skills/managing-git-worktrees
+      ref: main
+    - git: mskt4440/agent-skills
+      path: skills/using-codex-for-implementation
+      ref: main
+      targets: [claude]

@@ -1,0 +1,1174 @@
+#!/usr/bin/env python3
+"""Deny destructive Git operations and direct default-branch changes.
+
+Reads {"tool_name", "tool_input": {...}} from stdin. Emits a "deny"
+hookSpecificOutput JSON when an action would discard Git state or mutate
+a repository's default branch directly. Otherwise it prints nothing and
+defers to the normal permission flow. Always exits 0, and unexpected
+exceptions fail open because hooks cannot return an "ask" decision
+reliably in headless or background-agent contexts.
+
+Threat model: this hook catches an agent's honest mistakes -- a commit or
+edit on the default branch, a `reset --hard` that discards work -- in
+commands written the way agents write them. It is a static classifier, not
+a sandbox. It does not try to see through deliberate evasion: shell runners
+(`sh -c`, `eval`, `xargs`), command substitution, Git aliases, and dynamic
+command names are not analyzed. Every tool call also passes the client's own
+permission review, which owns that class of risk. Do not add parsing for
+forms agents do not produce in practice; docs/git-hooks.md records the
+scope.
+
+Bash analysis looks only at the command position of each shell segment
+(after `;`, `&&`, `||`, `|`, `&`, or a newline). A literal `cd` / `pushd`
+moves the directory later segments resolve against.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+import shlex
+import subprocess
+import sys
+from pathlib import Path
+
+# Two protection layers, ordered by evaluation priority:
+#
+# 1. .git/config (and worktree configs) are always denied, regardless of
+#    branch or repo exemptions -- this is the shared config file that
+#    stores the per-repo opt-out (hooks.gitguard.*), so
+#    editing it directly is equivalent to disabling the guard.
+# 2. This hook's own registration files are always denied for Edit/Write,
+#    even inside the chezmoi source tree (which is otherwise fully
+#    exempt) -- editing them out is equivalent to disabling the guard
+#    globally without ever touching git config.
+GUARD_OWN_FILES = {
+    Path(__file__).resolve(),
+    Path("~/.local/bin/git-guard").expanduser().resolve(),
+    Path("~/.local/share/chezmoi/dot_local/bin/executable_git-guard")
+    .expanduser()
+    .resolve(),
+}
+CLAUDE_REGISTRATION_FILES = {
+    Path("~/.claude/settings.json").expanduser().resolve(),
+    Path("~/.local/share/chezmoi/dot_claude/settings.json").expanduser().resolve(),
+}
+CODEX_REGISTRATION_FILES = {
+    Path("~/.codex/hooks.json").expanduser().resolve(),
+    Path("~/.local/share/chezmoi/dot_codex/hooks.json").expanduser().resolve(),
+}
+
+CHEZMOI_EXEMPT_ROOT = Path("~/.local/share/chezmoi").expanduser().resolve()
+EXEMPTION_KEY = "hooks.gitguard.allow-default-branch-edit"
+
+WT_HINT = "managing-git-worktrees skillでfeature branchとlinked worktreeを作成し、そのworktreeで再実行してください"
+DESTRUCTIVE_HINT = (
+    "代わりに、(1) `git status <path>` で未commitの変更の有無を、(2) `git diff <path>` で失われる内容を、"
+    "(3) `git log -1 --format=%H -- <path>` で戻り先のcommitを確認し、その内容をユーザーに示してください。"
+    "可逆な手段があればそれを使ってください: 破壊的操作の前の `git stash push -u -m <tag>`、"
+    "indexだけを戻す `git restore --staged <path>`、意図した内容の直接の書き込み。"
+    "作業ツリーの一部だけを戻す必要がある場合は、`git restore -p <path>` をユーザーが手動で実行するよう提示してください"
+)
+WORKTREE_REMOVE_HINT = (
+    "`--force` なしの `git worktree remove` が断られた場合は、そのworktreeで `git status` を確認し、"
+    "未commitの変更をcommitするか退避してから、`--force` なしで再実行してください"
+)
+MERGE_ON_DEFAULT_HINT = (
+    "remoteでmerge済みの変更を取り込むだけなら `git pull` か "
+    "`git merge --ff-only refs/remotes/origin/<default-branch>` を使い、remoteのmergeをlocalで再生しないでください。"
+    "新しい変更を取り込む場合はfeature branchからMR/PRを作成してください"
+)
+TARGET_HINT = "対象は `git -C <パス> <verb>` で明示してください"
+
+# Subcommands whose completion advances a ref on the current branch.
+GUARDED_VERBS = {"commit", "merge", "cherry-pick", "revert", "am"}
+
+DIR_CHANGERS = {"cd", "pushd", "popd"}
+# Command wrappers that may precede `git` / a directory changer.
+WRAPPERS = {
+    "sudo",
+    "env",
+    "command",
+    "nohup",
+    "nice",
+    "time",
+    "stdbuf",
+    "builtin",
+    "exec",
+}
+INTERESTING_COMMANDS = DIR_CHANGERS | {"git"}
+# Shell keywords that can sit in the command position of a segment
+# (`do git commit`, `then cd /x`) and would otherwise hide the real command.
+SHELL_KEYWORDS = {
+    "if",
+    "then",
+    "elif",
+    "else",
+    "fi",
+    "for",
+    "while",
+    "until",
+    "do",
+    "done",
+    "case",
+    "esac",
+    "select",
+    "!",
+    "{",
+    "}",
+}
+
+# git global options that consume the NEXT token as their value. Missing an
+# entry here would let that value be mistaken for the subcommand.
+VALUE_FLAGS = {
+    "-C",
+    "-c",
+    "--git-dir",
+    "--work-tree",
+    "--namespace",
+    "--attr-source",
+    "--exec-path",
+    "--super-prefix",
+    "--config-env",
+    "--object-directory",
+    "--shallow-file",
+}
+PUSH_VALUE_OPTIONS = {
+    "-o",
+    "--exec",
+    "--push-option",
+    "--receive-pack",
+    "--recurse-submodules",
+    "--repo",
+}
+CLEAN_VALUE_OPTIONS = {"-e", "--exclude"}
+RM_VALUE_OPTIONS = {"--pathspec-from-file"}
+REFLOG_VALUE_OPTIONS = {"--expire", "--expire-unreachable"}
+PRUNE_VALUE_OPTIONS = {"--expire"}
+# Selectors other than -C. Their interaction with -C and the working directory
+# is not modeled, so a guarded verb that uses them is denied.
+OTHER_SELECTOR_FLAGS = {"--git-dir", "--work-tree"}
+OTHER_SELECTOR_ENV = {"GIT_DIR", "GIT_WORK_TREE"}
+
+DEFAULT_BRANCH_NAMES = {"main", "master"}
+PATCH_FILE_HEADER = re.compile(
+    r"^\*\*\* (?:Add|Update|Delete) File: (?P<path>.+)$"
+)
+PATCH_MOVE_HEADER = re.compile(r"^\*\*\* Move to: (?P<path>.+)$")
+# One redirection token after shell-style splitting: `2>&1`, `>out`, `2>/dev/null`,
+# `&>out`, `<<<text`, `<<EOF`. A bare operator takes the next token as its target.
+REDIRECTION_RE = re.compile(r"^\d*(?:&>>?|>>?[|!]?|<<-?|<<<|<>|>&|<&|<)(?P<target>.*)$")
+
+
+def run_git(args: list[str], cwd: Path) -> tuple[int, str, str]:
+    try:
+        p = subprocess.run(
+            ["git", *args],
+            cwd=str(cwd),
+            capture_output=True,
+            text=True,
+            timeout=2,
+        )
+        return p.returncode, p.stdout.strip(), p.stderr.strip()
+    except (OSError, subprocess.TimeoutExpired):
+        return 1, "", "git unavailable"
+
+
+def resolve_repo_root(path: Path) -> Path | None:
+    """Resolve the repo root for `path`, walking up to the nearest existing
+    ancestor first (handles Write creating a not-yet-existent file/dir)."""
+    target_dir = path if path.is_dir() else path.parent
+    while not target_dir.exists() and target_dir != target_dir.parent:
+        target_dir = target_dir.parent
+    if not target_dir.exists():
+        return None
+    rc, out, _ = run_git(
+        ["-C", str(target_dir), "rev-parse", "--show-toplevel"], target_dir
+    )
+    if rc != 0 or not out:
+        return None
+    return Path(out).resolve()
+
+
+def get_current_branch(repo_root: Path) -> str:
+    rc, out, _ = run_git(["branch", "--show-current"], repo_root)
+    return out if rc == 0 else ""
+
+
+def get_default_branch(repo_root: Path) -> str | None:
+    """Returns the default branch name, or None if there's no remote (no
+    shared branch to protect). Returns "" when a remote exists but no default
+    branch can be found; callers then treat main / master as the default."""
+    rc, out, _ = run_git(
+        ["symbolic-ref", "--short", "refs/remotes/origin/HEAD"], repo_root
+    )
+    if rc == 0 and out:
+        return out.split("/", 1)[1] if "/" in out else out
+
+    rc, out, _ = run_git(["remote"], repo_root)
+    if rc != 0 or not out.strip():
+        return None  # local-only repo: no shared main to protect
+
+    for prefix in ("refs/heads", "refs/remotes/origin"):
+        for candidate in ("main", "master"):
+            rc, _, _ = run_git(
+                ["show-ref", "--verify", "--quiet", f"{prefix}/{candidate}"],
+                repo_root,
+            )
+            if rc == 0:
+                return candidate
+    return ""
+
+
+def is_on_default(repo_root: Path, default_branch: str) -> bool:
+    current = get_current_branch(repo_root)
+    if default_branch == "":
+        return current == "" or current in DEFAULT_BRANCH_NAMES
+    return current == default_branch
+
+
+def is_exempt(repo_root: Path) -> bool:
+    if repo_root == CHEZMOI_EXEMPT_ROOT:
+        return True
+    rc, out, _ = run_git(
+        ["config", "--get", "--type=bool", EXEMPTION_KEY],
+        repo_root,
+    )
+    return rc == 0 and out == "true"
+
+
+def deny_response(reason: str) -> dict:
+    return {
+        "hookSpecificOutput": {
+            "hookEventName": "PreToolUse",
+            "permissionDecision": "deny",
+            "permissionDecisionReason": reason,
+        }
+    }
+
+
+def default_branch_denial(repo_root: Path, context: str) -> dict:
+    return deny_response(
+        f"[git-guard] {repo_root} はdefault branch上です。{context}はブロックされます。"
+        f"{WT_HINT}。"
+        f"恒久的に除外したい場合は、ユーザー本人が対話的に "
+        f"`git config {EXEMPTION_KEY} true` を実行してください。"
+        "Codexの`exec_command.workdir`はhookから観測できません。別のlinked worktreeが対象なら、"
+        "`git -C <絶対worktree-path> <verb> ...`の形で対象を明示してください。"
+    )
+
+
+def is_ignored(repo_root: Path, path: Path) -> bool:
+    """Whether Git ignores `path`. Tracked files are never reported, even when
+    an ignore pattern matches them, so this cannot open a tracked file."""
+    rc, _, _ = run_git(["check-ignore", "-q", "--", str(path)], repo_root)
+    return rc == 0
+
+
+def exclude_file_path(repo_root: Path) -> str:
+    rc, out, _ = run_git(
+        ["rev-parse", "--path-format=absolute", "--git-path", "info/exclude"],
+        repo_root,
+    )
+    return out if rc == 0 and out else str(repo_root / ".git" / "info" / "exclude")
+
+
+def evaluate_edit_repo(repo_root: Path, path: Path) -> dict | None:
+    if is_exempt(repo_root):
+        return None
+    default_branch = get_default_branch(repo_root)
+    if default_branch is None or not is_on_default(repo_root, default_branch):
+        return None
+    # An ignored file cannot enter a commit without `git add -f`, and commits
+    # on the default branch are denied anyway.
+    if is_ignored(repo_root, path):
+        return None
+    decision = default_branch_denial(repo_root, "ファイルの編集")
+    decision["hookSpecificOutput"]["permissionDecisionReason"] += (
+        "commitしないclone localのファイルとしてユーザーが意図している場合に限り、"
+        f"そのpathを `{exclude_file_path(repo_root)}` に追記してから再実行してください。"
+        "追跡済みのファイルはこの方法では編集できません。"
+    )
+    return decision
+
+
+def guard_own_files_check(p: Path, tool_name: str | None) -> dict | None:
+    try:
+        resolved = p.resolve()
+    except OSError:
+        resolved = p
+    protected_files = GUARD_OWN_FILES
+    if tool_name == "apply_patch":
+        protected_files = protected_files | CODEX_REGISTRATION_FILES
+    elif tool_name in ("Edit", "Write", "MultiEdit", "NotebookEdit"):
+        protected_files = protected_files | CLAUDE_REGISTRATION_FILES
+    if resolved in protected_files:
+        return deny_response(
+            f"[git-guard] {resolved} はこのガード自体の登録ファイルです。"
+            "自動編集による無効化を防ぐため、常にブロックされます。"
+            "変更が必要な場合はユーザー本人が対話的に行ってください。"
+        )
+    return None
+
+
+def git_config_dir_check(p: Path) -> dict | None:
+    parts = p.parts
+    if ".git" not in parts:
+        return None
+    tail = parts[parts.index(".git") :]
+    is_git_config = tail == (".git", "config")
+    is_worktree_config = (
+        len(tail) == 4 and tail[1] == "worktrees" and tail[3] == "config"
+    )
+    if is_git_config or is_worktree_config:
+        return deny_response(
+            f"[git-guard] {p} は git の設定ファイルです。"
+            "git-guard の除外設定を直接書き換える経路になるため、常にブロックされます。"
+        )
+    return None
+
+
+def resolve_fallback_dir(payload: dict) -> Path:
+    """The directory the command will actually run in: the payload's cwd when
+    the client provides one, else $CLAUDE_PROJECT_DIR or the process directory."""
+    raw = payload.get("cwd")
+    if isinstance(raw, str) and raw.strip():
+        p = Path(raw)
+        try:
+            if p.is_absolute() and p.is_dir():
+                return p
+        except OSError:
+            pass
+    return Path(os.environ.get("CLAUDE_PROJECT_DIR") or os.getcwd())
+
+
+def check_edit_path(file_path: str, payload: dict) -> dict | None:
+    p = Path(file_path).expanduser()
+    if not p.is_absolute():
+        p = resolve_fallback_dir(payload) / p
+
+    decision = guard_own_files_check(p, payload.get("tool_name"))
+    if decision is not None:
+        return decision
+    decision = git_config_dir_check(p)
+    if decision is not None:
+        return decision
+
+    repo_root = resolve_repo_root(p)
+    if repo_root is None:
+        return None
+    return evaluate_edit_repo(repo_root, p)
+
+
+def check_edit_write(payload: dict) -> dict | None:
+    tool_input = payload.get("tool_input") or {}
+    file_path = tool_input.get("file_path") or tool_input.get("notebook_path")
+    if not isinstance(file_path, str) or not file_path.strip():
+        return None
+    return check_edit_path(file_path, payload)
+
+
+def check_apply_patch(payload: dict) -> dict | None:
+    command = (payload.get("tool_input") or {}).get("command")
+    if not isinstance(command, str) or not command.strip():
+        return None
+    for line in command.splitlines():
+        match = PATCH_FILE_HEADER.fullmatch(line) or PATCH_MOVE_HEADER.fullmatch(line)
+        if match and match.group("path").strip():
+            decision = check_edit_path(match.group("path").strip(), payload)
+            if decision is not None:
+                return decision
+    return None
+
+
+def looks_dynamic(token: str) -> bool:
+    """Tokens we cannot statically resolve (shell variables, substitution)."""
+    return "$" in token or "`" in token
+
+
+def strip_heredoc_bodies(command: str) -> str:
+    """Ignore literal heredoc bodies so documentation and commit messages are
+    not classified as commands."""
+    output: list[str] = []
+    delimiter: str | None = None
+    strip_tabs = False
+    # The lookarounds keep `<<<word` out: a herestring carries its operand on
+    # the same line and has no body.
+    heredoc_pattern = re.compile(
+        r"(?<!<)<<(?!<)(?P<dash>-)?\s*(?P<quote>['\"]?)"
+        r"(?P<word>[A-Za-z_][A-Za-z0-9_]*)(?P=quote)"
+    )
+
+    for line in command.splitlines(keepends=True):
+        if delimiter is not None:
+            candidate = line.rstrip("\r\n")
+            if strip_tabs:
+                candidate = candidate.lstrip("\t")
+            if candidate == delimiter:
+                delimiter = None
+                strip_tabs = False
+            continue
+
+        output.append(line)
+        match = heredoc_pattern.search(line)
+        if match:
+            delimiter = match.group("word")
+            strip_tabs = bool(match.group("dash"))
+
+    return "".join(output)
+
+
+def split_segments(command: str) -> list[str]:
+    """Split a shell command on unquoted `;`, newline, `&&`, `||`, `|`, `&`.
+
+    The `&` of a redirection (`2>&1`, `>&2`, `&>file`) is not a separator, and
+    text inside `$(...)`, `<(...)`, `>(...)`, or `name=(...)` stays in its
+    segment."""
+    segments: list[str] = []
+    buf: list[str] = []
+    depth = 0
+    quote: str | None = None
+    i = 0
+    n = len(command)
+    while i < n:
+        c = command[i]
+        nxt = command[i + 1] if i + 1 < n else ""
+        prev = command[i - 1] if i > 0 else ""
+        if quote is not None:
+            buf.append(c)
+            if c == "\\" and quote != "'" and nxt:
+                buf.append(nxt)
+                i += 2
+                continue
+            if c == quote:
+                quote = None
+        elif c == "\\" and nxt:
+            # A line continuation is plain whitespace to the shell.
+            buf.append(" " if nxt == "\n" else c + nxt)
+            i += 2
+            continue
+        elif c in "'\"`":
+            quote = c
+            buf.append(c)
+        elif c == "(" and prev and prev in "$<>=":
+            depth += 1
+            buf.append(c)
+        elif c == ")" and depth:
+            depth -= 1
+            buf.append(c)
+        elif depth == 0 and (
+            c in ";\n|" or (c == "&" and prev not in "<>" and nxt != ">")
+        ):
+            segments.append("".join(buf))
+            buf = []
+            if nxt == c or (c == "|" and nxt == "&"):
+                i += 1
+        else:
+            buf.append(c)
+        i += 1
+    segments.append("".join(buf))
+    return [s.strip() for s in segments if s.strip()]
+
+
+def tokenize(segment: str) -> list[str]:
+    """shlex-split one segment and drop redirections, which the shell consumes
+    before the command sees its argv. An unparseable segment yields no tokens:
+    the shell would reject it as well."""
+    try:
+        tokens = shlex.split(segment, comments=True, posix=True)
+    except ValueError:
+        return []
+    kept: list[str] = []
+    skip_target = False
+    for token in tokens:
+        if skip_target:
+            skip_target = False
+            continue
+        match = REDIRECTION_RE.match(token)
+        if match:
+            skip_target = not match.group("target")
+            continue
+        kept.append(token)
+    return kept
+
+
+def is_env_assignment(token: str) -> bool:
+    if "=" not in token or token.startswith("="):
+        return False
+    head = token.split("=", 1)[0]
+    return bool(head) and all(ch.isalnum() or ch == "_" for ch in head)
+
+
+def bare_name(token: str) -> str:
+    """Command name with subshell parentheses and any directory stripped."""
+    return os.path.basename(token.strip("()"))
+
+
+def segment_command_index(tokens: list[str]) -> int:
+    """Index of the segment's command token, skipping env assignments, shell
+    keywords, wrappers, and a wrapper's own flags (`sudo -u x git ...`).
+    len(tokens) when the segment carries no command."""
+    i = 0
+    saw_wrapper = False
+    while i < len(tokens):
+        tok = tokens[i]
+        if is_env_assignment(tok) or tok in SHELL_KEYWORDS or tok == "(":
+            i += 1
+            continue
+        if bare_name(tok) in WRAPPERS:
+            saw_wrapper = True
+            i += 1
+            continue
+        if saw_wrapper and tok.startswith("-"):
+            i += 1
+            # A separate value for that flag (`sudo -u root`, `nice -n 10`) is
+            # skipped too, unless it is itself a command we care about.
+            if (
+                "=" not in tok
+                and i < len(tokens)
+                and not tokens[i].startswith("-")
+                and bare_name(tokens[i]) not in INTERESTING_COMMANDS
+            ):
+                i += 1
+            continue
+        break
+    return i
+
+
+def change_directory(cwd: Path | None, name: str, args: list[str]) -> Path | None:
+    """The directory after a `cd` / `pushd` / `popd`, or None when it cannot be
+    known statically."""
+    operands = [a for a in args if a == "-" or not a.startswith("-")]
+    if name == "popd" or cwd is None:
+        return None
+    if not operands:
+        return Path.home() if name == "cd" else None
+    target = operands[0]
+    if target == "-" or looks_dynamic(target):
+        return None
+    p = Path(os.path.expanduser(target))
+    if not p.is_absolute():
+        p = cwd / p
+    # A cd to a missing directory fails and leaves the shell where it was, but
+    # whether the next command still runs depends on the join operator.
+    return p.resolve() if p.is_dir() else None
+
+
+class GitCall:
+    """One `git ...` invocation in the command position of a segment."""
+
+    def __init__(self) -> None:
+        self.verb: str | None = None
+        self.rest: list[str] = []
+        self.c_paths: list[str] = []
+        self.other_selector = False
+        self.text = ""
+
+
+def parse_git_call(tokens: list[str], index: int) -> GitCall:
+    call = GitCall()
+    call.text = shlex.join(tokens)
+    call.other_selector = any(
+        is_env_assignment(tok) and tok.split("=", 1)[0] in OTHER_SELECTOR_ENV
+        for tok in tokens[:index]
+    )
+    i = index + 1
+    while i < len(tokens) and tokens[i].startswith("-"):
+        tok = tokens[i]
+        flag = tok.split("=", 1)[0]
+        if flag in OTHER_SELECTOR_FLAGS:
+            call.other_selector = True
+        if tok in VALUE_FLAGS:
+            if tok == "-C":
+                call.c_paths.append(tokens[i + 1] if i + 1 < len(tokens) else "")
+            i += 2
+            continue
+        i += 1
+    if i < len(tokens):
+        call.verb = tokens[i].rstrip(")")
+        # The closing parenthesis of a `( ... )` subshell sticks to the last word.
+        call.rest = [tok.rstrip(")") for tok in tokens[i + 1 :]]
+    return call
+
+
+def resolve_call_target(call: GitCall, cwd: Path | None) -> tuple[Path | None, str]:
+    """Returns (target_dir, deny_reason). Each `-C` applies relative to the
+    previous one, as git applies them."""
+    if call.other_selector:
+        return None, (
+            "`--git-dir` / `--work-tree` / `GIT_DIR` / `GIT_WORK_TREE` による対象指定は"
+            "このガードでは解決しません"
+        )
+    target = cwd
+    for raw in call.c_paths:
+        if not raw or looks_dynamic(raw):
+            return None, f"`-C {raw}` は静的に解決できません"
+        p = Path(os.path.expanduser(raw))
+        if not p.is_absolute():
+            if target is None:
+                return None, f"`-C {raw}` の基準ディレクトリを確定できません"
+            p = target / p
+        target = p
+    if target is None:
+        return None, "直前の `cd` / `pushd` / `popd` の移動先を静的に確定できません"
+    return target, ""
+
+
+def has_short_option(args: list[str], option: str) -> bool:
+    for token in args:
+        if token == "--":
+            break
+        if token.startswith("--") or not token.startswith("-") or token == "-":
+            continue
+        if option in token[1:]:
+            return True
+    return False
+
+
+def has_long_option(args: list[str], *options: str) -> bool:
+    return any(
+        token == option or token.startswith(f"{option}=")
+        for token in args
+        for option in options
+    )
+
+
+def effective_boolean_option(
+    args: list[str],
+    short_option: str | None,
+    long_option: str,
+    *,
+    value_options: set[str] | None = None,
+) -> bool:
+    """Whether a boolean option ends up enabled, honoring `--no-<name>` and
+    skipping the values of options that take one (`-e -n` is not a dry run)."""
+    value_options = value_options or set()
+    enabled = False
+    negative = f"--no-{long_option.removeprefix('--')}"
+    index = 0
+
+    while index < len(args):
+        token = args[index]
+        if token == "--":
+            break
+        if token in value_options:
+            index += 2
+            continue
+        if any(
+            token.startswith(f"{option}=")
+            for option in value_options
+            if option.startswith("--")
+        ) or any(
+            token.startswith(option) and token != option
+            for option in value_options
+            if not option.startswith("--")
+        ):
+            index += 1
+            continue
+        if token == long_option:
+            enabled = True
+        elif token == negative:
+            enabled = False
+        elif (
+            short_option is not None
+            and token.startswith("-")
+            and not token.startswith("--")
+            and short_option in token[1:]
+        ):
+            enabled = True
+        index += 1
+    return enabled
+
+
+def is_dry_run(args: list[str], *, value_options: set[str] | None = None) -> bool:
+    return effective_boolean_option(args, "n", "--dry-run", value_options=value_options)
+
+
+def leading_subcommand(args: list[str], commands: set[str]) -> str | None:
+    return args[0] if args and args[0] in commands else None
+
+
+def push_positionals(args: list[str]) -> list[str]:
+    positionals: list[str] = []
+    index = 0
+    options_done = False
+    while index < len(args):
+        token = args[index]
+        if token == "--":
+            options_done = True
+        elif not options_done and token in PUSH_VALUE_OPTIONS:
+            index += 1
+        elif not options_done and token.startswith("-"):
+            pass
+        else:
+            positionals.append(token)
+        index += 1
+    return positionals
+
+
+def classify_git_command(verb: str, args: list[str]) -> str | None:
+    """Name the destructive operation, or None. Remote branch deletion is not
+    named here: it is allowed for merged branches (see remote_delete_targets)."""
+    if verb == "reset" and has_long_option(args, "--hard", "--merge"):
+        return "git reset --hard/--merge"
+
+    if verb == "restore":
+        staged = effective_boolean_option(args, "S", "--staged")
+        worktree = effective_boolean_option(args, "W", "--worktree")
+        if not staged or worktree:
+            return "working treeを変更するgit restore"
+
+    if verb == "checkout":
+        path_mode = (
+            "--" in args
+            or has_short_option(args, "p")
+            or has_long_option(args, "--patch", "--ours", "--theirs")
+        )
+        forced = (
+            has_short_option(args, "f")
+            or has_short_option(args, "B")
+            or has_long_option(args, "--force")
+        )
+        if path_mode or forced:
+            return "working treeまたはbranchを強制変更するgit checkout"
+
+    if verb == "switch" and (
+        has_short_option(args, "f")
+        or has_short_option(args, "C")
+        or has_long_option(args, "--force", "--force-create", "--discard-changes")
+    ):
+        return "working treeまたはbranchを強制変更するgit switch"
+
+    if verb == "clean" and not is_dry_run(args, value_options=CLEAN_VALUE_OPTIONS):
+        return "dry-runではないgit clean"
+
+    if verb == "rm" and not is_dry_run(args, value_options=RM_VALUE_OPTIONS):
+        forced = has_short_option(args, "f") or has_long_option(args, "--force")
+        if forced and not has_long_option(args, "--cached"):
+            return "working treeを強制削除するgit rm"
+
+    if verb == "mv" and not is_dry_run(args):
+        if has_short_option(args, "f") or has_long_option(args, "--force"):
+            return "既存pathを上書きするgit mv"
+
+    if verb == "worktree":
+        operation = leading_subcommand(args, {"add", "remove"})
+        forced = has_short_option(args, "f") or has_long_option(args, "--force")
+        if operation == "remove" and forced:
+            return "git worktree remove --force"
+        if operation == "add" and (forced or has_short_option(args, "B")):
+            return "git worktree addのforce option"
+
+    if verb == "wt" and (
+        has_short_option(args, "D")
+        or has_short_option(args, "M")
+        or has_long_option(
+            args, "--force-delete", "--force-move", "--allow-delete-default"
+        )
+    ):
+        return "git wtのforce option"
+
+    if verb in {"merge", "rebase", "cherry-pick", "revert", "am"}:
+        blocked = {"--abort"} if verb == "merge" else {"--abort", "--skip"}
+        if has_long_option(args, *blocked):
+            return f"進行中の作業を破棄するgit {verb}"
+
+    if verb == "stash":
+        operation = leading_subcommand(args, {"drop", "clear"})
+        if operation is not None:
+            return f"git stash {operation}"
+
+    if verb == "branch" and (
+        has_short_option(args, "D")
+        or has_short_option(args, "f")
+        or has_short_option(args, "M")
+        or has_short_option(args, "C")
+        or has_long_option(args, "--force")
+    ):
+        return "branch refを強制変更するgit branch"
+
+    if verb == "tag" and (
+        has_short_option(args, "d")
+        or has_short_option(args, "f")
+        or has_long_option(args, "--delete", "--force")
+    ):
+        return "tag refを削除または強制変更するgit tag"
+
+    if verb == "update-ref" and args and not has_long_option(args, "--help"):
+        if not has_short_option(args, "h"):
+            return "refを直接変更するgit update-ref"
+
+    if verb == "reflog":
+        operation = leading_subcommand(args, {"delete", "drop", "expire"})
+        if operation and not is_dry_run(args, value_options=REFLOG_VALUE_OPTIONS):
+            return f"git reflog {operation}"
+
+    if verb == "prune" and not is_dry_run(args, value_options=PRUNE_VALUE_OPTIONS):
+        return "dry-runではないgit prune"
+
+    if verb == "gc" and any(token in {"--prune=now", "--prune=all"} for token in args):
+        return "unreachable objectを即時削除するgit gc"
+
+    if verb in {"filter-branch", "filter-repo"}:
+        return f"履歴を全面書換えするgit {verb}"
+
+    if verb == "push" and not is_dry_run(args, value_options=PUSH_VALUE_OPTIONS):
+        if effective_boolean_option(
+            args, "f", "--force", value_options=PUSH_VALUE_OPTIONS
+        ):
+            return "leaseなしのgit push --force"
+        if has_long_option(args, "--mirror", "--prune"):
+            return "remote refを一括で削除しうるgit push"
+        if any(tok.startswith("+") and len(tok) > 1 for tok in push_positionals(args)):
+            return "force refspecを使うgit push"
+
+    return None
+
+
+def remote_delete_targets(args: list[str]) -> tuple[str, list[str]] | None:
+    """(remote, branches) when this push deletes remote branches, else None."""
+    if is_dry_run(args, value_options=PUSH_VALUE_OPTIONS):
+        return None
+    positionals = push_positionals(args)
+    remote = positionals[0] if positionals else ""
+    if effective_boolean_option(
+        args, "d", "--delete", value_options=PUSH_VALUE_OPTIONS
+    ):
+        branches = positionals[1:]
+    else:
+        branches = [
+            tok[1:] for tok in positionals[1:] if tok.startswith(":") and len(tok) > 1
+        ]
+        if not branches:
+            return None
+    return remote, [b.removeprefix("refs/heads/") for b in branches]
+
+
+def evaluate_remote_delete(
+    repo_root: Path, remote: str, branches: list[str]
+) -> dict | None:
+    """Allow deleting a remote branch whose tip the remote's default branch
+    already contains, so the delete loses no commit that was fetched."""
+    if not remote or not branches or looks_dynamic(remote):
+        return deny_response(
+            "[git-guard] remote branchの削除では、remote名とbranch名を literal で指定してください。"
+        )
+    default_branch = get_default_branch(repo_root)
+    if not default_branch:
+        return deny_response(
+            f"[git-guard] {repo_root} のdefault branchを解決できないため、remote branchを削除できません。"
+        )
+    remote_default = f"refs/remotes/{remote}/{default_branch}"
+    for branch in branches:
+        if looks_dynamic(branch) or branch == default_branch:
+            return deny_response(
+                f"[git-guard] remote branch {branch!r} は削除できません"
+                "（default branch、または静的に解決できない名前）。"
+            )
+        rc, tip, _ = run_git(
+            ["rev-parse", "--verify", f"refs/remotes/{remote}/{branch}^{{commit}}"],
+            repo_root,
+        )
+        if rc != 0 or not tip:
+            return deny_response(
+                f"[git-guard] refs/remotes/{remote}/{branch} を解決できません。"
+                f"`git fetch {remote}` を実行してから再試行してください。"
+            )
+        rc, _, _ = run_git(["merge-base", "--is-ancestor", tip, remote_default], repo_root)
+        if rc != 0:
+            return deny_response(
+                f"[git-guard] {remote}/{branch} のtipは {remote}/{default_branch} に"
+                "含まれていません。未mergeのremote branchは削除できません。"
+            )
+    return None
+
+
+def push_targets_default(repo_root: Path, args: list[str], default_branch: str) -> bool:
+    """Whether this push would update the remote's default branch. A push
+    whose destination cannot be read statically is left to git."""
+    if has_long_option(args, "--all", "--branches"):
+        return True
+    positionals = push_positionals(args)
+    refspecs = positionals if has_long_option(args, "--repo") else positionals[1:]
+    if any(looks_dynamic(tok) for tok in refspecs):
+        return False
+    for tok in refspecs:
+        if ":" in tok:
+            destination = tok.split(":", 1)[1]
+        else:
+            destination = get_current_branch(repo_root) if tok == "HEAD" else tok
+        if destination.removeprefix("refs/heads/") == default_branch:
+            return True
+    if refspecs:
+        return False
+    rc, out, _ = run_git(
+        ["rev-parse", "--abbrev-ref", "--symbolic-full-name", "@{push}"], repo_root
+    )
+    return rc == 0 and out.split("/", 1)[-1] == default_branch
+
+
+def is_sync_fast_forward(repo_root: Path, args: list[str], default_branch: str) -> bool:
+    """`merge --ff-only` to a commit origin's default branch already contains
+    only catches the local default branch up; it creates no new history."""
+    if not has_long_option(args, "--ff-only"):
+        return False
+    targets = [tok for tok in args if not tok.startswith("-")] or ["@{upstream}"]
+    for target in targets:
+        if looks_dynamic(target):
+            return False
+        rc, oid, _ = run_git(["rev-parse", "--verify", f"{target}^{{commit}}"], repo_root)
+        if rc != 0 or not oid:
+            return False
+        rc, _, _ = run_git(
+            ["merge-base", "--is-ancestor", oid, f"refs/remotes/origin/{default_branch}"],
+            repo_root,
+        )
+        if rc != 0:
+            return False
+    return True
+
+
+def branch_delete_names(args: list[str]) -> list[str] | None:
+    """Local branches a `git branch -d` call deletes; None when it deletes none."""
+    if not (has_short_option(args, "d") or has_long_option(args, "--delete")):
+        return None
+    if has_short_option(args, "r") or has_long_option(args, "--remotes"):
+        return None  # remote-tracking refs only
+    return [tok for tok in args if not tok.startswith("-")]
+
+
+def evaluate_local_branch_delete(
+    call: GitCall, cwd: Path | None, head_is_current: bool = True
+) -> dict | None:
+    """Allow `git branch -d` only for branches that the local default branch or
+    the branch checked out in the target worktree already contains. `-d` alone
+    also accepts a branch merged into its upstream, so the deleted commits may
+    exist nowhere but the remote. Names are checked as `refs/heads/<name>`
+    because a same-named tag resolves first otherwise."""
+    names = branch_delete_names(call.rest)
+    if not names:
+        return None
+    target, reason = resolve_call_target(call, cwd)
+    if target is None:
+        return deny_response(
+            f"[git-guard] {reason}。安全側でブロックします。{TARGET_HINT}。"
+            f"コマンド: {call.text!r}"
+        )
+    repo_root = resolve_repo_root(target)
+    if repo_root is None:
+        return None
+    default_branch = get_default_branch(repo_root)
+    if default_branch is None:
+        return None  # no remote: an upstream can only be local, so git's own -d check suffices
+    if default_branch == "":
+        rc, _, _ = run_git(["remote", "get-url", "origin"], repo_root)
+        if rc == 0:
+            hint = (
+                f"`git -C {repo_root} fetch origin && git -C {repo_root} remote set-head origin --auto`"
+                " で origin/HEAD を設定してから再実行してください。"
+            )
+        else:
+            hint = (
+                "default branchは origin/HEAD とローカルまたは origin の main / master からしか"
+                "解決しないため、origin のないこのrepoでは判定できません。"
+                "branchを残して状況を報告してください。"
+            )
+        return deny_response(
+            "[git-guard] remoteはありますがdefault branchを解決できないため、"
+            f"local branchの削除を安全側でブロックします。{hint}"
+        )
+    default_ref = f"refs/heads/{default_branch}"
+    # The branch checked out here, e.g. an environment branch an MR merged into.
+    # Empty on a detached HEAD, which holds no branch to keep the commits, and
+    # unused when an earlier command in the same call may move HEAD first.
+    current_branch = get_current_branch(repo_root) if head_is_current else ""
+    for name in names:
+        if looks_dynamic(name):
+            return deny_response(
+                "[git-guard] local branchの削除では、branch名を literal で指定してください。"
+            )
+        rc, tip, _ = run_git(
+            ["rev-parse", "--verify", "--quiet", f"refs/heads/{name}^{{commit}}"], repo_root
+        )
+        if rc != 0 or not tip:
+            continue  # no such local branch: git reports it
+        rc, _, _ = run_git(["merge-base", "--is-ancestor", tip, default_ref], repo_root)
+        if rc != 0 and current_branch and current_branch not in (name, default_branch):
+            current_rc, _, _ = run_git(
+                ["merge-base", "--is-ancestor", tip, f"refs/heads/{current_branch}"], repo_root
+            )
+            if current_rc == 0:
+                continue
+        if rc == 1:
+            return deny_response(
+                f"[git-guard] refs/heads/{name} のtipは {default_ref} にも、"
+                "このworktreeでcheckout中のbranchにも含まれていません。"
+                "原因はsquash mergeやrebase merge、merge先のbranchの未同期、未mergeのどれかです。"
+                "どれかを確かめ、merge先のbranchの未同期なら同期してから再確認してください。"
+                "それ以外ならbranchを残して状況を報告してください。"
+                + (
+                    ""
+                    if head_is_current
+                    else "checkout中のbranchを基準にするのは、`git branch -d` を"
+                    "ほかのcommandと連結せず単独で実行した場合に限ります。"
+                )
+            )
+        if rc != 0:
+            return deny_response(
+                f"[git-guard] refs/heads/{name} が {default_ref} に含まれるかを判定できません。"
+                f"{default_ref} が存在し、同期済みかを確認してください。"
+            )
+    return None
+
+
+def is_exemption_read(rest: list[str]) -> bool:
+    """The two read forms the agent rules prescribe:
+    `config --get [--type=bool] <key>` and `config get [--type=bool] <key>`."""
+    if rest[:1] == ["get"]:
+        rest = rest[1:]
+    elif "--get" in rest:
+        rest = [tok for tok in rest if tok != "--get"]
+    else:
+        return False
+    return [tok for tok in rest if tok != "--type=bool"] == [EXEMPTION_KEY]
+
+
+def evaluate_git_call(
+    call: GitCall, cwd: Path | None, head_is_current: bool = True
+) -> dict | None:
+    verb = call.verb
+    if verb is None:
+        return None
+
+    if verb == "config" and any("hooks.gitguard." in tok for tok in call.rest):
+        if is_exemption_read(call.rest):
+            return None
+        return deny_response(
+            "[git-guard] hooks.gitguard.* を変更しうる `git config` が検出されました。"
+            "このガードの自己無効化は禁止されています。"
+            "読み取りは `git -C <repo> config --get --type=bool "
+            f"{EXEMPTION_KEY}` の形で行い、除外の設定はユーザー本人が対話的に行ってください。"
+            "除外keyの読み取りが拒否された場合は、別の形で読み直さず、除外なしとして扱って"
+            "feature branchを作成してください。"
+        )
+
+    violation = classify_git_command(verb, call.rest)
+    if violation is not None:
+        hint = WORKTREE_REMOVE_HINT if violation == "git worktree remove --force" else DESTRUCTIVE_HINT
+        return deny_response(
+            f"[git-guard] 禁止されたGit操作 `{violation}` を検出しました。"
+            "この操作は未commitの作業、ref、または復旧情報を失う可能性があるため、"
+            "会話上の承認があってもエージェントからは実行できません。"
+            f"{hint}。操作が必要な場合は、失われる内容と正確なcommandを示し、"
+            "ユーザー本人が対話的に実行してください。"
+        )
+
+    if verb == "branch":
+        return evaluate_local_branch_delete(call, cwd, head_is_current)
+
+    deletes = remote_delete_targets(call.rest) if verb == "push" else None
+    guarded = (
+        verb in GUARDED_VERBS
+        or verb == "push"
+        or (verb == "rebase" and "--continue" in call.rest)
+    )
+    if not guarded:
+        return None
+
+    target, reason = resolve_call_target(call, cwd)
+    if target is None:
+        return deny_response(
+            f"[git-guard] {reason}。安全側でブロックします。{TARGET_HINT}。"
+            f"コマンド: {call.text!r}"
+        )
+    repo_root = resolve_repo_root(target)
+    if repo_root is None:
+        return None  # not a git repo at all: nothing to protect
+
+    if deletes is not None:
+        return evaluate_remote_delete(repo_root, *deletes)
+
+    if is_exempt(repo_root):
+        return None
+    default_branch = get_default_branch(repo_root)
+    if default_branch is None:
+        return None  # no remote
+
+    if verb == "push":
+        if push_targets_default(repo_root, call.rest, default_branch or "main"):
+            return deny_response(
+                f"[git-guard] {repo_root} のdefault branchへの直接pushはブロックされます。"
+                "feature branch経由でMR/PRを作成してください。"
+            )
+        return None
+
+    if not is_on_default(repo_root, default_branch):
+        return None
+    if verb == "merge":
+        if default_branch and is_sync_fast_forward(repo_root, call.rest, default_branch):
+            return None
+        return deny_response(
+            f"[git-guard] {repo_root} のdefault branch上での `git merge` はブロックされます。"
+            f"{MERGE_ON_DEFAULT_HINT}。"
+        )
+    return default_branch_denial(repo_root, f"`git {verb}`")
+
+
+def check_bash(payload: dict) -> dict | None:
+    command = (payload.get("tool_input") or {}).get("command")
+    if not isinstance(command, str) or not command.strip():
+        return None
+
+    cwd: Path | None = resolve_fallback_dir(payload)
+    commands: list[tuple[list[str], int]] = []
+    for segment in split_segments(strip_heredoc_bodies(command)):
+        tokens = tokenize(segment)
+        index = segment_command_index(tokens)
+        if index < len(tokens):
+            commands.append((tokens, index))
+    # The hook sees HEAD before the call runs. Any other command in the same
+    # call, before it or alongside it via `&` or `|`, may move HEAD before a
+    # `git branch -d` executes, and a backgrounded `cd` leaves the directory the
+    # guard tracked unused. Trust HEAD only for a call that is that one command.
+    head_is_current = len(commands) == 1
+    for tokens, index in commands:
+        name = bare_name(tokens[index])
+        if name in DIR_CHANGERS:
+            cwd = change_directory(cwd, name, tokens[index + 1 :])
+            continue
+        if name != "git":
+            continue
+        decision = evaluate_git_call(parse_git_call(tokens, index), cwd, head_is_current)
+        if decision is not None:
+            return decision
+    return None
+
+
+def main() -> int:
+    try:
+        payload = json.load(sys.stdin)
+    except Exception:
+        return 0
+    try:
+        if payload.get("hook_event_name") not in (None, "PreToolUse"):
+            return 0
+        tool_name = payload.get("tool_name")
+        if tool_name in ("Edit", "Write", "MultiEdit", "NotebookEdit"):
+            decision = check_edit_write(payload)
+        elif tool_name == "apply_patch":
+            decision = check_apply_patch(payload)
+        elif tool_name == "Bash":
+            decision = check_bash(payload)
+        else:
+            decision = None
+    except Exception:
+        decision = None  # fail open on any unexpected error in this script
+    if decision is not None:
+        json.dump(decision, sys.stdout, ensure_ascii=False)
+        sys.stdout.write("\n")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

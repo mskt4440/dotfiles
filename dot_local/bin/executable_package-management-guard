@@ -1,0 +1,610 @@
+#!/usr/bin/env python3
+"""Deny package installation forms forbidden by the global agent policy."""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+import shlex
+import sys
+
+
+MAX_ANALYSIS_DEPTH = 3
+SHELL_RUNNERS = {"bash", "dash", "eval", "ksh", "mise", "sh", "xargs", "zsh"}
+SHELL_KEYWORDS = {
+    "case",
+    "do",
+    "done",
+    "elif",
+    "else",
+    "esac",
+    "fi",
+    "for",
+    "if",
+    "in",
+    "select",
+    "then",
+    "until",
+    "while",
+    "{",
+    "}",
+}
+WRAPPERS = {
+    "builtin",
+    "command",
+    "env",
+    "exec",
+    "nice",
+    "nohup",
+    "stdbuf",
+    "sudo",
+    "time",
+}
+INTERESTING_COMMANDS = SHELL_RUNNERS | {
+    "brew",
+    "bun",
+    "gem",
+    "npm",
+    "pip",
+    "pipx",
+    "pnpm",
+    "python",
+    "ruby",
+    "uv",
+    "yarn",
+}
+PIP_NAME_PATTERN = re.compile(r"^pip(?:\d+(?:\.\d+)*)?$")
+PYTHON_NAME_PATTERN = re.compile(r"^(?:python|pythonw)(?:\d+(?:\.\d+)*)?$")
+FUNCTION_DEFINITION = re.compile(r"^\s*\w+\s*\(\s*\)\s*\{(.*)\}\s*$", re.DOTALL)
+XARGS_VALUE_OPTIONS = {
+    "-a",
+    "-d",
+    "-E",
+    "-I",
+    "-L",
+    "-n",
+    "-P",
+    "-s",
+    "--arg-file",
+    "--delimiter",
+    "--eof",
+    "--max-args",
+    "--max-chars",
+    "--max-lines",
+    "--max-procs",
+    "--replace",
+}
+MISE_GLOBAL_VALUE_OPTIONS = {"-C", "--cd", "-E", "--env", "-j", "--jobs"}
+
+
+def deny_response(reason: str) -> dict:
+    return {
+        "hookSpecificOutput": {
+            "hookEventName": "PreToolUse",
+            "permissionDecision": "deny",
+            "permissionDecisionReason": reason,
+        }
+    }
+
+
+def bare_name(token: str) -> str:
+    return os.path.basename(token.strip("()"))
+
+
+def is_env_assignment(token: str) -> bool:
+    if "=" not in token or token.startswith("="):
+        return False
+    name = token.split("=", 1)[0]
+    return bool(name) and all(char.isalnum() or char == "_" for char in name)
+
+
+def strip_heredoc_bodies(command: str) -> str:
+    """Ignore literal heredoc bodies to avoid treating documentation as commands."""
+    output: list[str] = []
+    delimiter: str | None = None
+    strip_tabs = False
+    heredoc_pattern = re.compile(
+        r"<<(?P<dash>-)?\s*(?P<quote>['\"]?)(?P<word>[A-Za-z_][A-Za-z0-9_]*)"
+        r"(?P=quote)"
+    )
+
+    for line in command.splitlines(keepends=True):
+        if delimiter is not None:
+            candidate = line.rstrip("\r\n")
+            if strip_tabs:
+                candidate = candidate.lstrip("\t")
+            if candidate == delimiter:
+                delimiter = None
+                strip_tabs = False
+            continue
+
+        output.append(line)
+        match = heredoc_pattern.search(line)
+        if match:
+            delimiter = match.group("word")
+            strip_tabs = bool(match.group("dash"))
+
+    return "".join(output)
+
+
+def split_segments(command: str) -> list[str]:
+    """Split top-level shell commands while preserving quoted separators."""
+    segments: list[str] = []
+    depth_paren = 0
+    depth_brace = 0
+    in_single = False
+    in_double = False
+    in_backtick = False
+    buffer: list[str] = []
+    index = 0
+
+    while index < len(command):
+        char = command[index]
+        next_char = command[index + 1] if index + 1 < len(command) else ""
+
+        if in_backtick:
+            if char == "`":
+                in_backtick = False
+            buffer.append(char)
+        elif in_single:
+            if char == "'":
+                in_single = False
+            buffer.append(char)
+        elif in_double:
+            if char == "\\" and next_char:
+                buffer.extend((char, next_char))
+                index += 2
+                continue
+            if char == '"':
+                in_double = False
+            buffer.append(char)
+        elif char == "\\" and next_char == "\n":
+            buffer.append(" ")
+            index += 2
+            continue
+        elif char == "\\" and next_char:
+            buffer.extend((char, next_char))
+            index += 2
+            continue
+        elif char == "'":
+            in_single = True
+            buffer.append(char)
+        elif char == '"':
+            in_double = True
+            buffer.append(char)
+        elif char == "`":
+            in_backtick = True
+            buffer.append(char)
+        elif char == "(":
+            depth_paren += 1
+            buffer.append(char)
+        elif char == ")":
+            depth_paren -= 1
+            buffer.append(char)
+        elif char == "{":
+            depth_brace += 1
+            buffer.append(char)
+        elif char == "}":
+            depth_brace -= 1
+            buffer.append(char)
+        elif depth_paren == 0 and depth_brace == 0 and char in ";\n":
+            segments.append("".join(buffer))
+            buffer = []
+        elif (
+            depth_paren == 0
+            and depth_brace == 0
+            and char in "&|"
+            and next_char == char
+        ):
+            segments.append("".join(buffer))
+            buffer = []
+            index += 1
+        elif depth_paren == 0 and depth_brace == 0 and char == "|":
+            segments.append("".join(buffer))
+            buffer = []
+            if next_char == "&":
+                index += 1
+        elif depth_paren == 0 and depth_brace == 0 and char == "&":
+            segments.append("".join(buffer))
+            buffer = []
+        else:
+            buffer.append(char)
+        index += 1
+
+    if buffer:
+        segments.append("".join(buffer))
+    return [segment.strip() for segment in segments if segment.strip()]
+
+
+def extract_substitutions(segment: str) -> list[str]:
+    """Extract executable substitutions without inspecting single-quoted literals."""
+    substitutions: list[str] = []
+    in_single = False
+    in_double = False
+    index = 0
+
+    while index < len(segment):
+        char = segment[index]
+        next_char = segment[index + 1] if index + 1 < len(segment) else ""
+
+        if char == "\\" and not in_single and next_char:
+            index += 2
+            continue
+        if char == "'" and not in_double:
+            in_single = not in_single
+            index += 1
+            continue
+        if char == '"' and not in_single:
+            in_double = not in_double
+            index += 1
+            continue
+        if in_single:
+            index += 1
+            continue
+
+        prefix = segment[index : index + 2]
+        if prefix in {"$(", "<(", ">("}:
+            depth = 1
+            inner_single = False
+            inner_double = False
+            cursor = index + 2
+            while cursor < len(segment) and depth:
+                current = segment[cursor]
+                following = (
+                    segment[cursor + 1] if cursor + 1 < len(segment) else ""
+                )
+                if current == "\\" and not inner_single and following:
+                    cursor += 2
+                    continue
+                if current == "'" and not inner_double:
+                    inner_single = not inner_single
+                elif current == '"' and not inner_single:
+                    inner_double = not inner_double
+                elif not inner_single and not inner_double:
+                    if current == "(":
+                        depth += 1
+                    elif current == ")":
+                        depth -= 1
+                cursor += 1
+            end = cursor - 1 if depth == 0 else len(segment)
+            substitutions.append(segment[index + 2 : end])
+            index = cursor
+            continue
+
+        if char == "`":
+            cursor = index + 1
+            while cursor < len(segment):
+                if segment[cursor] == "\\" and cursor + 1 < len(segment):
+                    cursor += 2
+                    continue
+                if segment[cursor] == "`":
+                    break
+                cursor += 1
+            substitutions.append(segment[index + 1 : cursor])
+            index = cursor + 1
+            continue
+
+        index += 1
+
+    return [value for value in substitutions if value.strip()]
+
+
+def tokenize(segment: str) -> list[str] | None:
+    try:
+        return shlex.split(segment, comments=True, posix=True)
+    except ValueError:
+        return None
+
+
+def command_index(tokens: list[str]) -> int:
+    """Find the command token after simple environment and command wrappers."""
+    index = 0
+    saw_wrapper = False
+
+    while index < len(tokens):
+        token = tokens[index]
+        if is_env_assignment(token) or token in SHELL_KEYWORDS:
+            index += 1
+            continue
+        if bare_name(token) in WRAPPERS:
+            saw_wrapper = True
+            index += 1
+            continue
+        if saw_wrapper and token.startswith("-"):
+            index += 1
+            if (
+                "=" not in token
+                and index < len(tokens)
+                and not tokens[index].startswith("-")
+                and bare_name(tokens[index]) not in INTERESTING_COMMANDS
+            ):
+                index += 1
+            continue
+        break
+    return index
+
+
+def first_subcommand(args: list[str], commands: set[str]) -> str | None:
+    for token in args:
+        if token == "--":
+            continue
+        if token in commands:
+            return token
+    return None
+
+
+def leading_subcommand(
+    args: list[str], value_options: set[str] | None = None
+) -> str | None:
+    value_options = value_options or set()
+    index = 0
+    while index < len(args):
+        token = args[index]
+        if token == "--":
+            return None
+        if token in value_options:
+            index += 2
+            continue
+        if any(
+            token.startswith(f"{option}=")
+            for option in value_options
+            if option.startswith("--")
+        ):
+            index += 1
+            continue
+        if token.startswith("-"):
+            index += 1
+            continue
+        return token
+    return None
+
+
+def has_global_flag(args: list[str]) -> bool:
+    for index, token in enumerate(args):
+        if token in {"-g", "--global"} or token == "--location=global":
+            return True
+        if token == "--location" and index + 1 < len(args):
+            if args[index + 1] == "global":
+                return True
+    return False
+
+
+def env_assignment_enabled(tokens: list[str], name: str) -> bool:
+    prefix = f"{name}="
+    for token in tokens:
+        if not token.startswith(prefix):
+            continue
+        value = token[len(prefix) :].strip().lower()
+        return value not in {"", "0", "false", "no", "off"}
+    return False
+
+
+def classify_command(
+    command: str,
+    args: list[str],
+    *,
+    uv_system_python: bool = False,
+) -> str | None:
+    if command == "brew":
+        subcommand = leading_subcommand(args)
+        if subcommand in {"install", "uninstall"}:
+            return f"brew {subcommand}"
+        return None
+
+    if command == "mise":
+        subcommand = leading_subcommand(args, MISE_GLOBAL_VALUE_OPTIONS)
+        if subcommand in {"install", "uninstall", "use", "u"}:
+            return "mise use" if subcommand == "u" else f"mise {subcommand}"
+        return None
+
+    if PIP_NAME_PATTERN.fullmatch(command):
+        if first_subcommand(args, {"download", "install", "list", "show", "wheel"}) == "install":
+            return "pip install"
+        if "--break-system-packages" in args:
+            return "pip --break-system-packages"
+        return None
+
+    if PYTHON_NAME_PATTERN.fullmatch(command):
+        for index, token in enumerate(args[:-1]):
+            if token == "-m" and PIP_NAME_PATTERN.fullmatch(args[index + 1]):
+                return classify_command(args[index + 1], args[index + 2 :])
+        return None
+
+    if command == "gem":
+        if first_subcommand(args, {"build", "install", "list", "search", "uninstall"}) == "install":
+            return "gem install"
+        return None
+
+    if command == "pipx":
+        if first_subcommand(args, {"inject", "install", "list", "run", "uninstall"}) == "install":
+            return "pipx install"
+        return None
+
+    if command == "uv":
+        subcommand = first_subcommand(args, {"add", "pip", "run", "sync", "tool", "venv"})
+        if subcommand == "tool":
+            tool_index = args.index("tool")
+            if first_subcommand(
+                args[tool_index + 1 :], {"dir", "install", "list", "run", "uninstall", "upgrade"}
+            ) == "install":
+                return "uv tool install"
+        if subcommand == "pip":
+            pip_index = args.index("pip")
+            pip_args = args[pip_index + 1 :]
+            pip_action = first_subcommand(
+                pip_args,
+                {"compile", "install", "list", "show", "sync", "uninstall"},
+            )
+            if pip_action in {"install", "sync"} and (
+                "--system" in pip_args or uv_system_python
+            ):
+                return f"uv pip {pip_action} --system"
+        if "--break-system-packages" in args:
+            return "uv pip --break-system-packages"
+        return None
+
+    if command in {"npm", "pnpm", "bun"}:
+        subcommand = first_subcommand(
+            args, {"add", "ci", "i", "install", "remove", "uninstall", "update"}
+        )
+        if subcommand in {"add", "i", "install"} and has_global_flag(args):
+            return f"{command} global install"
+        return None
+
+    if command == "yarn":
+        if first_subcommand(args, {"add", "global", "install", "remove"}) == "global":
+            global_index = args.index("global")
+            if first_subcommand(args[global_index + 1 :], {"add", "remove"}) == "add":
+                return "yarn global add"
+        if (
+            first_subcommand(args, {"add", "install", "remove"}) == "add"
+            and has_global_flag(args)
+        ):
+            return "yarn global add"
+    return None
+
+
+def xargs_command(args: list[str]) -> str | None:
+    index = 0
+    while index < len(args):
+        token = args[index]
+        if token == "--":
+            index += 1
+            break
+        if token in XARGS_VALUE_OPTIONS:
+            index += 2
+            continue
+        if any(
+            token.startswith(f"{option}=")
+            for option in XARGS_VALUE_OPTIONS
+            if option.startswith("--")
+        ):
+            index += 1
+            continue
+        if any(
+            token.startswith(option) and token != option
+            for option in {"-a", "-d", "-E", "-I", "-L", "-n", "-P", "-s"}
+        ):
+            index += 1
+            continue
+        if token.startswith("-"):
+            index += 1
+            continue
+        break
+    return shlex.join(args[index:]) if index < len(args) else None
+
+
+def shell_runner_command(command: str, args: list[str]) -> str | None:
+    if command == "eval":
+        return " ".join(args)
+    if command == "xargs":
+        return xargs_command(args)
+    if command == "mise":
+        try:
+            separator = args.index("--")
+        except ValueError:
+            return None
+        if args and args[0] in {"exec", "x"}:
+            return shlex.join(args[separator + 1 :]) or None
+        return None
+    if command not in {"bash", "dash", "ksh", "sh", "zsh"}:
+        return None
+    for index, token in enumerate(args):
+        if token == "-c" or (
+            token.startswith("-")
+            and not token.startswith("--")
+            and "c" in token[1:]
+        ):
+            return args[index + 1] if index + 1 < len(args) else None
+    return None
+
+
+def find_violation(command: str, depth: int = 0) -> str | None:
+    if depth > MAX_ANALYSIS_DEPTH:
+        return None
+
+    command = strip_heredoc_bodies(command)
+    for segment in split_segments(command):
+        for substitution in extract_substitutions(segment):
+            violation = find_violation(substitution, depth + 1)
+            if violation:
+                return violation
+
+        group = None
+        function_match = FUNCTION_DEFINITION.match(segment)
+        if segment.startswith("(") and segment.endswith(")"):
+            group = segment[1:-1]
+        elif segment.startswith("{") and segment.endswith("}"):
+            group = segment[1:-1]
+        elif function_match:
+            group = function_match.group(1)
+        if group is not None:
+            violation = find_violation(group, depth + 1)
+            if violation:
+                return violation
+            continue
+
+        tokens = tokenize(segment)
+        if not tokens:
+            continue
+        index = command_index(tokens)
+        if index >= len(tokens):
+            continue
+
+        command_name = bare_name(tokens[index])
+        args = tokens[index + 1 :]
+        violation = classify_command(
+            command_name,
+            args,
+            uv_system_python=env_assignment_enabled(
+                tokens[:index], "UV_SYSTEM_PYTHON"
+            ),
+        )
+        if violation:
+            return violation
+
+        nested = shell_runner_command(command_name, args)
+        if nested:
+            violation = find_violation(nested, depth + 1)
+            if violation:
+                return violation
+    return None
+
+
+def main() -> int:
+    try:
+        payload = json.load(sys.stdin)
+    except Exception:
+        return 0
+
+    if payload.get("hook_event_name") not in (None, "PreToolUse"):
+        return 0
+    if payload.get("tool_name") != "Bash":
+        return 0
+    command = (payload.get("tool_input") or {}).get("command")
+    if not isinstance(command, str) or not command.strip():
+        return 0
+
+    try:
+        violation = find_violation(command)
+    except Exception:
+        return 0
+    if violation is None:
+        return 0
+
+    reason = (
+        f"[package-management-guard] 禁止された導入方法 `{violation}` を検出しました。"
+        "system runtimeやlanguage package manager経由のglobal CLI導入、"
+        "brewによるinstall/uninstallとmiseによるinstall/uninstall/useは"
+        "実行できません。"
+        "Python project依存関係にはuv、project-localなNode.js依存関係には"
+        "package managerを使用してください。"
+    )
+    json.dump(deny_response(reason), sys.stdout, ensure_ascii=False)
+    sys.stdout.write("\n")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

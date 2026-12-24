@@ -1,7 +1,8 @@
 # dotfiles
 
 自宅 Mac（Mac mini）と Linux（Amazon Linux）向けの dotfiles。[chezmoi](https://www.chezmoi.io/) で管理する。
-職場 Mac の dotfiles から必要なものだけを選んで取り込んだもので、AI エージェント関連と職場専用の設定は含まない。
+職場 Mac の dotfiles から必要なものだけを選んで取り込んだもので、職場専用の設定は含まない。
+Claude Code の設定と skill は、GitHub で公開されているものと汎用的なものだけを取り込んでいる。
 
 ## 内容
 
@@ -23,7 +24,13 @@
 | `dot_local/bin/fzf-widgets.sh` | `~/.local/bin/fzf-widgets.sh` | fzf の Rex フローティングパネル連携、Ctrl-G（ghq 選択）、Ctrl-W（worktree 選択） |
 | `.chezmoiexternal.toml.tmpl` | `~/.local/bin/fzf-git.sh` | fzf-git.sh を GitHub main から取得（168時間ごとに再取得）。Ctrl-G → B でブランチ選択 |
 | `.chezmoi.toml.tmpl` | `~/.config/chezmoi/chezmoi.toml` | chezmoi 自体の設定。apply 等で source が変わったら自動 commit / push する |
+| `dot_claude/` | `~/.claude/` | Claude Code の settings.json、rules、statusline、auto-fmt hook。詳細は `docs/claude.md` |
+| `dot_local/bin/executable_*-guard` | `~/.local/bin/*-guard` | Claude Code の `PreToolUse` hook（git-guard、package-management-guard、terraform-guard）。契約は `docs/agent-hooks.md` |
+| `private_dot_apm/` | `~/.apm/` | apm の manifest と lockfile。Claude Code と Codex の skill を GitHub から取得する。詳細は `docs/external-skills.md` |
+| `run_onchange_after_install-apm-skills.sh.tmpl` | （実行のみ） | manifest か lockfile が変わったときに `apm install -g --frozen` を実行する |
 | `docs/rex.md` | （配置しない） | Rex の手作業設定のメモ。今後の修正時に参照する |
+| `docs/claude.md` ほか | （配置しない） | Claude Code の設定、hook の契約、skill の取得方法 |
+| `tests/` | （配置しない） | hook の fixture |
 | `AGENTS.md` / `CLAUDE.md` | （配置しない） | AI エージェント向けの作業規約。このリポジトリが chezmoi の source でない clone での扱いも定める |
 
 ## セットアップ
@@ -76,4 +83,5 @@ exec zsh
 - ツールの導入は mise（CLI 全般）と Homebrew（cask と macOS 専用 formula）に分ける
 - 日々の更新は `mise run update`（Homebrew と mise ツールの更新）
 - `~/.p10k.zsh` は設定値のみで、テーマ本体の読み込みは sheldon の `plugins.toml` が担う。プロンプトが出ない場合は sheldon のインストールと `sheldon lock` を確認する
-- AI エージェント関連（Claude Code / Codex の設定、guard スクリプト等）は、この Mac でローカルにエージェントを動かすようになったら取り込む
+- skill の初回セットアップは、`mise install` で apm を入れた後に `apm install -g` を実行し、生成された `~/.apm/apm.lock.yaml` を `private_dot_apm/private_apm.lock.yaml` に取り込む（`docs/external-skills.md`）
+- Claude Code の plugin は `chezmoi apply` の後に `claude plugin install` で入れる（`docs/claude.md`）

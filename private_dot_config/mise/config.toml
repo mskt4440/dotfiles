@@ -3,13 +3,20 @@ idiomatic_version_file_enable_tools = ["python"]
 
 [tools]
 node = "26.12.1"
+# CLIs used by the playwright-cli and using-ctx7 agent skills.
+"npm:@playwright/cli" = "0.1.22"
+"npm:ctx7" = "0.8.2"
 usage = "latest"
 
 # CLI tools. On macOS, Homebrew keeps only casks and macOS-only formulae.
+# apm installs the agent skills declared in ~/.apm/apm.yml.
+apm = "latest"
 awscli = "latest"
 # The aqua package supports darwin only; on Linux install the AWS rpm/deb.
 "aqua:aws/session-manager-plugin" = { version = "latest", os = ["macos"] }
 bat = "latest"
+# Formatter called by the Claude Code auto-fmt hook.
+biome = "latest"
 chezmoi = "latest"
 delta = "latest"
 eza = "latest"
