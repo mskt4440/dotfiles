@@ -17,6 +17,7 @@ awscli = "latest"
 bat = "latest"
 # Formatter called by the Claude Code auto-fmt hook.
 biome = "latest"
+checkov = "latest"
 chezmoi = "latest"
 delta = "latest"
 eza = "latest"
@@ -32,6 +33,8 @@ python = "3.14"
 ripgrep = "latest"
 # macOS installs sheldon from Homebrew (see .Brewfile).
 sheldon = { version = "latest", os = ["linux"] }
+tflint = "latest"
+trivy = "latest"
 uv = "latest"
 zoxide = "latest"
 
