@@ -1,5 +1,6 @@
 <!-- Update when:
      - dot_claude/ 配下の構成 (settings.json / hooks / rules / statusline.sh / CLAUDE.md) を変更したとき
+     - dot_codex/AGENTS.md.tmpl の読み替えや除外するルールを変えたとき
      - permissions / hooks / plugin / memory の運用方針を変えたとき
      - skill の取得方式を変えたとき (詳細は external-skills.md) -->
 
@@ -14,6 +15,7 @@ agent の振る舞いを規定するルールは [dot_claude/rules/]( ../dot_cla
 |---|---|
 | `~/.claude/CLAUDE.md` | すべての repository で読み込む個人向け entrypoint |
 | `~/.claude/rules/*.md` | 継続的な行動規範と、`paths:` で限定するファイル種別固有の規範 |
+| `~/.codex/AGENTS.md` | Codex 向けのグローバル指示。`dot_codex/AGENTS.md.tmpl` が Codex 向けの読み替えと `dot_claude/rules/` のルールを結合して生成するため、ルールの正本は `dot_claude/rules/` に一本化する。Claude Code 固有の `codex-delegation.md` と `mcp.md` は除外し、それ以外のルールファイルは追加しても自動で含まれる |
 | repository root `AGENTS.md` | Claude Code と Codex で共有する project contract |
 | repository root `CLAUDE.md` | `@AGENTS.md` を読み込む Claude Code 向け bridge |
 | skill | 条件付きで使う手順、参照資料、scripts |

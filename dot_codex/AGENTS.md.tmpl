@@ -1,0 +1,25 @@
+# Codex Global Instructions
+
+chezmoi renders this file from the shared agent rules in `dot_claude/rules/` (deployed as `~/.claude/rules/`), which are the single source of truth.
+Edit those rule files, not this file or its rendered copy.
+
+Apply the rules below in Codex with these readings:
+
+- References to Claude or Claude Code mean the current agent, and tool names map to the nearest Codex equivalent: the Bash tool is shell command execution, and Edit or Write is `apply_patch`.
+- `AskUserQuestion` is not available; ask inline instead, one decision per message.
+- Hooks named in the rules, such as `git-guard`, `package-management-guard`, `terraform-guard`, and auto-fmt, may not be registered for Codex; follow each rule without assuming a guard ran.
+- `$CLAUDE_PROJECT_DIR` means the session's working directory.
+- A rule file whose front matter lists `paths:` applies only while working on files that match those patterns.
+- A skill named in the rules that is not installed for Codex is unavailable; say so instead of improvising its procedure.
+{{- /* Claude Code-only rules are excluded; every other rule file is included automatically. */}}
+{{- $excluded := list "codex-delegation.md" "mcp.md" }}
+{{- $order := list "general.md" }}
+{{- range $path := glob (joinPath .chezmoi.sourceDir "dot_claude/rules/*.md") }}
+{{-   if and (not (has (base $path) $excluded)) (not (has (base $path) $order)) }}
+{{-     $order = append $order (base $path) }}
+{{-   end }}
+{{- end }}
+{{- range $file := $order }}
+
+{{ include (printf "dot_claude/rules/%s" $file) | trim }}
+{{- end }}
