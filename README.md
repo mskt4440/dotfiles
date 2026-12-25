@@ -1,3 +1,9 @@
+<!-- Update when:
+     - chezmoi source のトップレベルにファイル/ディレクトリを追加・削除したとき
+     - docs/ 配下にグループ doc を追加・削除したとき
+     - agent contract または skill 公開方式を変更したとき
+     - install.sh のセットアップフローを変更したとき -->
+
 # dotfiles
 
 自宅 Mac（Mac mini）と Linux（Amazon Linux）向けの dotfiles。[chezmoi](https://www.chezmoi.io/) で管理する。
@@ -33,7 +39,7 @@
 
 ## セットアップ
 
-`install.sh` が macOS / Linux 両対応で、mise の導入から配置までを行う。事前の clone は不要で、chezmoi が標準の source 場所（`~/.local/share/chezmoi`）へ取得する。
+`install.sh` が macOS / Linux 両対応で、mise の導入から配置、skill とルールの配備までを行う。事前の clone は不要で、chezmoi が標準の source 場所（`~/.local/share/chezmoi`）へ取得する。
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/mskt4440/dotfiles/main/install.sh | sh
@@ -51,6 +57,8 @@ gh auth login
 chezmoi init --apply https://github.com/mskt4440/dotfiles.git
 mise install python
 mise install
+apm install -g --frozen
+apm compile -g
 brew bundle --global
 sheldon lock
 exec zsh
@@ -59,7 +67,9 @@ exec zsh
 前提:
 
 - Homebrew が入っていること。sheldon は macOS では Homebrew で入れる（mise 側の sheldon は Linux 専用）
+- Claude Code と Codex はそれぞれ公式のインストーラで入れる（この dotfiles は管理しない）
 - remote は HTTPS（`https://github.com/mskt4440/dotfiles.git`）で、chezmoi の autoPush も gh の credential helper 経由で認証する。SSH 鍵は使わない
+- `chezmoi init --apply` の時点では apm が入っていない。apm の配備スクリプトは警告を出して正常終了し、chezmoi は内容が変わるまで再実行しないため、`mise install` の後に `apm install -g --frozen` と `apm compile -g` で skill とルールを配備する
 
 Linux では Homebrew を使わず、mise は公式インストーラ、sheldon も mise で入れる。node が要求する libatomic が無い最小イメージでは先に入れる。gcloud のインストールが python を使うため、python を先に入れる。
 
@@ -72,6 +82,8 @@ gh auth login
 chezmoi init --apply https://github.com/mskt4440/dotfiles.git
 mise install python
 mise install
+apm install -g --frozen
+apm compile -g
 sheldon lock
 exec zsh
 ```
@@ -79,7 +91,10 @@ exec zsh
 ## 運用メモ
 
 - ツールの導入は mise（CLI 全般）と Homebrew（cask と macOS 専用 formula）に分ける
+- 例外として sheldon は macOS では Homebrew で導入する。macOS 向けの release binary が Homebrew の openssl を動的にリンクしており、Homebrew の依存として管理しないと openssl が autoremove で削除されるためである。
 - 日々の更新は `mise run update`（Homebrew と mise ツールの更新）
+- mise の設定はバージョンを `latest` などの範囲で宣言する。`mise upgrade --bump` は配置先の `~/.config/mise/config.toml` を書き換えて source との差分を生むため使わない。バージョンを固定するツールは source の `private_dot_config/mise/config.toml` を編集する。
 - `~/.p10k.zsh` は設定値のみで、テーマ本体の読み込みは sheldon の `plugins.toml` が担う。プロンプトが出ない場合は sheldon のインストールと `sheldon lock` を確認する
-- skill の初回セットアップは、`mise install` で apm を入れた後に `apm install -g` を実行し、生成された `~/.apm/apm.lock.yaml` を `private_dot_apm/private_apm.lock.yaml` に取り込む（`docs/external-skills.md`）
+- skill とルールは、apm が lockfile に固定した commit で配備する。agent-skills の変更の取り込みと、third-party の skill の追加や更新は `docs/external-skills.md` の手順で行う
+- Codex の hook は、`/hooks` で trust するまで実行されない。新しいマシンでは Codex の初回起動時に trust する（`docs/agent-hooks.md`）
 - Claude Code の plugin は `chezmoi apply` の後に `claude plugin install` で入れる（`docs/claude.md`）

@@ -40,6 +40,11 @@ chezmoi init --apply https://github.com/mskt4440/dotfiles.git
 # gcloud's install script runs CLOUDSDK_PYTHON, so python goes first.
 mise install python
 mise install
+# chezmoi init ran the apm script before mise installed apm, and chezmoi
+# does not rerun a run_onchange script that exited 0, so deploy the skills
+# and rules here from the lockfile that chezmoi placed.
+apm install -g --frozen
+apm compile -g
 if [ "$(uname -s)" = Darwin ]; then
   brew bundle --global
 fi

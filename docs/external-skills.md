@@ -61,6 +61,13 @@ mskt4440/agent-skills の依存は `ref: main` で宣言する。
 
 ## 操作
 
+### 新しいマシンへの配備
+
+lockfile が source にあっても、新しいマシンの `chezmoi init --apply` の時点では apm がまだ入っていない。
+このとき配備スクリプトは警告を出して正常終了し、chezmoi は内容が変わるまで再実行しない。
+そのため、`mise install` の後に `apm install -g --frozen` と `apm compile -g` を実行する。
+`install.sh` はこの 2 つを実行する。
+
 ### 初回セットアップ
 
 lockfile がない状態では、`chezmoi apply` は apm の install を省略する。
