@@ -8,25 +8,26 @@
 
 この文書は、このrepositoryが実装を管理するagent client（Claude Code、Codex）向けhookの期待挙動を定義する。
 設定ファイルはhookを起動するeventとmatcherを定義し、この文書は起動後の判定と副作用を定義する。
-現在hookを登録しているclientはClaude Codeだけである。
-guardの実装はCodexのpayload（`apply_patch`）にも対応しているが、Codexへのhook登録はまだ設定していない。
+Claude CodeとCodexの両方にhookを登録している。
 
 ## 登録と実装の対応
 
-| hook | event | 主な作用 | fixture |
-|---|---|---|---|
-| `git-guard` | `PreToolUse` | default branchへの直接変更とGit状態を失う操作を拒否 | `tests/git-guard/` |
-| `package-management-guard` | `PreToolUse` | system runtime、global CLI、host toolの禁止された導入と削除を拒否 | `tests/package-management-guard/selftest.py` |
-| `terraform-guard` | `PreToolUse` | AWS Emulator向けの呼び出しを除き、`terraform apply`と`terraform destroy`を拒否 | `tests/terraform-guard/selftest.py` |
-| `auto-fmt.sh` | `PostToolUse` | 編集後の対応ファイルを整形 | `tests/auto-fmt/selftest.sh` |
+| hook | client | event | 主な作用 | fixture |
+|---|---|---|---|---|
+| `git-guard` | Claude Code、Codex | `PreToolUse` | default branchへの直接変更とGit状態を失う操作を拒否 | `tests/git-guard/` |
+| `package-management-guard` | Claude Code、Codex | `PreToolUse` | system runtime、global CLI、host toolの禁止された導入と削除を拒否 | `tests/package-management-guard/selftest.py` |
+| `terraform-guard` | Claude Code、Codex | `PreToolUse` | AWS Emulator向けの呼び出しを除き、`terraform apply`と`terraform destroy`を拒否 | `tests/terraform-guard/selftest.py` |
+| `auto-fmt.sh` / `auto-fmt.mjs` | Claude Code / Codex | `PostToolUse` | 編集後の対応ファイルを整形 | `tests/auto-fmt/selftest.sh` |
 
-Claude Codeの登録元は`dot_claude/settings.json`である。
+Claude Codeの登録元は`dot_claude/settings.json`、Codexの登録元は`dot_codex/hooks.json`である。
+Codexではshell commandが`Bash`、`apply_patch`が`Edit`と`Write`のmatcherに一致する。
+Codexはtrustしていないnon-managed hookを実行しないため、hook定義を変更した後は`/hooks`から新しいhashをtrustする。
 
 ## 外部ツールが登録するhook
 
-`SessionStart`のRexのhook（`rex __internal session-start --agent claude`）は、`rex skill setup`が`~/.claude/settings.json`へ書き込んだものである。
-処理はrex CLIが行うため、このrepositoryは実装とfixtureを持たず、登録だけを`dot_claude/settings.json`に保持する。
-`rex skill setup`の再実行で登録が変わったときは、`chezmoi re-add ~/.claude/settings.json`でsourceへ取り込む。
+`SessionStart`のRexのhook（`rex __internal session-start --agent claude`と`--agent codex`）は、`rex skill setup`が`~/.claude/settings.json`と`~/.codex/hooks.json`へ書き込んだものである。
+処理はrex CLIが行うため、このrepositoryは実装とfixtureを持たず、登録だけを`dot_claude/settings.json`と`dot_codex/hooks.json`に保持する。
+`rex skill setup`の再実行で登録が変わったときは、`chezmoi re-add ~/.claude/settings.json ~/.codex/hooks.json`でsourceへ取り込む。
 取り込む前に`chezmoi apply`を実行すると、ホーム側の登録がsourceの内容で上書きされる。
 
 ## 判定結果の読み方
@@ -110,6 +111,7 @@ provider blockが`profile`、`access_key`、`shared_credentials_files`などで�
 hookは`.tf`を読まないので、この構成でないことはEmulatorへapplyする前に利用者が確認する。
 Claude Codeでは、hookはClaude Code本体のprocess環境（`settings.json`の`env`を含む）を引き継ぎ、Bash toolのshellはその環境の上でshell profileを読み込む。
 `settings.json`の`env`は`AWS_PROFILE`を設定するため、Emulatorへのapplyとdestroyは`env -u AWS_PROFILE`を付けた形でだけ許可される。
+Codexでhookのprocess環境と`exec_command`のshell環境が一致するかは未確認である。
 `CLAUDE_ENV_FILE`経由でBash commandだけに渡る変数はhookから検出できない。
 
 parserはcommand chain、`mise exec --`、shell runner、`xargs`、command substitution、process substitution、group、function bodyを再帰的に検査する。
@@ -120,6 +122,8 @@ function bodyは定義だけで実行しない場合も検査する。
 ## 自動整形
 
 `auto-fmt.sh`はClaude Codeの`Edit`または`Write`が完了した後に、存在する対象ファイルを拡張子で分類する。
+`auto-fmt.mjs`はCodexの`apply_patch`から`Add File`と`Update File`のpathを抽出し、moveでは移動先を対象とする。
+削除されたファイル、存在しないファイル、同じpatch内で重複するpathは整形対象に含めない。
 
 | 拡張子 | command |
 |---|---|
@@ -130,7 +134,7 @@ function bodyは定義だけで実行しない場合も検査する。
 対象外の拡張子、存在しないファイル、formatterが`PATH`にない場合は何もしない。
 `uvx`は環境にruffがなければ取得処理を行う可能性がある。
 formatterのstderrと非zero終了は無視するため、整形失敗はtool callを失敗させない。
-不正なpayloadと`jq`の解析失敗もfail-openとする。
+不正なpayload、Claude Code側の`jq`解析失敗、Codex側のpatch解析失敗もfail-openとする。
 
 このhookは編集済みファイルへ追加のwriteを行う。
 formatterの設定とversionによって出力が変わるため、formatter自体の再現性は各projectまたは導入方法で管理する。
@@ -142,9 +146,10 @@ formatterの設定とversionによって出力が変わるため、formatter自�
 
 ```sh
 jq -e . dot_claude/settings.json >/dev/null
+jq -e . dot_codex/hooks.json >/dev/null
 python3 tests/package-management-guard/selftest.py dot_local/bin/executable_package-management-guard
 python3 tests/terraform-guard/selftest.py dot_local/bin/executable_terraform-guard
-bash tests/auto-fmt/selftest.sh dot_claude/hooks/executable_auto-fmt.sh
+bash tests/auto-fmt/selftest.sh dot_claude/hooks/executable_auto-fmt.sh dot_codex/hooks/executable_auto-fmt.mjs
 ```
 
 `git-guard`の検証は[git-hooks.md](git-hooks.md)のVerificationを使う。

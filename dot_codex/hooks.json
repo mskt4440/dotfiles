@@ -1,0 +1,60 @@
+{
+	"hooks": {
+		"SessionStart": [
+			{
+				"hooks": [
+					{
+						"type": "command",
+						"command": "/bin/sh -c 'rex __internal session-start --agent codex 2>/dev/null || true'",
+						"timeout": 5,
+						"statusMessage": "Loading Rex terminal context"
+					}
+				]
+			}
+		],
+		"PreToolUse": [
+			{
+				"matcher": "Edit|Write|Bash",
+				"hooks": [
+					{
+						"type": "command",
+						"command": "python3 \"$HOME/.local/bin/git-guard\"",
+						"timeout": 5
+					}
+				]
+			},
+			{
+				"matcher": "Bash",
+				"hooks": [
+					{
+						"type": "command",
+						"command": "python3 \"$HOME/.local/bin/package-management-guard\"",
+						"timeout": 5
+					}
+				]
+			},
+			{
+				"matcher": "Bash",
+				"hooks": [
+					{
+						"type": "command",
+						"command": "python3 \"$HOME/.local/bin/terraform-guard\"",
+						"timeout": 5
+					}
+				]
+			}
+		],
+		"PostToolUse": [
+			{
+				"matcher": "Edit|Write",
+				"hooks": [
+					{
+						"type": "command",
+						"command": "node \"$HOME/.codex/hooks/auto-fmt.mjs\"",
+						"timeout": 10
+					}
+				]
+			}
+		]
+	}
+}

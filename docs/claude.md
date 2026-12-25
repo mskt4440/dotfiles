@@ -83,10 +83,10 @@ hook は常時禁止する安全境界と、permission 判定を伴わない連�
 
 1. 通常の auto mode の審査では代替できない常時禁止操作か、permission 判定を伴わない連携かを確認する
 2. Claude Code 固有なら `dot_claude/hooks/executable_<name>`、Codex と共有するなら `dot_local/bin/executable_<name>` を作成する
-3. `dot_claude/settings.json` の `hooks.<EVENT>[]` に登録する（operator が編集する）
+3. `dot_claude/settings.json` の `hooks.<EVENT>[]` に登録し、Codex と共有するなら `dot_codex/hooks.json` にも登録する（どちらも operator が編集する）
 4. 拒否側と通過側の fixture を `tests/<name>/` に追加し、[agent-hooks.md](agent-hooks.md) の「契約と実装を照合する」の command で検証する
 5. `chezmoi diff` を確認してから `chezmoi apply` で反映する
-6. 既存 session では `/hooks` を開いて reload するか、新規 session を起動する
+6. 既存 session では `/hooks` を開いて reload するか、新規 session を起動する。Codex では `/hooks` で新しい hook の hash を trust する
 
 ## Plugin
 

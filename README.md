@@ -22,7 +22,8 @@
 | `.chezmoiexternal.toml.tmpl` | `~/.local/bin/fzf-git.sh` | fzf-git.sh を GitHub main から取得（168時間ごとに再取得）。Ctrl-G → B でブランチ選択 |
 | `.chezmoi.toml.tmpl` | `~/.config/chezmoi/chezmoi.toml` | chezmoi 自体の設定。apply 等で source が変わったら自動 commit / push する |
 | `dot_claude/` | `~/.claude/` | Claude Code の settings.json、CLAUDE.md、statusline、auto-fmt hook。詳細は `docs/claude.md` |
-| `dot_local/bin/executable_*-guard` | `~/.local/bin/*-guard` | Claude Code の `PreToolUse` hook（git-guard、package-management-guard、terraform-guard）。契約は `docs/agent-hooks.md` |
+| `dot_codex/` | `~/.codex/` | Codex の hooks.json と auto-fmt hook。契約は `docs/agent-hooks.md` |
+| `dot_local/bin/executable_*-guard` | `~/.local/bin/*-guard` | Claude Code と Codex の `PreToolUse` hook（git-guard、package-management-guard、terraform-guard）。契約は `docs/agent-hooks.md` |
 | `private_dot_apm/` | `~/.apm/` | apm の manifest と lockfile。Claude Code と Codex の skill とエージェントルールを GitHub から取得する。ルールは `~/.claude/rules/` に配置し、Codex 向けには `~/.codex/AGENTS.md` を生成する。詳細は `docs/external-skills.md` |
 | `run_onchange_after_install-apm-skills.sh.tmpl` | （実行のみ） | manifest か lockfile が変わったときに `apm install -g --frozen` と `apm compile -g` を実行する |
 | `docs/rex.md` | （配置しない） | Rex の手作業設定のメモ。今後の修正時に参照する |

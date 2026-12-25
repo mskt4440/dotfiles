@@ -121,4 +121,5 @@ python3 tests/git-guard/remote-delete-selftest.py ~/.local/bin/git-guard
 python3 tests/git-guard/claim-check.py ~/.local/bin/git-guard
 ```
 
-Claude Codeはhook設定を反映した後に再起動する。
+Claude CodeとCodexはhook設定を反映した後に再起動する。
+Codexでは`/hooks`を開き、新しいhook hashをtrustする。
