@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Install third-party agent skills declared in ~/.apm/apm.yml (source: private_dot_apm/).
+# Install the agent skills and rules declared in ~/.apm/apm.yml (source: private_dot_apm/),
+# then compile the Codex global AGENTS.md from the rules.
 # Runs after apply so the manifest is in place and the agent-skills link script
 # has already removed any symlink that would block apm's copy deployment.
 # apm.yml hash: {{ include "private_dot_apm/apm.yml" | sha256sum }}
@@ -17,3 +18,5 @@ if [[ ! -f "$HOME/.apm/apm.lock.yaml" ]]; then
 fi
 
 apm install -g --frozen </dev/null
+# Codex has no native rules directory, so its global AGENTS.md is compiled from the installed rules.
+apm compile -g </dev/null

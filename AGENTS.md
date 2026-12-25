@@ -38,11 +38,10 @@ Manage personal dotfiles: shell, terminal, editor, and CLI tool configurations, 
 
 - `dot_*` / `private_dot_*` — deployed as `~/.<name>` (e.g. `dot_zshrc.tmpl` → `~/.zshrc`); a `.tmpl` suffix marks a chezmoi template
 - `private_dot_config/mise/config.toml` — CLI tool definitions installed by `mise install`
-- `dot_claude/` — Claude Code settings, rules, statusline, and hooks (`docs/claude.md`)
-- `dot_codex/AGENTS.md.tmpl` — Codex global instructions rendered from `dot_claude/rules/`; edit the rules, not the rendered file (`docs/claude.md`)
+- `dot_claude/` — Claude Code settings, `CLAUDE.md`, statusline, and hooks (`docs/claude.md`)
 - `dot_local/bin/executable_*-guard` — Claude Code `PreToolUse` guard hooks (`docs/agent-hooks.md`, fixtures in `tests/`)
-- `private_dot_apm/` — apm manifest and lockfile for agent skills, deployed as `~/.apm/` (`docs/external-skills.md`)
-- `run_onchange_after_install-apm-skills.sh.tmpl` — runs `apm install -g --frozen` on apply when the manifest or lockfile changes (not deployed)
+- `private_dot_apm/` — apm manifest and lockfile for agent skills and the shared agent rules, deployed as `~/.apm/` (`docs/external-skills.md`); the rules' source of truth is `rules/` in mskt4440/agent-skills, so edit them there
+- `run_onchange_after_install-apm-skills.sh.tmpl` — runs `apm install -g --frozen` and then `apm compile -g` on apply when the manifest or lockfile changes (not deployed)
 - `.chezmoi.toml.tmpl` — chezmoi's own config (autoCommit / autoPush)
 - `.chezmoiexternal.toml.tmpl` — externally-fetched files
 - `.chezmoiignore` — source-only files excluded from deployment

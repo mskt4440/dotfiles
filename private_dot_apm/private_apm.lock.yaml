@@ -594,7 +594,105 @@ dependencies:
   - path: LICENSE
     source: LICENSE
     hash: sha256:47bf71af436fb7e2fd4e3f200d199e181103782c2d0a60f5cc2fd25b04bdf7e3
+- repo_url: mskt4440/agent-skills
+  name: common
+  host: github.com
+  resolved_commit: 00ecbb5246f8c214db6edc412975f9d268f4ce97
+  resolved_ref: main
+  version: 0.1.0
+  virtual_path: rules/common
+  is_virtual: true
+  package_type: apm_package
+  deployed_files:
+  - .claude/rules/general.md
+  - .claude/rules/git.md
+  - .claude/rules/japanese-tech-writing.md
+  - .claude/rules/mcp.md
+  - .claude/rules/package-management.md
+  - .claude/rules/shell.md
+  deployed_file_hashes:
+    .claude/rules/general.md: sha256:316f8602e9828099fe919339706dc3f1561ffcdac69ba710909fa3ced1843401
+    .claude/rules/git.md: sha256:144e1c049cc4e424c94b77e722f897db3f747e0bc360a871791432442361e6e0
+    .claude/rules/japanese-tech-writing.md: sha256:5c2f41c47d803ea532840ac31fb3cb736d58593c05fe801b783e4fb2fda19a0b
+    .claude/rules/mcp.md: sha256:e271697a778a84946ae2f743a3b1ca3c19a39d4137fe403df878eeae1d132bd4
+    .claude/rules/package-management.md: sha256:536aef723c4802edb6932191d39333c202957512b41c967970c5417eb8dd1418
+    .claude/rules/shell.md: sha256:e87d604835920a154dad0ac43945c53aca70088e41b7e431a85024056c4aefbf
+  content_hash: sha256:24a75dc888b7fe34e16230fb872c27c1c9fed640612be80436e8665cfc1e3fb9
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:47bf71af436fb7e2fd4e3f200d199e181103782c2d0a60f5cc2fd25b04bdf7e3
+- repo_url: mskt4440/agent-skills
+  name: codex
+  host: github.com
+  resolved_commit: 00ecbb5246f8c214db6edc412975f9d268f4ce97
+  resolved_ref: main
+  version: 0.1.0
+  virtual_path: rules/codex
+  is_virtual: true
+  package_type: apm_package
+  content_hash: sha256:e46505527bb6d5fb76b48262aa503abfb1926e89ee79a573524a4a5495e0fad9
+  target_subset:
+  - codex
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:47bf71af436fb7e2fd4e3f200d199e181103782c2d0a60f5cc2fd25b04bdf7e3
 deployments:
+- kind: project-relative
+  target: claude
+  value: .claude/rules/general.md
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/rules/common
+  active_owner: mskt4440/agent-skills/rules/common
+  content_hash: sha256:316f8602e9828099fe919339706dc3f1561ffcdac69ba710909fa3ced1843401
+- kind: project-relative
+  target: claude
+  value: .claude/rules/git.md
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/rules/common
+  active_owner: mskt4440/agent-skills/rules/common
+  content_hash: sha256:144e1c049cc4e424c94b77e722f897db3f747e0bc360a871791432442361e6e0
+- kind: project-relative
+  target: claude
+  value: .claude/rules/japanese-tech-writing.md
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/rules/common
+  active_owner: mskt4440/agent-skills/rules/common
+  content_hash: sha256:5c2f41c47d803ea532840ac31fb3cb736d58593c05fe801b783e4fb2fda19a0b
+- kind: project-relative
+  target: claude
+  value: .claude/rules/mcp.md
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/rules/common
+  active_owner: mskt4440/agent-skills/rules/common
+  content_hash: sha256:e271697a778a84946ae2f743a3b1ca3c19a39d4137fe403df878eeae1d132bd4
+- kind: project-relative
+  target: claude
+  value: .claude/rules/package-management.md
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/rules/common
+  active_owner: mskt4440/agent-skills/rules/common
+  content_hash: sha256:536aef723c4802edb6932191d39333c202957512b41c967970c5417eb8dd1418
+- kind: project-relative
+  target: claude
+  value: .claude/rules/shell.md
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/rules/common
+  active_owner: mskt4440/agent-skills/rules/common
+  content_hash: sha256:e87d604835920a154dad0ac43945c53aca70088e41b7e431a85024056c4aefbf
 - kind: project-relative
   target: claude
   value: .claude/skills/designing-rest-apis

@@ -1,21 +1,21 @@
 <!-- Update when:
-     - dot_claude/ 配下の構成 (settings.json / hooks / rules / statusline.sh / CLAUDE.md) を変更したとき
-     - dot_codex/AGENTS.md.tmpl の読み替えや除外するルールを変えたとき
+     - dot_claude/ 配下の構成 (settings.json / hooks / statusline.sh / CLAUDE.md) を変更したとき
+     - ルールの配布方式 (private_dot_apm/apm.yml の rules の依存) を変えたとき
      - permissions / hooks / plugin / memory の運用方針を変えたとき
      - skill の取得方式を変えたとき (詳細は external-skills.md) -->
 
 # Claude Code Harness Notes
 
 `~/.claude/` 配下の設定と拡張ポイントの人間向けリファレンス。
-agent の振る舞いを規定するルールは [dot_claude/rules/]( ../dot_claude/rules/ ) を参照。
+agent の振る舞いを規定するルールは mskt4440/agent-skills の `rules/` を正本とし、apm で配備する（[external-skills.md](external-skills.md)）。
 
 ## ルールの責務境界
 
 | 場所 | 責務 |
 |---|---|
 | `~/.claude/CLAUDE.md` | すべての repository で読み込む個人向け entrypoint |
-| `~/.claude/rules/*.md` | 継続的な行動規範と、`paths:` で限定するファイル種別固有の規範 |
-| `~/.codex/AGENTS.md` | Codex 向けのグローバル指示。`dot_codex/AGENTS.md.tmpl` が Codex 向けの読み替えと `dot_claude/rules/` のルールを結合して生成するため、ルールの正本は `dot_claude/rules/` に一本化する。Claude Code 固有の `codex-delegation.md` と `mcp.md` は除外し、それ以外のルールファイルは追加しても自動で含まれる |
+| `~/.claude/rules/*.md` | 継続的な行動規範と、`paths:` で限定するファイル種別固有の規範。agent-skills の `rules/common` から apm が配備する |
+| `~/.codex/AGENTS.md` | Codex 向けのグローバル指示。`apm compile -g` が、agent-skills の `rules/codex` の読み替えガイドと、`rules/common` のうち `applyTo` を持たないルールを結合して生成する。`applyTo` 付きのルール（`mcp`）は含まれない |
 | repository root `AGENTS.md` | Claude Code と Codex で共有する project contract |
 | repository root `CLAUDE.md` | `@AGENTS.md` を読み込む Claude Code 向け bridge |
 | skill | 条件付きで使う手順、参照資料、scripts |
@@ -31,7 +31,6 @@ default branch の保護や Terraform の変更操作など、失敗時の影響
 |---|---|
 | `dot_claude/CLAUDE.md` | `CLAUDE.md` |
 | `dot_claude/settings.json` | `settings.json` |
-| `dot_claude/rules/*.md` | `rules/*.md` |
 | `dot_claude/statusline.sh` | `statusline.sh` |
 | `dot_claude/hooks/executable_auto-fmt.sh` | `hooks/auto-fmt.sh` (実行ビット付与) |
 | `dot_local/bin/executable_*-guard` | `~/.local/bin/*-guard` (実行ビット付与) |
@@ -110,8 +109,8 @@ skill は apm で `~/.claude/skills/` と `~/.agents/skills/` に配備する。
 
 ## ルール変更後の回帰確認
 
-`dot_claude/rules/`、`CLAUDE.md`、repository root の `AGENTS.md` を変更した場合は、新規 session で Claude Code と Codex の両方を確認する。
-`~/.codex/AGENTS.md` は `dot_claude/rules/` から生成するため、ルールの変更は両方の client に同時に反映される。
+ルール（agent-skills の `rules/`）、`CLAUDE.md`、repository root の `AGENTS.md` を変更した場合は、新規 session で Claude Code と Codex の両方を確認する。
+ルールの変更は、更新した lockfile を取り込んで `chezmoi apply` を実行した時点で、両方の client に同時に反映される。
 
 ### Claude Code
 
@@ -134,7 +133,7 @@ skill は apm で `~/.claude/skills/` と `~/.agents/skills/` に配備する。
 | instruction chain | `codex debug prompt-input` の出力に、`# Codex Global Instructions` と repository root の `AGENTS.md` の見出しがこの順に1件ずつ現れる |
 | skill discovery | 次の command の出力に、system の `skill-creator` と、apm が `~/.agents/skills/` に配備した user skill が現れる |
 | config | `codex doctor` で sandbox、MCP、環境の異常がない |
-| chezmoi | `chezmoi diff ~/.codex/AGENTS.md` が空である |
+| 生成物 | `apm compile -g` を再実行すると `No user-scope root context files changed.` と出力される |
 
 ```sh
 codex debug prompt-input | rg -o 'r[0-9]+/[^ "\\)]*SKILL\.md' | sort -u

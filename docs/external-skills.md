@@ -5,7 +5,7 @@
 
 # External Skills
 
-Claude Code と Codex が使う skill の取得方法。
+Claude Code と Codex が使う skill とエージェントルールの取得方法。
 
 ## Overview
 
@@ -15,6 +15,7 @@ skill は GitHub で公開されているものだけを使い、[apm]( https://
 |---|---|---|
 | Third-party | `private_dot_apm/apm.yml` | anthropics/skills, hashicorp/agent-skills, playwright-cli |
 | Self-authored | `private_dot_apm/apm.yml` | mskt4440/agent-skills の skill（managing-chezmoi-dotfiles など） |
+| Agent rules | `private_dot_apm/apm.yml` | mskt4440/agent-skills の `rules/common` と `rules/codex` |
 | Claude Code plugin | `dot_claude/settings.json` | yomiyasu |
 
 plugin の導入手順は [claude.md](claude.md) の「Plugin」を参照。
@@ -23,6 +24,7 @@ plugin の導入手順は [claude.md](claude.md) の「Plugin」を参照。
 
 manifest の source は `private_dot_apm/apm.yml`、lockfile の source は `private_dot_apm/private_apm.lock.yaml` で、どちらも `~/.apm/` に配置される。
 `run_onchange_after_install-apm-skills.sh.tmpl` が両ファイルのハッシュの変化を検知し、`apm install -g --frozen` を実行する。
+続けて `apm compile -g` を実行し、ルールから `~/.codex/AGENTS.md` を生成する。
 `--frozen` は lockfile を書き換えないため、apm が lockfile を更新して chezmoi の source と食い違うことはない。
 apm がインストールされていないときと lockfile がないときは、警告を出して何もしない。
 apm 自体は mise で導入する。
@@ -42,6 +44,20 @@ apm は `claude` を `~/.claude/skills/<name>` に、`codex` を `~/.agents/skil
 
 mskt4440/agent-skills の依存は `ref: main` で宣言する。
 `ref` が `main` でも、lockfile が解決した commit を `resolved_commit` に固定するため、`apm install -g --frozen` が配備する内容は lockfile を取り込み直すまで変わらない。
+
+## ルール
+
+エージェントルールの正本は mskt4440/agent-skills の `rules/` にあり、2 つの依存で取得する。
+
+- `rules/common`：Claude Code と Codex に共通のルール。`~/.claude/rules/<name>.md` に配備する
+- `rules/codex`：Codex 向けの読み替えガイド。`targets: [codex]` で配備先を Codex に限定する
+
+`apm compile -g` は、`rules/codex` と、`rules/common` のうち `applyTo` を持たないルールを結合して `~/.codex/AGENTS.md` に書き出す。
+`applyTo` 付きのルールは Claude Code にだけ届く。
+
+依存の `targets` は `apm install` には効くが、`apm compile -g` には効かない。
+`~/.claude/CLAUDE.md` は手書きのファイルなので compile が Claude 側の出力を省略し、読み替えガイドは Claude Code に届かない。
+一方、手書きの `~/.codex/AGENTS.md` があると compile はそれを上書きしないため、このファイルは chezmoi で管理しない。
 
 ## 操作
 
@@ -65,6 +81,8 @@ lockfile がない状態では、`chezmoi apply` は apm の install を省略�
 ### mskt4440/agent-skills の更新を取り込む
 
 agent-skills で変更を `main` にマージした後、そのリポジトリの依存だけを指定して `apm update -g --yes` を実行し、更新された lockfile を取り込む。
+skill とルールのどちらの変更も、この手順で取り込む。
+ルールの変更を Codex に反映するには、続けて `apm compile -g` を実行する。
 
 ```bash
 awk '/git: mskt4440\/agent-skills$/{getline; sub(/^ *path: /,""); print "mskt4440/agent-skills/" $0}' ~/.apm/apm.yml | xargs apm update -g --yes

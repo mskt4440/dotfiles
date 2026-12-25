@@ -1,7 +1,8 @@
-# User-scope APM manifest for third-party and self-authored agent skills.
-# Only skills hosted on GitHub are listed here; self-authored skills come from the public
+# User-scope APM manifest for third-party and self-authored agent skills and the shared agent rules.
+# Only packages hosted on GitHub are listed here; self-authored skills and the rules come from the public
 # repository mskt4440/agent-skills.
-# Installed by run_onchange_after_install-apm-skills.sh.tmpl with `apm install -g --frozen`.
+# Installed by run_onchange_after_install-apm-skills.sh.tmpl with `apm install -g --frozen`,
+# followed by `apm compile -g` to regenerate ~/.codex/AGENTS.md from the rules.
 # Per-dependency `targets` mirrors the publication policy described in docs/external-skills.md.
 name: user-skills
 version: 1.0.0
@@ -93,3 +94,14 @@ dependencies:
       path: skills/using-codex-for-implementation
       ref: main
       targets: [claude]
+
+    # mskt4440/agent-skills shared agent rules. `targets` filters apm install only:
+    # apm compile -g also writes the Codex guide into ~/.claude/CLAUDE.md unless that file is
+    # hand-authored, which it is (dot_claude/CLAUDE.md).
+    - git: mskt4440/agent-skills
+      path: rules/common
+      ref: main
+    - git: mskt4440/agent-skills
+      path: rules/codex
+      ref: main
+      targets: [codex]
