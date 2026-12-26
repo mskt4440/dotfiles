@@ -269,7 +269,7 @@ dependencies:
 - repo_url: mskt4440/agent-skills
   name: designing-rest-apis
   host: github.com
-  resolved_commit: 59b0f880a0efa01a3715d59105942f0b20929f9f
+  resolved_commit: 1e846f59889b47448564c2f5d3a796479205c05d
   resolved_ref: main
   version: unknown
   virtual_path: skills/designing-rest-apis
@@ -292,7 +292,7 @@ dependencies:
 - repo_url: mskt4440/agent-skills
   name: managing-chezmoi-dotfiles
   host: github.com
-  resolved_commit: 59b0f880a0efa01a3715d59105942f0b20929f9f
+  resolved_commit: 1e846f59889b47448564c2f5d3a796479205c05d
   resolved_ref: main
   version: unknown
   virtual_path: skills/managing-chezmoi-dotfiles
@@ -326,7 +326,7 @@ dependencies:
 - repo_url: mskt4440/agent-skills
   name: writing-with-cognitive-rhythm
   host: github.com
-  resolved_commit: 59b0f880a0efa01a3715d59105942f0b20929f9f
+  resolved_commit: 1e846f59889b47448564c2f5d3a796479205c05d
   resolved_ref: main
   version: unknown
   virtual_path: skills/writing-with-cognitive-rhythm
@@ -356,7 +356,7 @@ dependencies:
 - repo_url: mskt4440/agent-skills
   name: using-ctx7
   host: github.com
-  resolved_commit: 59b0f880a0efa01a3715d59105942f0b20929f9f
+  resolved_commit: 1e846f59889b47448564c2f5d3a796479205c05d
   resolved_ref: main
   version: unknown
   virtual_path: skills/using-ctx7
@@ -387,7 +387,7 @@ dependencies:
 - repo_url: mskt4440/agent-skills
   name: writing-japanese-tech-docs
   host: github.com
-  resolved_commit: 59b0f880a0efa01a3715d59105942f0b20929f9f
+  resolved_commit: 1e846f59889b47448564c2f5d3a796479205c05d
   resolved_ref: main
   version: unknown
   virtual_path: skills/writing-japanese-tech-docs
@@ -404,12 +404,12 @@ dependencies:
   - .claude/skills/writing-japanese-tech-docs/references/upstream.md
   deployed_file_hashes:
     .agents/skills/writing-japanese-tech-docs/LICENSE: sha256:47bf71af436fb7e2fd4e3f200d199e181103782c2d0a60f5cc2fd25b04bdf7e3
-    .agents/skills/writing-japanese-tech-docs/SKILL.md: sha256:3075271b9ebae0d517e331ee4d995fa92893876146e066aa426d88971bf7ae33
+    .agents/skills/writing-japanese-tech-docs/SKILL.md: sha256:20de901ceecc777ff1b026f7d99735680079e74b687d2337f439366532fbfff9
     .agents/skills/writing-japanese-tech-docs/references/upstream.md: sha256:ad350e0e6f5630fd94d8ab98a6aee194053b0096fdc944c23e271d6dfa09ee68
     .claude/skills/writing-japanese-tech-docs/LICENSE: sha256:47bf71af436fb7e2fd4e3f200d199e181103782c2d0a60f5cc2fd25b04bdf7e3
-    .claude/skills/writing-japanese-tech-docs/SKILL.md: sha256:3075271b9ebae0d517e331ee4d995fa92893876146e066aa426d88971bf7ae33
+    .claude/skills/writing-japanese-tech-docs/SKILL.md: sha256:20de901ceecc777ff1b026f7d99735680079e74b687d2337f439366532fbfff9
     .claude/skills/writing-japanese-tech-docs/references/upstream.md: sha256:ad350e0e6f5630fd94d8ab98a6aee194053b0096fdc944c23e271d6dfa09ee68
-  content_hash: sha256:bf5367bdc0699c45ed85eb3db48d3d7f1c4aa99e2f7a55e640c53fa061113eb0
+  content_hash: sha256:0507e25f7ebf7712182344e13ba8b6e59376a61b63406381c1973642f463e054
   carried_licenses:
   - path: LICENSE
     source: LICENSE
@@ -417,7 +417,7 @@ dependencies:
 - repo_url: mskt4440/agent-skills
   name: writing-repository-docs
   host: github.com
-  resolved_commit: 59b0f880a0efa01a3715d59105942f0b20929f9f
+  resolved_commit: 1e846f59889b47448564c2f5d3a796479205c05d
   resolved_ref: main
   version: unknown
   virtual_path: skills/writing-repository-docs
@@ -436,14 +436,14 @@ dependencies:
   - .claude/skills/writing-repository-docs/references/terraform-module-readme.md
   deployed_file_hashes:
     .agents/skills/writing-repository-docs/LICENSE: sha256:47bf71af436fb7e2fd4e3f200d199e181103782c2d0a60f5cc2fd25b04bdf7e3
-    .agents/skills/writing-repository-docs/SKILL.md: sha256:61f9c770fd63a0663ce67f873afd555c7d63c64b66e997cb2a53a293f35eab59
+    .agents/skills/writing-repository-docs/SKILL.md: sha256:c8ed18ee04244d47decf77fcc0eed601c43dab607c9094b1b80ddd8e01b2bc9b
     .agents/skills/writing-repository-docs/references/readme-structure.md: sha256:b83af49689b8a0276f485f90da9295792e3bfc6e9466deeaf9c30a6209b8e1cc
     .agents/skills/writing-repository-docs/references/terraform-module-readme.md: sha256:1ef6828b3d0b490f37c64928eeb4bb9fa1ddfc08806a19868d695afed35c53d3
     .claude/skills/writing-repository-docs/LICENSE: sha256:47bf71af436fb7e2fd4e3f200d199e181103782c2d0a60f5cc2fd25b04bdf7e3
-    .claude/skills/writing-repository-docs/SKILL.md: sha256:61f9c770fd63a0663ce67f873afd555c7d63c64b66e997cb2a53a293f35eab59
+    .claude/skills/writing-repository-docs/SKILL.md: sha256:c8ed18ee04244d47decf77fcc0eed601c43dab607c9094b1b80ddd8e01b2bc9b
     .claude/skills/writing-repository-docs/references/readme-structure.md: sha256:b83af49689b8a0276f485f90da9295792e3bfc6e9466deeaf9c30a6209b8e1cc
     .claude/skills/writing-repository-docs/references/terraform-module-readme.md: sha256:1ef6828b3d0b490f37c64928eeb4bb9fa1ddfc08806a19868d695afed35c53d3
-  content_hash: sha256:cb0611526b789dfe9e0c71a11ce9236c00b08d52e9e60655b66fcf37947e3042
+  content_hash: sha256:abede8ffb6a037e5310af8f53e77a04ab4e6b2af82e8c31ed3073b541139e25b
   carried_licenses:
   - path: LICENSE
     source: LICENSE
@@ -451,7 +451,7 @@ dependencies:
 - repo_url: mskt4440/agent-skills
   name: developing-terraform
   host: github.com
-  resolved_commit: 59b0f880a0efa01a3715d59105942f0b20929f9f
+  resolved_commit: 1e846f59889b47448564c2f5d3a796479205c05d
   resolved_ref: main
   version: unknown
   virtual_path: skills/developing-terraform
@@ -463,8 +463,8 @@ dependencies:
   - .claude/skills/developing-terraform/SKILL.md
   deployed_file_hashes:
     .claude/skills/developing-terraform/LICENSE: sha256:47bf71af436fb7e2fd4e3f200d199e181103782c2d0a60f5cc2fd25b04bdf7e3
-    .claude/skills/developing-terraform/SKILL.md: sha256:ded720e36411a7e4712b8aa296b9b67d144b0734dff3458072669664974a3dd0
-  content_hash: sha256:add6928e0f0fd7e39e3dee7a40ed30064a8ec31097f6711beca591e8962c68e0
+    .claude/skills/developing-terraform/SKILL.md: sha256:ad5cbee19da41c7f2e047ba83635b86acfeafa145a261f6ba3b0b17bbff5de83
+  content_hash: sha256:ec4da273660cbaa09808098f7481aa8f13def7251d9d96a8f2794bb93d561cac
   target_subset:
   - claude
   carried_licenses:
@@ -474,7 +474,7 @@ dependencies:
 - repo_url: mskt4440/agent-skills
   name: developing-python
   host: github.com
-  resolved_commit: 59b0f880a0efa01a3715d59105942f0b20929f9f
+  resolved_commit: 1e846f59889b47448564c2f5d3a796479205c05d
   resolved_ref: main
   version: unknown
   virtual_path: skills/developing-python
@@ -497,7 +497,7 @@ dependencies:
 - repo_url: mskt4440/agent-skills
   name: developing-typescript
   host: github.com
-  resolved_commit: 59b0f880a0efa01a3715d59105942f0b20929f9f
+  resolved_commit: 1e846f59889b47448564c2f5d3a796479205c05d
   resolved_ref: main
   version: unknown
   virtual_path: skills/developing-typescript
@@ -520,7 +520,7 @@ dependencies:
 - repo_url: mskt4440/agent-skills
   name: managing-git-delivery
   host: github.com
-  resolved_commit: 59b0f880a0efa01a3715d59105942f0b20929f9f
+  resolved_commit: 1e846f59889b47448564c2f5d3a796479205c05d
   resolved_ref: main
   version: unknown
   virtual_path: skills/managing-git-delivery
@@ -535,10 +535,10 @@ dependencies:
   - .claude/skills/managing-git-delivery/SKILL.md
   deployed_file_hashes:
     .agents/skills/managing-git-delivery/LICENSE: sha256:47bf71af436fb7e2fd4e3f200d199e181103782c2d0a60f5cc2fd25b04bdf7e3
-    .agents/skills/managing-git-delivery/SKILL.md: sha256:0280d2c3a41da35e5c7f0f9def8c95da814c7dcbde89a4ac5dbcaf0fe372f49e
+    .agents/skills/managing-git-delivery/SKILL.md: sha256:17cec30b59661b2a5b90e9a00c520270959d817153f75ae9b9ee4f4df8251d8d
     .claude/skills/managing-git-delivery/LICENSE: sha256:47bf71af436fb7e2fd4e3f200d199e181103782c2d0a60f5cc2fd25b04bdf7e3
-    .claude/skills/managing-git-delivery/SKILL.md: sha256:0280d2c3a41da35e5c7f0f9def8c95da814c7dcbde89a4ac5dbcaf0fe372f49e
-  content_hash: sha256:fdbc54addd33568dc07c62ccf969495134322ddc2bb55b500a012ac0676223ce
+    .claude/skills/managing-git-delivery/SKILL.md: sha256:17cec30b59661b2a5b90e9a00c520270959d817153f75ae9b9ee4f4df8251d8d
+  content_hash: sha256:32e76dcaf98dfdf71b22db3a93621732de9b2db85e9822832c90d9b7e5bcd52f
   carried_licenses:
   - path: LICENSE
     source: LICENSE
@@ -546,7 +546,7 @@ dependencies:
 - repo_url: mskt4440/agent-skills
   name: managing-git-worktrees
   host: github.com
-  resolved_commit: 59b0f880a0efa01a3715d59105942f0b20929f9f
+  resolved_commit: 1e846f59889b47448564c2f5d3a796479205c05d
   resolved_ref: main
   version: unknown
   virtual_path: skills/managing-git-worktrees
@@ -572,7 +572,7 @@ dependencies:
 - repo_url: mskt4440/agent-skills
   name: using-codex-for-implementation
   host: github.com
-  resolved_commit: 59b0f880a0efa01a3715d59105942f0b20929f9f
+  resolved_commit: 1e846f59889b47448564c2f5d3a796479205c05d
   resolved_ref: main
   version: unknown
   virtual_path: skills/using-codex-for-implementation
@@ -585,9 +585,9 @@ dependencies:
   - .claude/skills/using-codex-for-implementation/assets/brief-template.md
   deployed_file_hashes:
     .claude/skills/using-codex-for-implementation/LICENSE: sha256:47bf71af436fb7e2fd4e3f200d199e181103782c2d0a60f5cc2fd25b04bdf7e3
-    .claude/skills/using-codex-for-implementation/SKILL.md: sha256:668e5c40e455b997a49e5d8533e2fed89fe9302535fb387c81305fd1d00ea8af
-    .claude/skills/using-codex-for-implementation/assets/brief-template.md: sha256:9e7e81a3ffa9a7704505b125662c38f83374d10f26a652a47f5ff177939a3e6b
-  content_hash: sha256:74f5c028bf5705c27e646c7ebeedc483ff5980a763877b29b7dd574a2c456bdb
+    .claude/skills/using-codex-for-implementation/SKILL.md: sha256:76a50216cc33c47a7fa5e3cf984cc7dc4859a566ccc609e80f59d068a6418076
+    .claude/skills/using-codex-for-implementation/assets/brief-template.md: sha256:64afffce43e57b19fd47a0661ccffeec8a0db5b8e63ecc5a7b2ccdc5b4fc686b
+  content_hash: sha256:e1c7664cb38508d6343fcb606e4ada1b593ad1dbc55e5380fc5a061d0f3082f0
   target_subset:
   - claude
   carried_licenses:
@@ -597,7 +597,7 @@ dependencies:
 - repo_url: mskt4440/agent-skills
   name: common
   host: github.com
-  resolved_commit: 59b0f880a0efa01a3715d59105942f0b20929f9f
+  resolved_commit: 1e846f59889b47448564c2f5d3a796479205c05d
   resolved_ref: main
   version: 0.1.0
   virtual_path: rules/common
@@ -613,13 +613,13 @@ dependencies:
   - .claude/rules/shell.md
   deployed_file_hashes:
     .claude/rules/codex-delegation.md: sha256:c31b4c6c0ca43d7e7c387ee0499c6cfdeba5ca785b9f3fb1177e330c8927ddcf
-    .claude/rules/general.md: sha256:cf220e3effb1ead15f6bfe9a5de6f6687401f3cb5b05392c4e1c535b467209a6
+    .claude/rules/general.md: sha256:990d1cb2abf7a8a4dbc538cc5018205409c4d2d9c740ff15cd6b4f1ce097b6aa
     .claude/rules/git.md: sha256:144e1c049cc4e424c94b77e722f897db3f747e0bc360a871791432442361e6e0
-    .claude/rules/japanese-tech-writing.md: sha256:5c2f41c47d803ea532840ac31fb3cb736d58593c05fe801b783e4fb2fda19a0b
+    .claude/rules/japanese-tech-writing.md: sha256:a3491da1a9ec7c2b05ce668a18689b5ca26c11bc872e62de2220ec8877983cd0
     .claude/rules/mcp.md: sha256:e271697a778a84946ae2f743a3b1ca3c19a39d4137fe403df878eeae1d132bd4
     .claude/rules/package-management.md: sha256:536aef723c4802edb6932191d39333c202957512b41c967970c5417eb8dd1418
     .claude/rules/shell.md: sha256:e87d604835920a154dad0ac43945c53aca70088e41b7e431a85024056c4aefbf
-  content_hash: sha256:91409d93337195e9d12666a25b355bb7f4a1f020e3eaa1827149e2e96b41855e
+  content_hash: sha256:5166e62e5f062eced827a87a7411d10718348b5c2fe3895197fefc973bb05afe
   carried_licenses:
   - path: LICENSE
     source: LICENSE
@@ -627,7 +627,7 @@ dependencies:
 - repo_url: mskt4440/agent-skills
   name: codex
   host: github.com
-  resolved_commit: 59b0f880a0efa01a3715d59105942f0b20929f9f
+  resolved_commit: 1e846f59889b47448564c2f5d3a796479205c05d
   resolved_ref: main
   version: 0.1.0
   virtual_path: rules/codex
@@ -658,7 +658,7 @@ deployments:
   owners:
   - mskt4440/agent-skills/rules/common
   active_owner: mskt4440/agent-skills/rules/common
-  content_hash: sha256:cf220e3effb1ead15f6bfe9a5de6f6687401f3cb5b05392c4e1c535b467209a6
+  content_hash: sha256:990d1cb2abf7a8a4dbc538cc5018205409c4d2d9c740ff15cd6b4f1ce097b6aa
 - kind: project-relative
   target: claude
   value: .claude/rules/git.md
@@ -676,7 +676,7 @@ deployments:
   owners:
   - mskt4440/agent-skills/rules/common
   active_owner: mskt4440/agent-skills/rules/common
-  content_hash: sha256:5c2f41c47d803ea532840ac31fb3cb736d58593c05fe801b783e4fb2fda19a0b
+  content_hash: sha256:a3491da1a9ec7c2b05ce668a18689b5ca26c11bc872e62de2220ec8877983cd0
 - kind: project-relative
   target: claude
   value: .claude/rules/mcp.md
@@ -784,7 +784,7 @@ deployments:
   owners:
   - mskt4440/agent-skills/skills/developing-terraform
   active_owner: mskt4440/agent-skills/skills/developing-terraform
-  content_hash: sha256:ded720e36411a7e4712b8aa296b9b67d144b0734dff3458072669664974a3dd0
+  content_hash: sha256:ad5cbee19da41c7f2e047ba83635b86acfeafa145a261f6ba3b0b17bbff5de83
 - kind: project-relative
   target: claude
   value: .claude/skills/developing-typescript
@@ -937,7 +937,7 @@ deployments:
   owners:
   - mskt4440/agent-skills/skills/managing-git-delivery
   active_owner: mskt4440/agent-skills/skills/managing-git-delivery
-  content_hash: sha256:0280d2c3a41da35e5c7f0f9def8c95da814c7dcbde89a4ac5dbcaf0fe372f49e
+  content_hash: sha256:17cec30b59661b2a5b90e9a00c520270959d817153f75ae9b9ee4f4df8251d8d
 - kind: project-relative
   target: claude
   value: .claude/skills/managing-git-worktrees
@@ -1594,7 +1594,7 @@ deployments:
   owners:
   - mskt4440/agent-skills/skills/using-codex-for-implementation
   active_owner: mskt4440/agent-skills/skills/using-codex-for-implementation
-  content_hash: sha256:668e5c40e455b997a49e5d8533e2fed89fe9302535fb387c81305fd1d00ea8af
+  content_hash: sha256:76a50216cc33c47a7fa5e3cf984cc7dc4859a566ccc609e80f59d068a6418076
 - kind: project-relative
   target: claude
   value: .claude/skills/using-codex-for-implementation/assets/brief-template.md
@@ -1603,7 +1603,7 @@ deployments:
   owners:
   - mskt4440/agent-skills/skills/using-codex-for-implementation
   active_owner: mskt4440/agent-skills/skills/using-codex-for-implementation
-  content_hash: sha256:9e7e81a3ffa9a7704505b125662c38f83374d10f26a652a47f5ff177939a3e6b
+  content_hash: sha256:64afffce43e57b19fd47a0661ccffeec8a0db5b8e63ecc5a7b2ccdc5b4fc686b
 - kind: project-relative
   target: claude
   value: .claude/skills/using-ctx7
@@ -1693,7 +1693,7 @@ deployments:
   owners:
   - mskt4440/agent-skills/skills/writing-japanese-tech-docs
   active_owner: mskt4440/agent-skills/skills/writing-japanese-tech-docs
-  content_hash: sha256:3075271b9ebae0d517e331ee4d995fa92893876146e066aa426d88971bf7ae33
+  content_hash: sha256:20de901ceecc777ff1b026f7d99735680079e74b687d2337f439366532fbfff9
 - kind: project-relative
   target: claude
   value: .claude/skills/writing-japanese-tech-docs/references/upstream.md
@@ -1729,7 +1729,7 @@ deployments:
   owners:
   - mskt4440/agent-skills/skills/writing-repository-docs
   active_owner: mskt4440/agent-skills/skills/writing-repository-docs
-  content_hash: sha256:61f9c770fd63a0663ce67f873afd555c7d63c64b66e997cb2a53a293f35eab59
+  content_hash: sha256:c8ed18ee04244d47decf77fcc0eed601c43dab607c9094b1b80ddd8e01b2bc9b
 - kind: project-relative
   target: claude
   value: .claude/skills/writing-repository-docs/references/readme-structure.md
@@ -1855,7 +1855,7 @@ deployments:
   owners:
   - mskt4440/agent-skills/skills/managing-git-delivery
   active_owner: mskt4440/agent-skills/skills/managing-git-delivery
-  content_hash: sha256:0280d2c3a41da35e5c7f0f9def8c95da814c7dcbde89a4ac5dbcaf0fe372f49e
+  content_hash: sha256:17cec30b59661b2a5b90e9a00c520270959d817153f75ae9b9ee4f4df8251d8d
 - kind: project-relative
   target: codex
   value: .agents/skills/managing-git-worktrees
@@ -1909,7 +1909,7 @@ deployments:
   owners:
   - mskt4440/agent-skills/skills/writing-japanese-tech-docs
   active_owner: mskt4440/agent-skills/skills/writing-japanese-tech-docs
-  content_hash: sha256:3075271b9ebae0d517e331ee4d995fa92893876146e066aa426d88971bf7ae33
+  content_hash: sha256:20de901ceecc777ff1b026f7d99735680079e74b687d2337f439366532fbfff9
 - kind: project-relative
   target: codex
   value: .agents/skills/writing-japanese-tech-docs/references/upstream.md
@@ -1945,7 +1945,7 @@ deployments:
   owners:
   - mskt4440/agent-skills/skills/writing-repository-docs
   active_owner: mskt4440/agent-skills/skills/writing-repository-docs
-  content_hash: sha256:61f9c770fd63a0663ce67f873afd555c7d63c64b66e997cb2a53a293f35eab59
+  content_hash: sha256:c8ed18ee04244d47decf77fcc0eed601c43dab607c9094b1b80ddd8e01b2bc9b
 - kind: project-relative
   target: codex
   value: .agents/skills/writing-repository-docs/references/readme-structure.md

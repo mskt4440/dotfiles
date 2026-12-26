@@ -42,7 +42,7 @@ Manage personal dotfiles: shell, terminal, editor, and CLI tool configurations, 
 - `dot_codex/` — Codex `hooks.json` and the auto-fmt hook (`docs/agent-hooks.md`)
 - `dot_local/bin/executable_*-guard` — Claude Code and Codex `PreToolUse` guard hooks (`docs/agent-hooks.md`, fixtures in `tests/`)
 - `private_dot_apm/` — apm manifest and lockfile for agent skills and the shared agent rules, deployed as `~/.apm/` (`docs/external-skills.md`); the rules' source of truth is `rules/` in mskt4440/agent-skills, so edit them there
-- `run_onchange_after_install-apm-skills.sh.tmpl` — runs `apm install -g --frozen` and then `apm compile -g` on apply when the manifest or lockfile changes (not deployed)
+- `run_onchange_after_install-apm-skills.sh.tmpl` — runs `apm install -g --frozen` (retrying once without `--frozen` if it fails) and then `apm compile -g` on apply when the manifest or lockfile changes (not deployed)
 - `.chezmoi.toml.tmpl` — chezmoi's own config (autoCommit / autoPush)
 - `.chezmoiexternal.toml.tmpl` — externally-fetched files
 - `.chezmoiignore` — source-only files excluded from deployment
