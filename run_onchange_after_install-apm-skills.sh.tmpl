@@ -17,6 +17,22 @@ if [[ ! -f "$HOME/.apm/apm.lock.yaml" ]]; then
   exit 0
 fi
 
-apm install -g --frozen </dev/null
+lock="$HOME/.apm/apm.lock.yaml"
+if ! apm install -g --frozen </dev/null; then
+  # --frozen also rejects files left by the previous lockfile, so a lockfile update made on
+  # another machine needs a plain install, which deploys the locked commits.
+  echo "note: retrying without --frozen to replace files deployed from the previous lockfile" >&2
+  before="$(mktemp)"
+  trap 'rm -f "$before"' EXIT
+  cp "$lock" "$before"
+  apm install -g --no-frozen </dev/null
+  if ! cmp -s "$before" "$lock"; then
+    diff -u "$before" "$lock" >&2 || true
+    echo "error: apm install changed ~/.apm/apm.lock.yaml; compare it with the chezmoi source" >&2
+    exit 1
+  fi
+  # A plain install keeps a hand-edited file and still exits 0, so check the result again.
+  apm install -g --frozen </dev/null
+fi
 # Codex has no native rules directory, so its global AGENTS.md is compiled from the installed rules.
 apm compile -g </dev/null

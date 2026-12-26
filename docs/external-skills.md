@@ -24,8 +24,10 @@ plugin の導入手順は [claude.md](claude.md) の「Plugin」を参照。
 
 manifest の source は `private_dot_apm/apm.yml`、lockfile の source は `private_dot_apm/private_apm.lock.yaml` で、どちらも `~/.apm/` に配置される。
 `run_onchange_after_install-apm-skills.sh.tmpl` が両ファイルのハッシュの変化を検知し、`apm install -g --frozen` を実行する。
+以前の lockfile で配備したファイルが残っていると `--frozen` は失敗するため、スクリプトは `--frozen` なしで install し直し、もう一度 `--frozen` で結果を確かめる。
 続けて `apm compile -g` を実行し、ルールから `~/.codex/AGENTS.md` を生成する。
-`--frozen` は lockfile を書き換えないため、apm が lockfile を更新して chezmoi の source と食い違うことはない。
+install し直したときに lockfile が変わった場合は、chezmoi の source との食い違いを見落とさないように、差分を表示して失敗する。
+配備済みのファイルを手で編集していた場合は、編集を残したまま失敗するため、そのファイルを退避してから `chezmoi apply` を再実行する。
 apm がインストールされていないときと lockfile がないときは、警告を出して何もしない。
 apm 自体は mise で導入する。
 
@@ -100,7 +102,9 @@ awk '/git: mskt4440\/agent-skills$/{getline; sub(/^ *path: /,""); print "mskt444
 ### 依存を削除または名前変更する
 
 `apm.yml` から依存を外すと、古い依存が配備したファイルは lockfile のどの依存にも属さなくなる。
-`apm install -g --frozen` はこのファイルを見つけると削除せずに失敗するため、`chezmoi apply` の前に `--frozen` なしの `apm install -g` を実行する。
+`apm install -g --frozen` はこのファイルを見つけると削除せずに失敗し、`--frozen` なしの `apm install -g` はこのファイルを削除する。
+依存を変更するマシンでは、lockfile も更新するため、次の手順で `--frozen` なしの `apm install -g` を実行する。
+ほかのマシンでは、配備スクリプトが `--frozen` なしで install し直すため、`chezmoi apply` だけでよい。
 
 1. `private_dot_apm/apm.yml` の依存を削除するか、`path` を新しい名前に書き換える
 2. `chezmoi apply ~/.apm/apm.yml` で manifest を配置してから、`apm install -g` を実行する
