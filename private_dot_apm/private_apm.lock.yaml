@@ -269,7 +269,7 @@ dependencies:
 - repo_url: mskt4440/agent-skills
   name: designing-rest-apis
   host: github.com
-  resolved_commit: 1e846f59889b47448564c2f5d3a796479205c05d
+  resolved_commit: 0c371b263289896859fc6e68e71d734ed846beae
   resolved_ref: main
   version: unknown
   virtual_path: skills/designing-rest-apis
@@ -292,7 +292,7 @@ dependencies:
 - repo_url: mskt4440/agent-skills
   name: managing-chezmoi-dotfiles
   host: github.com
-  resolved_commit: 1e846f59889b47448564c2f5d3a796479205c05d
+  resolved_commit: 0c371b263289896859fc6e68e71d734ed846beae
   resolved_ref: main
   version: unknown
   virtual_path: skills/managing-chezmoi-dotfiles
@@ -311,14 +311,14 @@ dependencies:
   - .claude/skills/managing-chezmoi-dotfiles/references/troubleshooting.md
   deployed_file_hashes:
     .agents/skills/managing-chezmoi-dotfiles/LICENSE: sha256:47bf71af436fb7e2fd4e3f200d199e181103782c2d0a60f5cc2fd25b04bdf7e3
-    .agents/skills/managing-chezmoi-dotfiles/SKILL.md: sha256:f4a612d7e614dc2c62675d55a1f4ad1b031d0e313f7e536e804b13d4dd517fbe
-    .agents/skills/managing-chezmoi-dotfiles/references/special-targets.md: sha256:684d1ce43d86bcf72d7e52e189071de3dc93aa3845fd6f587085779524ca1637
-    .agents/skills/managing-chezmoi-dotfiles/references/troubleshooting.md: sha256:7a06169c3357bf7cb9e6c054a9c9186273f76f7cee7a7d2277d4b42266f612b5
+    .agents/skills/managing-chezmoi-dotfiles/SKILL.md: sha256:f8ed365cf5df5efef7ec59bbc55f8078c4dffaed2faf034287454e4acf4afdfc
+    .agents/skills/managing-chezmoi-dotfiles/references/special-targets.md: sha256:3d7c5681103179c2856266a1d2e993473c0b4398aad4fa927fd0dac0a0d526a6
+    .agents/skills/managing-chezmoi-dotfiles/references/troubleshooting.md: sha256:466821558a68c1902edd339bb03ce4e3ed91b6de0e7b0abe064abcf5943a1ea9
     .claude/skills/managing-chezmoi-dotfiles/LICENSE: sha256:47bf71af436fb7e2fd4e3f200d199e181103782c2d0a60f5cc2fd25b04bdf7e3
-    .claude/skills/managing-chezmoi-dotfiles/SKILL.md: sha256:f4a612d7e614dc2c62675d55a1f4ad1b031d0e313f7e536e804b13d4dd517fbe
-    .claude/skills/managing-chezmoi-dotfiles/references/special-targets.md: sha256:684d1ce43d86bcf72d7e52e189071de3dc93aa3845fd6f587085779524ca1637
-    .claude/skills/managing-chezmoi-dotfiles/references/troubleshooting.md: sha256:7a06169c3357bf7cb9e6c054a9c9186273f76f7cee7a7d2277d4b42266f612b5
-  content_hash: sha256:206e1711dbc3b6f67ad1cb10d5297a237517bc214b38a88542bd32be34facba6
+    .claude/skills/managing-chezmoi-dotfiles/SKILL.md: sha256:f8ed365cf5df5efef7ec59bbc55f8078c4dffaed2faf034287454e4acf4afdfc
+    .claude/skills/managing-chezmoi-dotfiles/references/special-targets.md: sha256:3d7c5681103179c2856266a1d2e993473c0b4398aad4fa927fd0dac0a0d526a6
+    .claude/skills/managing-chezmoi-dotfiles/references/troubleshooting.md: sha256:466821558a68c1902edd339bb03ce4e3ed91b6de0e7b0abe064abcf5943a1ea9
+  content_hash: sha256:ee2f0282207da225c5195ee6a6f0b903d806d36f9523df3a81e1696a46fbf1b4
   carried_licenses:
   - path: LICENSE
     source: LICENSE
@@ -326,7 +326,7 @@ dependencies:
 - repo_url: mskt4440/agent-skills
   name: writing-with-cognitive-rhythm
   host: github.com
-  resolved_commit: 1e846f59889b47448564c2f5d3a796479205c05d
+  resolved_commit: 0c371b263289896859fc6e68e71d734ed846beae
   resolved_ref: main
   version: unknown
   virtual_path: skills/writing-with-cognitive-rhythm
@@ -356,7 +356,7 @@ dependencies:
 - repo_url: mskt4440/agent-skills
   name: using-ctx7
   host: github.com
-  resolved_commit: 1e846f59889b47448564c2f5d3a796479205c05d
+  resolved_commit: 0c371b263289896859fc6e68e71d734ed846beae
   resolved_ref: main
   version: unknown
   virtual_path: skills/using-ctx7
@@ -387,7 +387,7 @@ dependencies:
 - repo_url: mskt4440/agent-skills
   name: writing-japanese-tech-docs
   host: github.com
-  resolved_commit: 1e846f59889b47448564c2f5d3a796479205c05d
+  resolved_commit: 0c371b263289896859fc6e68e71d734ed846beae
   resolved_ref: main
   version: unknown
   virtual_path: skills/writing-japanese-tech-docs
@@ -417,7 +417,7 @@ dependencies:
 - repo_url: mskt4440/agent-skills
   name: writing-repository-docs
   host: github.com
-  resolved_commit: 1e846f59889b47448564c2f5d3a796479205c05d
+  resolved_commit: 0c371b263289896859fc6e68e71d734ed846beae
   resolved_ref: main
   version: unknown
   virtual_path: skills/writing-repository-docs
@@ -451,7 +451,7 @@ dependencies:
 - repo_url: mskt4440/agent-skills
   name: developing-terraform
   host: github.com
-  resolved_commit: 1e846f59889b47448564c2f5d3a796479205c05d
+  resolved_commit: 0c371b263289896859fc6e68e71d734ed846beae
   resolved_ref: main
   version: unknown
   virtual_path: skills/developing-terraform
@@ -474,7 +474,7 @@ dependencies:
 - repo_url: mskt4440/agent-skills
   name: developing-python
   host: github.com
-  resolved_commit: 1e846f59889b47448564c2f5d3a796479205c05d
+  resolved_commit: 0c371b263289896859fc6e68e71d734ed846beae
   resolved_ref: main
   version: unknown
   virtual_path: skills/developing-python
@@ -497,7 +497,7 @@ dependencies:
 - repo_url: mskt4440/agent-skills
   name: developing-typescript
   host: github.com
-  resolved_commit: 1e846f59889b47448564c2f5d3a796479205c05d
+  resolved_commit: 0c371b263289896859fc6e68e71d734ed846beae
   resolved_ref: main
   version: unknown
   virtual_path: skills/developing-typescript
@@ -520,7 +520,7 @@ dependencies:
 - repo_url: mskt4440/agent-skills
   name: managing-git-delivery
   host: github.com
-  resolved_commit: 1e846f59889b47448564c2f5d3a796479205c05d
+  resolved_commit: 0c371b263289896859fc6e68e71d734ed846beae
   resolved_ref: main
   version: unknown
   virtual_path: skills/managing-git-delivery
@@ -546,7 +546,7 @@ dependencies:
 - repo_url: mskt4440/agent-skills
   name: managing-git-worktrees
   host: github.com
-  resolved_commit: 1e846f59889b47448564c2f5d3a796479205c05d
+  resolved_commit: 0c371b263289896859fc6e68e71d734ed846beae
   resolved_ref: main
   version: unknown
   virtual_path: skills/managing-git-worktrees
@@ -570,24 +570,32 @@ dependencies:
     source: LICENSE
     hash: sha256:47bf71af436fb7e2fd4e3f200d199e181103782c2d0a60f5cc2fd25b04bdf7e3
 - repo_url: mskt4440/agent-skills
-  name: using-codex-for-implementation
+  name: managing-agent-delegation
   host: github.com
-  resolved_commit: 1e846f59889b47448564c2f5d3a796479205c05d
+  resolved_commit: 0c371b263289896859fc6e68e71d734ed846beae
   resolved_ref: main
   version: unknown
-  virtual_path: skills/using-codex-for-implementation
+  virtual_path: skills/managing-agent-delegation
   is_virtual: true
   package_type: claude_skill
   deployed_files:
-  - .claude/skills/using-codex-for-implementation
-  - .claude/skills/using-codex-for-implementation/LICENSE
-  - .claude/skills/using-codex-for-implementation/SKILL.md
-  - .claude/skills/using-codex-for-implementation/assets/brief-template.md
+  - .claude/skills/managing-agent-delegation
+  - .claude/skills/managing-agent-delegation/LICENSE
+  - .claude/skills/managing-agent-delegation/SKILL.md
+  - .claude/skills/managing-agent-delegation/assets/brief-template.md
+  - .claude/skills/managing-agent-delegation/references/launching-implementers.md
+  - .claude/skills/managing-agent-delegation/references/model-traits.md
+  - .claude/skills/managing-agent-delegation/references/monitoring-runs.md
+  - .claude/skills/managing-agent-delegation/references/remote-execution.md
   deployed_file_hashes:
-    .claude/skills/using-codex-for-implementation/LICENSE: sha256:47bf71af436fb7e2fd4e3f200d199e181103782c2d0a60f5cc2fd25b04bdf7e3
-    .claude/skills/using-codex-for-implementation/SKILL.md: sha256:76a50216cc33c47a7fa5e3cf984cc7dc4859a566ccc609e80f59d068a6418076
-    .claude/skills/using-codex-for-implementation/assets/brief-template.md: sha256:64afffce43e57b19fd47a0661ccffeec8a0db5b8e63ecc5a7b2ccdc5b4fc686b
-  content_hash: sha256:e1c7664cb38508d6343fcb606e4ada1b593ad1dbc55e5380fc5a061d0f3082f0
+    .claude/skills/managing-agent-delegation/LICENSE: sha256:47bf71af436fb7e2fd4e3f200d199e181103782c2d0a60f5cc2fd25b04bdf7e3
+    .claude/skills/managing-agent-delegation/SKILL.md: sha256:b1c72ea9840c5c1f60529b3abc638c0561d83f7460e797d8f37696035e17275e
+    .claude/skills/managing-agent-delegation/assets/brief-template.md: sha256:a2230113023ff93c31ef91356ce588a5269f5f4202dd847a54ab5f6a996c1882
+    .claude/skills/managing-agent-delegation/references/launching-implementers.md: sha256:0d18012e79dbe9aedb8b7cf98d975e2f6c171cb4d40b4e6ba14cc5bd0aedc842
+    .claude/skills/managing-agent-delegation/references/model-traits.md: sha256:c5b14825302729588af09a0fbda84f1395d639b7570c2f6607d53d3003842d30
+    .claude/skills/managing-agent-delegation/references/monitoring-runs.md: sha256:5587d48c919370ac1fb964b15f5319e42e0149d9216af349ad28b33296005bd8
+    .claude/skills/managing-agent-delegation/references/remote-execution.md: sha256:3274d6951571e8128f1115be08a36fa969e8968c0fead9f7a671e97b7b19c765
+  content_hash: sha256:528cc42696b02873df359a7825ce1a929c6a2853943e8405e270da2458a86358
   target_subset:
   - claude
   carried_licenses:
@@ -597,7 +605,7 @@ dependencies:
 - repo_url: mskt4440/agent-skills
   name: common
   host: github.com
-  resolved_commit: 1e846f59889b47448564c2f5d3a796479205c05d
+  resolved_commit: 0c371b263289896859fc6e68e71d734ed846beae
   resolved_ref: main
   version: 0.1.0
   virtual_path: rules/common
@@ -612,14 +620,14 @@ dependencies:
   - .claude/rules/package-management.md
   - .claude/rules/shell.md
   deployed_file_hashes:
-    .claude/rules/codex-delegation.md: sha256:c31b4c6c0ca43d7e7c387ee0499c6cfdeba5ca785b9f3fb1177e330c8927ddcf
+    .claude/rules/codex-delegation.md: sha256:a5291f3ce791697cc8c911e1b329de43f42e047373d7dedc9419ebf7df1d44c4
     .claude/rules/general.md: sha256:990d1cb2abf7a8a4dbc538cc5018205409c4d2d9c740ff15cd6b4f1ce097b6aa
     .claude/rules/git.md: sha256:144e1c049cc4e424c94b77e722f897db3f747e0bc360a871791432442361e6e0
     .claude/rules/japanese-tech-writing.md: sha256:a3491da1a9ec7c2b05ce668a18689b5ca26c11bc872e62de2220ec8877983cd0
     .claude/rules/mcp.md: sha256:e271697a778a84946ae2f743a3b1ca3c19a39d4137fe403df878eeae1d132bd4
     .claude/rules/package-management.md: sha256:536aef723c4802edb6932191d39333c202957512b41c967970c5417eb8dd1418
     .claude/rules/shell.md: sha256:e87d604835920a154dad0ac43945c53aca70088e41b7e431a85024056c4aefbf
-  content_hash: sha256:5166e62e5f062eced827a87a7411d10718348b5c2fe3895197fefc973bb05afe
+  content_hash: sha256:3dfcab46de9ae080b194ee250ec3a9f03f88f73f0876ff244a68b545ac2fd538
   carried_licenses:
   - path: LICENSE
     source: LICENSE
@@ -627,7 +635,7 @@ dependencies:
 - repo_url: mskt4440/agent-skills
   name: codex
   host: github.com
-  resolved_commit: 1e846f59889b47448564c2f5d3a796479205c05d
+  resolved_commit: 0c371b263289896859fc6e68e71d734ed846beae
   resolved_ref: main
   version: 0.1.0
   virtual_path: rules/codex
@@ -649,7 +657,7 @@ deployments:
   owners:
   - mskt4440/agent-skills/rules/common
   active_owner: mskt4440/agent-skills/rules/common
-  content_hash: sha256:c31b4c6c0ca43d7e7c387ee0499c6cfdeba5ca785b9f3fb1177e330c8927ddcf
+  content_hash: sha256:a5291f3ce791697cc8c911e1b329de43f42e047373d7dedc9419ebf7df1d44c4
 - kind: project-relative
   target: claude
   value: .claude/rules/general.md
@@ -868,6 +876,78 @@ deployments:
   content_hash: sha256:252418e7ef022981d2dda2e3ec57fa1c786d30af68c50b7e062edf1d7361b0cb
 - kind: project-relative
   target: claude
+  value: .claude/skills/managing-agent-delegation
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/skills/managing-agent-delegation
+  active_owner: mskt4440/agent-skills/skills/managing-agent-delegation
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/managing-agent-delegation/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/skills/managing-agent-delegation
+  active_owner: mskt4440/agent-skills/skills/managing-agent-delegation
+  content_hash: sha256:47bf71af436fb7e2fd4e3f200d199e181103782c2d0a60f5cc2fd25b04bdf7e3
+- kind: project-relative
+  target: claude
+  value: .claude/skills/managing-agent-delegation/SKILL.md
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/skills/managing-agent-delegation
+  active_owner: mskt4440/agent-skills/skills/managing-agent-delegation
+  content_hash: sha256:b1c72ea9840c5c1f60529b3abc638c0561d83f7460e797d8f37696035e17275e
+- kind: project-relative
+  target: claude
+  value: .claude/skills/managing-agent-delegation/assets/brief-template.md
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/skills/managing-agent-delegation
+  active_owner: mskt4440/agent-skills/skills/managing-agent-delegation
+  content_hash: sha256:a2230113023ff93c31ef91356ce588a5269f5f4202dd847a54ab5f6a996c1882
+- kind: project-relative
+  target: claude
+  value: .claude/skills/managing-agent-delegation/references/launching-implementers.md
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/skills/managing-agent-delegation
+  active_owner: mskt4440/agent-skills/skills/managing-agent-delegation
+  content_hash: sha256:0d18012e79dbe9aedb8b7cf98d975e2f6c171cb4d40b4e6ba14cc5bd0aedc842
+- kind: project-relative
+  target: claude
+  value: .claude/skills/managing-agent-delegation/references/model-traits.md
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/skills/managing-agent-delegation
+  active_owner: mskt4440/agent-skills/skills/managing-agent-delegation
+  content_hash: sha256:c5b14825302729588af09a0fbda84f1395d639b7570c2f6607d53d3003842d30
+- kind: project-relative
+  target: claude
+  value: .claude/skills/managing-agent-delegation/references/monitoring-runs.md
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/skills/managing-agent-delegation
+  active_owner: mskt4440/agent-skills/skills/managing-agent-delegation
+  content_hash: sha256:5587d48c919370ac1fb964b15f5319e42e0149d9216af349ad28b33296005bd8
+- kind: project-relative
+  target: claude
+  value: .claude/skills/managing-agent-delegation/references/remote-execution.md
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/skills/managing-agent-delegation
+  active_owner: mskt4440/agent-skills/skills/managing-agent-delegation
+  content_hash: sha256:3274d6951571e8128f1115be08a36fa969e8968c0fead9f7a671e97b7b19c765
+- kind: project-relative
+  target: claude
   value: .claude/skills/managing-chezmoi-dotfiles
   runtime: null
   scope: user
@@ -892,7 +972,7 @@ deployments:
   owners:
   - mskt4440/agent-skills/skills/managing-chezmoi-dotfiles
   active_owner: mskt4440/agent-skills/skills/managing-chezmoi-dotfiles
-  content_hash: sha256:f4a612d7e614dc2c62675d55a1f4ad1b031d0e313f7e536e804b13d4dd517fbe
+  content_hash: sha256:f8ed365cf5df5efef7ec59bbc55f8078c4dffaed2faf034287454e4acf4afdfc
 - kind: project-relative
   target: claude
   value: .claude/skills/managing-chezmoi-dotfiles/references/special-targets.md
@@ -901,7 +981,7 @@ deployments:
   owners:
   - mskt4440/agent-skills/skills/managing-chezmoi-dotfiles
   active_owner: mskt4440/agent-skills/skills/managing-chezmoi-dotfiles
-  content_hash: sha256:684d1ce43d86bcf72d7e52e189071de3dc93aa3845fd6f587085779524ca1637
+  content_hash: sha256:3d7c5681103179c2856266a1d2e993473c0b4398aad4fa927fd0dac0a0d526a6
 - kind: project-relative
   target: claude
   value: .claude/skills/managing-chezmoi-dotfiles/references/troubleshooting.md
@@ -910,7 +990,7 @@ deployments:
   owners:
   - mskt4440/agent-skills/skills/managing-chezmoi-dotfiles
   active_owner: mskt4440/agent-skills/skills/managing-chezmoi-dotfiles
-  content_hash: sha256:7a06169c3357bf7cb9e6c054a9c9186273f76f7cee7a7d2277d4b42266f612b5
+  content_hash: sha256:466821558a68c1902edd339bb03ce4e3ed91b6de0e7b0abe064abcf5943a1ea9
 - kind: project-relative
   target: claude
   value: .claude/skills/managing-git-delivery
@@ -1570,42 +1650,6 @@ deployments:
   content_hash: sha256:788a9fcb988df8a207c1251fd971a11d1cd59b6b8e4023907b00a0fee976c001
 - kind: project-relative
   target: claude
-  value: .claude/skills/using-codex-for-implementation
-  runtime: null
-  scope: user
-  owners:
-  - mskt4440/agent-skills/skills/using-codex-for-implementation
-  active_owner: mskt4440/agent-skills/skills/using-codex-for-implementation
-  content_hash: null
-- kind: project-relative
-  target: claude
-  value: .claude/skills/using-codex-for-implementation/LICENSE
-  runtime: null
-  scope: user
-  owners:
-  - mskt4440/agent-skills/skills/using-codex-for-implementation
-  active_owner: mskt4440/agent-skills/skills/using-codex-for-implementation
-  content_hash: sha256:47bf71af436fb7e2fd4e3f200d199e181103782c2d0a60f5cc2fd25b04bdf7e3
-- kind: project-relative
-  target: claude
-  value: .claude/skills/using-codex-for-implementation/SKILL.md
-  runtime: null
-  scope: user
-  owners:
-  - mskt4440/agent-skills/skills/using-codex-for-implementation
-  active_owner: mskt4440/agent-skills/skills/using-codex-for-implementation
-  content_hash: sha256:76a50216cc33c47a7fa5e3cf984cc7dc4859a566ccc609e80f59d068a6418076
-- kind: project-relative
-  target: claude
-  value: .claude/skills/using-codex-for-implementation/assets/brief-template.md
-  runtime: null
-  scope: user
-  owners:
-  - mskt4440/agent-skills/skills/using-codex-for-implementation
-  active_owner: mskt4440/agent-skills/skills/using-codex-for-implementation
-  content_hash: sha256:64afffce43e57b19fd47a0661ccffeec8a0db5b8e63ecc5a7b2ccdc5b4fc686b
-- kind: project-relative
-  target: claude
   value: .claude/skills/using-ctx7
   runtime: null
   scope: user
@@ -1810,7 +1854,7 @@ deployments:
   owners:
   - mskt4440/agent-skills/skills/managing-chezmoi-dotfiles
   active_owner: mskt4440/agent-skills/skills/managing-chezmoi-dotfiles
-  content_hash: sha256:f4a612d7e614dc2c62675d55a1f4ad1b031d0e313f7e536e804b13d4dd517fbe
+  content_hash: sha256:f8ed365cf5df5efef7ec59bbc55f8078c4dffaed2faf034287454e4acf4afdfc
 - kind: project-relative
   target: codex
   value: .agents/skills/managing-chezmoi-dotfiles/references/special-targets.md
@@ -1819,7 +1863,7 @@ deployments:
   owners:
   - mskt4440/agent-skills/skills/managing-chezmoi-dotfiles
   active_owner: mskt4440/agent-skills/skills/managing-chezmoi-dotfiles
-  content_hash: sha256:684d1ce43d86bcf72d7e52e189071de3dc93aa3845fd6f587085779524ca1637
+  content_hash: sha256:3d7c5681103179c2856266a1d2e993473c0b4398aad4fa927fd0dac0a0d526a6
 - kind: project-relative
   target: codex
   value: .agents/skills/managing-chezmoi-dotfiles/references/troubleshooting.md
@@ -1828,7 +1872,7 @@ deployments:
   owners:
   - mskt4440/agent-skills/skills/managing-chezmoi-dotfiles
   active_owner: mskt4440/agent-skills/skills/managing-chezmoi-dotfiles
-  content_hash: sha256:7a06169c3357bf7cb9e6c054a9c9186273f76f7cee7a7d2277d4b42266f612b5
+  content_hash: sha256:466821558a68c1902edd339bb03ce4e3ed91b6de0e7b0abe064abcf5943a1ea9
 - kind: project-relative
   target: codex
   value: .agents/skills/managing-git-delivery
