@@ -269,7 +269,7 @@ dependencies:
 - repo_url: mskt4440/agent-skills
   name: designing-rest-apis
   host: github.com
-  resolved_commit: 0c371b263289896859fc6e68e71d734ed846beae
+  resolved_commit: bf10eef7c61310913db4d32d047d4c42994beb53
   resolved_ref: main
   version: unknown
   virtual_path: skills/designing-rest-apis
@@ -292,7 +292,7 @@ dependencies:
 - repo_url: mskt4440/agent-skills
   name: managing-chezmoi-dotfiles
   host: github.com
-  resolved_commit: 0c371b263289896859fc6e68e71d734ed846beae
+  resolved_commit: bf10eef7c61310913db4d32d047d4c42994beb53
   resolved_ref: main
   version: unknown
   virtual_path: skills/managing-chezmoi-dotfiles
@@ -326,7 +326,7 @@ dependencies:
 - repo_url: mskt4440/agent-skills
   name: writing-with-cognitive-rhythm
   host: github.com
-  resolved_commit: 0c371b263289896859fc6e68e71d734ed846beae
+  resolved_commit: bf10eef7c61310913db4d32d047d4c42994beb53
   resolved_ref: main
   version: unknown
   virtual_path: skills/writing-with-cognitive-rhythm
@@ -356,7 +356,7 @@ dependencies:
 - repo_url: mskt4440/agent-skills
   name: using-ctx7
   host: github.com
-  resolved_commit: 0c371b263289896859fc6e68e71d734ed846beae
+  resolved_commit: bf10eef7c61310913db4d32d047d4c42994beb53
   resolved_ref: main
   version: unknown
   virtual_path: skills/using-ctx7
@@ -387,7 +387,7 @@ dependencies:
 - repo_url: mskt4440/agent-skills
   name: writing-japanese-tech-docs
   host: github.com
-  resolved_commit: 0c371b263289896859fc6e68e71d734ed846beae
+  resolved_commit: bf10eef7c61310913db4d32d047d4c42994beb53
   resolved_ref: main
   version: unknown
   virtual_path: skills/writing-japanese-tech-docs
@@ -417,7 +417,7 @@ dependencies:
 - repo_url: mskt4440/agent-skills
   name: writing-repository-docs
   host: github.com
-  resolved_commit: 0c371b263289896859fc6e68e71d734ed846beae
+  resolved_commit: bf10eef7c61310913db4d32d047d4c42994beb53
   resolved_ref: main
   version: unknown
   virtual_path: skills/writing-repository-docs
@@ -436,14 +436,14 @@ dependencies:
   - .claude/skills/writing-repository-docs/references/terraform-module-readme.md
   deployed_file_hashes:
     .agents/skills/writing-repository-docs/LICENSE: sha256:47bf71af436fb7e2fd4e3f200d199e181103782c2d0a60f5cc2fd25b04bdf7e3
-    .agents/skills/writing-repository-docs/SKILL.md: sha256:c8ed18ee04244d47decf77fcc0eed601c43dab607c9094b1b80ddd8e01b2bc9b
+    .agents/skills/writing-repository-docs/SKILL.md: sha256:446c5d90e3415de57bf1ef6079132e22a9db07f960dcd3981125b5191abd59b3
     .agents/skills/writing-repository-docs/references/readme-structure.md: sha256:b83af49689b8a0276f485f90da9295792e3bfc6e9466deeaf9c30a6209b8e1cc
     .agents/skills/writing-repository-docs/references/terraform-module-readme.md: sha256:1ef6828b3d0b490f37c64928eeb4bb9fa1ddfc08806a19868d695afed35c53d3
     .claude/skills/writing-repository-docs/LICENSE: sha256:47bf71af436fb7e2fd4e3f200d199e181103782c2d0a60f5cc2fd25b04bdf7e3
-    .claude/skills/writing-repository-docs/SKILL.md: sha256:c8ed18ee04244d47decf77fcc0eed601c43dab607c9094b1b80ddd8e01b2bc9b
+    .claude/skills/writing-repository-docs/SKILL.md: sha256:446c5d90e3415de57bf1ef6079132e22a9db07f960dcd3981125b5191abd59b3
     .claude/skills/writing-repository-docs/references/readme-structure.md: sha256:b83af49689b8a0276f485f90da9295792e3bfc6e9466deeaf9c30a6209b8e1cc
     .claude/skills/writing-repository-docs/references/terraform-module-readme.md: sha256:1ef6828b3d0b490f37c64928eeb4bb9fa1ddfc08806a19868d695afed35c53d3
-  content_hash: sha256:abede8ffb6a037e5310af8f53e77a04ab4e6b2af82e8c31ed3073b541139e25b
+  content_hash: sha256:240e4b5717ce5823bb959aa08949e8e5f43b6a0ccb0228a3c0a216e2aaa2942b
   carried_licenses:
   - path: LICENSE
     source: LICENSE
@@ -451,7 +451,7 @@ dependencies:
 - repo_url: mskt4440/agent-skills
   name: developing-terraform
   host: github.com
-  resolved_commit: 0c371b263289896859fc6e68e71d734ed846beae
+  resolved_commit: bf10eef7c61310913db4d32d047d4c42994beb53
   resolved_ref: main
   version: unknown
   virtual_path: skills/developing-terraform
@@ -474,7 +474,7 @@ dependencies:
 - repo_url: mskt4440/agent-skills
   name: developing-python
   host: github.com
-  resolved_commit: 0c371b263289896859fc6e68e71d734ed846beae
+  resolved_commit: bf10eef7c61310913db4d32d047d4c42994beb53
   resolved_ref: main
   version: unknown
   virtual_path: skills/developing-python
@@ -497,7 +497,7 @@ dependencies:
 - repo_url: mskt4440/agent-skills
   name: developing-typescript
   host: github.com
-  resolved_commit: 0c371b263289896859fc6e68e71d734ed846beae
+  resolved_commit: bf10eef7c61310913db4d32d047d4c42994beb53
   resolved_ref: main
   version: unknown
   virtual_path: skills/developing-typescript
@@ -520,7 +520,7 @@ dependencies:
 - repo_url: mskt4440/agent-skills
   name: managing-git-delivery
   host: github.com
-  resolved_commit: 0c371b263289896859fc6e68e71d734ed846beae
+  resolved_commit: bf10eef7c61310913db4d32d047d4c42994beb53
   resolved_ref: main
   version: unknown
   virtual_path: skills/managing-git-delivery
@@ -546,7 +546,7 @@ dependencies:
 - repo_url: mskt4440/agent-skills
   name: managing-git-worktrees
   host: github.com
-  resolved_commit: 0c371b263289896859fc6e68e71d734ed846beae
+  resolved_commit: bf10eef7c61310913db4d32d047d4c42994beb53
   resolved_ref: main
   version: unknown
   virtual_path: skills/managing-git-worktrees
@@ -572,7 +572,7 @@ dependencies:
 - repo_url: mskt4440/agent-skills
   name: managing-agent-delegation
   host: github.com
-  resolved_commit: 0c371b263289896859fc6e68e71d734ed846beae
+  resolved_commit: bf10eef7c61310913db4d32d047d4c42994beb53
   resolved_ref: main
   version: unknown
   virtual_path: skills/managing-agent-delegation
@@ -605,7 +605,7 @@ dependencies:
 - repo_url: mskt4440/agent-skills
   name: common
   host: github.com
-  resolved_commit: 0c371b263289896859fc6e68e71d734ed846beae
+  resolved_commit: bf10eef7c61310913db4d32d047d4c42994beb53
   resolved_ref: main
   version: 0.1.0
   virtual_path: rules/common
@@ -635,7 +635,7 @@ dependencies:
 - repo_url: mskt4440/agent-skills
   name: codex
   host: github.com
-  resolved_commit: 0c371b263289896859fc6e68e71d734ed846beae
+  resolved_commit: bf10eef7c61310913db4d32d047d4c42994beb53
   resolved_ref: main
   version: 0.1.0
   virtual_path: rules/codex
@@ -644,6 +644,32 @@ dependencies:
   content_hash: sha256:e0d4aabcab358e787810d716049ae1a685eed944b3347292275b28262f050aaf
   target_subset:
   - codex
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:47bf71af436fb7e2fd4e3f200d199e181103782c2d0a60f5cc2fd25b04bdf7e3
+- repo_url: mskt4440/agent-skills
+  name: designing-product-scope
+  host: github.com
+  resolved_commit: bf10eef7c61310913db4d32d047d4c42994beb53
+  resolved_ref: main
+  version: unknown
+  virtual_path: skills/designing-product-scope
+  is_virtual: true
+  package_type: claude_skill
+  deployed_files:
+  - .agents/skills/designing-product-scope
+  - .agents/skills/designing-product-scope/LICENSE
+  - .agents/skills/designing-product-scope/SKILL.md
+  - .claude/skills/designing-product-scope
+  - .claude/skills/designing-product-scope/LICENSE
+  - .claude/skills/designing-product-scope/SKILL.md
+  deployed_file_hashes:
+    .agents/skills/designing-product-scope/LICENSE: sha256:47bf71af436fb7e2fd4e3f200d199e181103782c2d0a60f5cc2fd25b04bdf7e3
+    .agents/skills/designing-product-scope/SKILL.md: sha256:b3089f31ce1912ccf3467e6f3db2481ebe20358e992e9b13625b0f4164c1399c
+    .claude/skills/designing-product-scope/LICENSE: sha256:47bf71af436fb7e2fd4e3f200d199e181103782c2d0a60f5cc2fd25b04bdf7e3
+    .claude/skills/designing-product-scope/SKILL.md: sha256:b3089f31ce1912ccf3467e6f3db2481ebe20358e992e9b13625b0f4164c1399c
+  content_hash: sha256:b05fab8ab55a384d77f27a45d36b38affe5961161e2c975ab7655687f7add2e3
   carried_licenses:
   - path: LICENSE
     source: LICENSE
@@ -712,6 +738,33 @@ deployments:
   - mskt4440/agent-skills/rules/common
   active_owner: mskt4440/agent-skills/rules/common
   content_hash: sha256:e87d604835920a154dad0ac43945c53aca70088e41b7e431a85024056c4aefbf
+- kind: project-relative
+  target: claude
+  value: .claude/skills/designing-product-scope
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/skills/designing-product-scope
+  active_owner: mskt4440/agent-skills/skills/designing-product-scope
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/designing-product-scope/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/skills/designing-product-scope
+  active_owner: mskt4440/agent-skills/skills/designing-product-scope
+  content_hash: sha256:47bf71af436fb7e2fd4e3f200d199e181103782c2d0a60f5cc2fd25b04bdf7e3
+- kind: project-relative
+  target: claude
+  value: .claude/skills/designing-product-scope/SKILL.md
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/skills/designing-product-scope
+  active_owner: mskt4440/agent-skills/skills/designing-product-scope
+  content_hash: sha256:b3089f31ce1912ccf3467e6f3db2481ebe20358e992e9b13625b0f4164c1399c
 - kind: project-relative
   target: claude
   value: .claude/skills/designing-rest-apis
@@ -1773,7 +1826,7 @@ deployments:
   owners:
   - mskt4440/agent-skills/skills/writing-repository-docs
   active_owner: mskt4440/agent-skills/skills/writing-repository-docs
-  content_hash: sha256:c8ed18ee04244d47decf77fcc0eed601c43dab607c9094b1b80ddd8e01b2bc9b
+  content_hash: sha256:446c5d90e3415de57bf1ef6079132e22a9db07f960dcd3981125b5191abd59b3
 - kind: project-relative
   target: claude
   value: .claude/skills/writing-repository-docs/references/readme-structure.md
@@ -1828,6 +1881,33 @@ deployments:
   - mskt4440/agent-skills/skills/writing-with-cognitive-rhythm
   active_owner: mskt4440/agent-skills/skills/writing-with-cognitive-rhythm
   content_hash: sha256:65486e64f33ce2ab03c5db198b1f92e2838e71abfb1a80085d1b405340c11437
+- kind: project-relative
+  target: codex
+  value: .agents/skills/designing-product-scope
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/skills/designing-product-scope
+  active_owner: mskt4440/agent-skills/skills/designing-product-scope
+  content_hash: null
+- kind: project-relative
+  target: codex
+  value: .agents/skills/designing-product-scope/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/skills/designing-product-scope
+  active_owner: mskt4440/agent-skills/skills/designing-product-scope
+  content_hash: sha256:47bf71af436fb7e2fd4e3f200d199e181103782c2d0a60f5cc2fd25b04bdf7e3
+- kind: project-relative
+  target: codex
+  value: .agents/skills/designing-product-scope/SKILL.md
+  runtime: null
+  scope: user
+  owners:
+  - mskt4440/agent-skills/skills/designing-product-scope
+  active_owner: mskt4440/agent-skills/skills/designing-product-scope
+  content_hash: sha256:b3089f31ce1912ccf3467e6f3db2481ebe20358e992e9b13625b0f4164c1399c
 - kind: project-relative
   target: codex
   value: .agents/skills/managing-chezmoi-dotfiles
@@ -1989,7 +2069,7 @@ deployments:
   owners:
   - mskt4440/agent-skills/skills/writing-repository-docs
   active_owner: mskt4440/agent-skills/skills/writing-repository-docs
-  content_hash: sha256:c8ed18ee04244d47decf77fcc0eed601c43dab607c9094b1b80ddd8e01b2bc9b
+  content_hash: sha256:446c5d90e3415de57bf1ef6079132e22a9db07f960dcd3981125b5191abd59b3
 - kind: project-relative
   target: codex
   value: .agents/skills/writing-repository-docs/references/readme-structure.md
