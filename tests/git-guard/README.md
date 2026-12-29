@@ -7,12 +7,13 @@ source-only（`.chezmoiignore` 済み）なので home には配布されない�
 
 ```sh
 python3 selftest.py                           # インストール済みhook
-python3 selftest.py /tmp/git-guard.new.py     # 候補実装
+python3 selftest.py /tmp/git-guard.new        # 候補実装
 python3 command-selftest.py                   # 危険操作の分類
 python3 remote-delete-selftest.py             # merge済みremote branchの削除
 python3 claim-check.py                        # git.mdの主張との照合
 ```
 
+`.py`を付けると編集のたびに`auto-fmt`が変更していない行まで整形するため、候補ファイルの名前には拡張子を付けない。
 hookを変更する際は候補ファイルに対して全スイートを通し、差分承認後に`chezmoi apply ~/.local/bin/git-guard`で配備する。
 配備後はインストール済みhookに対して同じsuiteを実行する。
 hook本体は`GUARD_OWN_FILES`に含まれるため、配備後のagentは直接編集できない。
