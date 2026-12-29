@@ -73,6 +73,9 @@ dependencies:
       path: skills/writing-repository-docs
       ref: main
     - git: mskt4440/agent-skills
+      path: skills/designing-product-scope
+      ref: main
+    - git: mskt4440/agent-skills
       path: skills/developing-terraform
       ref: main
       targets: [claude]
