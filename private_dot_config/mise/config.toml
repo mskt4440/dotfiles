@@ -2,10 +2,10 @@
 idiomatic_version_file_enable_tools = ["python"]
 
 [tools]
-node = "26.12.1"
+node = "26.15.1"
 # CLIs used by the playwright-cli and using-ctx7 agent skills.
-"npm:@playwright/cli" = "0.1.22"
-"npm:ctx7" = "0.8.2"
+"npm:@playwright/cli" = "0.1.27"
+"npm:ctx7" = "0.13.9"
 usage = "latest"
 
 # CLI tools. On macOS, Homebrew keeps only casks and macOS-only formulae.
@@ -30,7 +30,7 @@ ghq = "latest"
 jq = "latest"
 neovim = "latest"
 prek = "latest"
-python = "3.14"
+python = "3.15"
 ripgrep = "latest"
 # macOS installs sheldon from Homebrew (see .Brewfile).
 sheldon = { version = "latest", os = ["linux"] }
