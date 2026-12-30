@@ -97,6 +97,10 @@ dependencies:
       path: skills/managing-agent-delegation
       ref: main
       targets: [claude]
+    - git: mskt4440/agent-skills
+      path: skills/auditing-agent-rules
+      ref: main
+      targets: [claude]
 
     # mskt4440/agent-skills shared agent rules. `targets` filters apm install only:
     # apm compile -g also writes the Codex guide into ~/.claude/CLAUDE.md unless that file is
